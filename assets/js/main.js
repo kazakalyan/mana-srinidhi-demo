@@ -227,14 +227,15 @@
     // Google review, Facebook, Instagram, YouTube: a button works once the owner adds its link.
     // When at least one link is added, buttons without a link and the note for the owner are hidden.
     var soc = ['google_review', 'facebook', 'instagram', 'youtube'], any = soc.some(function (k) { return s[k]; });
+    // The footer icons wait in a <template> until the owner adds a Facebook, Instagram or YouTube link.
+    var fs = $('.foot-social'), tpl = $('#foot-social');
+    if (fs && tpl && soc.slice(1).some(function (k) { return s[k]; })) { fs.append(tpl.content.cloneNode(true)); fs.hidden = false; }
     all('[data-social]').forEach(function (a) {
       var url = s[a.dataset.social];
       if (url && /^https:\/\//.test(url)) { a.href = url; a.classList.remove('off'); a.removeAttribute('aria-disabled'); }
       else if (any) a.hidden = true;
     });
     if (any) all('.socials ~ .slot').forEach(function (x) { x.hidden = true; });
-    var fs = $('.foot-social');
-    if (fs && soc.slice(1).some(function (k) { return s[k]; })) fs.hidden = false;
     if (s.email) all('a[href^="mailto:"]').forEach(function (a) { a.href = 'mailto:' + s.email; a.lastChild.nodeValue = s.email; });
     (d.text || []).forEach(function (t) {
       if (t.te) TEXT.te[t.key] = t.te;
