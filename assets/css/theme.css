@@ -1,0 +1,26 @@
+/* ============================================================
+   THEME: every colour on the website is set here.
+   Change a value, save, upload again. Nothing else needs editing.
+   ============================================================ */
+:root {
+  /* Brand colours */
+  --plum: #3C1F3C;        /* header, footer, headings */
+  --rose-gold: #D9A09A;   /* main buttons, lines on plum */
+  --blush: #F8EFF1;       /* page background */
+  --soft-white: #FFFAFB;  /* cards */
+  --berry: #A8465A;       /* Estimate button */
+  --light-rose: #EBBCB6;  /* highlight text on plum */
+  --deep-berry: #8A3A4C;  /* small labels and links on light */
+
+  /* Supporting colours */
+  --white: #FFFFFF;       /* text on plum and berry, logo badge */
+  --ink: #4A3549;         /* normal reading text */
+  --line: #E6D0D2;        /* thin lines and card edges */
+  --field-line: #8B6B82;  /* form box edges */
+  --rose-gold-hover: #E3B2AD;
+  --berry-hover: #8F3A4C;
+
+  /* Fonts. Telugu letters fall through to Noto Serif Telugu. */
+  --font-head: "Cormorant Garamond", "Noto Serif Telugu", Georgia, serif;
+  --font-body: "Manrope", "Noto Serif Telugu", system-ui, sans-serif;
+}

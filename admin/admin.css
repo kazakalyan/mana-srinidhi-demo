@@ -1,0 +1,66 @@
+/* Admin screens. Colours come from ../assets/css/theme.css */
+body.admin{padding-bottom:3rem;background-image:none}
+.admin h1,.admin h2,.admin h3{font-family:var(--font-body);font-weight:700;letter-spacing:-.01em}
+.admin h1{font-size:1.7rem;margin:1.5rem 0 1rem}
+.admin h2{font-size:1.25rem;margin:2rem 0 .75rem}
+.admin h3{font-size:1.1rem}
+.a-wrap{width:min(100% - 2rem,60rem);margin-inline:auto}
+.a-head{background:var(--plum);position:sticky;top:0;z-index:10}
+.a-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.6rem;color:var(--white);font-size:.95rem}
+.a-top .chip{display:inline-flex;align-items:center;text-decoration:none}
+.a-tabs{display:flex;gap:.35rem;overflow-x:auto;padding:.25rem max(1rem,calc((100vw - 60rem)/2)) .6rem}
+.a-tabs[hidden]{display:none}
+.a-tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 .9rem;border-radius:9px;color:var(--white);font-weight:600;text-decoration:none}
+.a-tabs a:hover{background:rgb(217 160 154/.2)}
+.a-tabs a[aria-current]{background:var(--rose-gold);color:var(--plum)}
+.login{max-width:26rem;margin-top:2.5rem}
+.box{background:var(--soft-white);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-top:.8rem}
+.box.hot{border:2px solid var(--berry)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.row.spread{justify-content:space-between}
+.fields{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin-top:.8rem}
+.fields .wide{grid-column:1/-1}
+.admin input:not([type=radio]):not([type=range]):not([type=checkbox]),.admin select{min-height:46px;padding:.5rem .7rem}
+.admin .btn{min-height:44px;padding:.5rem 1rem}
+.btn-plain{background:transparent;color:var(--deep-berry);box-shadow:inset 0 0 0 1.5px var(--field-line)}
+.btn-plain:hover{background:var(--line)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.check{display:flex;gap:.6rem;align-items:center;min-height:44px;margin:0}
+.check input{width:22px;height:22px;accent-color:var(--berry)}
+.checks{display:flex;flex-wrap:wrap;gap:0 1.2rem}
+.pill{display:inline-block;background:var(--line);color:var(--plum);border-radius:6px;padding:.1rem .5rem;font-size:.85rem;font-weight:700}
+.pill.on{background:var(--berry);color:var(--white)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.7rem}
+.tile{background:var(--soft-white);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+.tile b{display:block;font-size:1.6rem;line-height:1.2;color:var(--plum);font-variant-numeric:tabular-nums}
+.quiet{color:var(--ink);font-size:.95rem}
+.words{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.98rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--plum)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.bad td{background:var(--line)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.7rem;margin-top:.8rem}
+.photos figure{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--white)}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photos figcaption{padding:.5rem;display:grid;gap:.45rem}
+.thumb{width:72px;height:56px;object-fit:cover;border-radius:8px;flex:none;background:var(--line)}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--deep-berry)}
+.toast{position:fixed;inset:auto 1rem 1rem;margin-inline:auto;width:fit-content;max-width:calc(100% - 2rem);background:var(--plum);color:var(--white);border-radius:10px;font-weight:600;z-index:40}
+.toast:not(:empty){padding:.8rem 1.2rem}
+.toast.err-toast{background:var(--deep-berry)}
+#print{display:none}
+@media print{
+  @page{margin:14mm}
+  .no-print{display:none!important}
+  body.admin{background:#fff;padding:0;color:#000;font-size:11pt}
+  #print{display:block}
+  #print .q-head{display:flex;justify-content:space-between;gap:2rem;border-bottom:3px solid var(--plum);padding-bottom:5mm;margin-bottom:6mm}
+  #print .q-logo{width:62mm;height:auto;display:block;margin-bottom:3mm}
+  #print h1{margin:0 0 4mm;font-size:16pt;color:var(--plum)}
+  #print th{border-bottom:1.5pt solid var(--plum)}
+  #print tr{break-inside:avoid}
+  #print .q-total td{font-weight:700;font-size:13pt;border:0}
+  #print .words{margin-top:6mm}
+}
