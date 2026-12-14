@@ -321,6 +321,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--berry);curs
 .room img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .room::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(40,18,40,.88))}
 .room span{position:absolute;left:.9rem;right:.9rem;bottom:.7rem;z-index:1;font:600 1.35rem/1.15 var(--font-head)}
+.rooms li:last-child{grid-column:1/-1}.rooms li:last-child .room{aspect-ratio:8/3}
 .plan-grid{display:grid;gap:1rem}
 .plan-card{display:grid;gap:.35rem;align-content:start;padding:1.4rem;border-radius:16px;text-decoration:none;color:var(--white);background:radial-gradient(120% 120% at 100% 0%,#5A2A4A,transparent 60%),var(--plum);box-shadow:0 18px 36px -18px rgba(60,31,60,.7),inset 0 1px 0 rgba(255,255,255,.08)}
 .plan-card h3{color:var(--white)}
@@ -350,8 +351,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--berry);curs
 .tip-card h2{font-size:1.5rem;margin:.6rem 0 .4rem}
 .tip-card .icon.big{color:var(--berry)}
 .tip-card a{display:inline-flex;align-items:center;min-height:44px;margin-top:.3rem;font-weight:700}
-@media(min-width:600px){.rooms{grid-template-columns:repeat(3,minmax(0,1fr))}.plan-grid,.tips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:960px){.intro-grid{grid-template-columns:1.05fr 1fr;gap:3.5rem}.rooms{grid-template-columns:repeat(4,minmax(0,1fr))}.rooms li:first-child{grid-column:span 2;grid-row:span 2}.rooms li:first-child .room{aspect-ratio:auto;height:100%}.rooms li:first-child span{font-size:1.9rem}}
+@media(min-width:600px){.rooms{grid-template-columns:repeat(3,minmax(0,1fr))}.rooms li:last-child .room{aspect-ratio:4/1}.plan-grid,.tips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.intro-grid{grid-template-columns:1.05fr 1fr;gap:3.5rem}.rooms{grid-template-columns:repeat(4,minmax(0,1fr))}.rooms li:first-child{grid-column:span 2;grid-row:span 2}.rooms li:first-child .room{aspect-ratio:auto;height:100%}.rooms li:first-child span{font-size:1.9rem}.rooms li:last-child{grid-column:span 3}.rooms li:last-child .room{aspect-ratio:auto;height:100%}.rooms li:last-child img{position:absolute;inset:0}}
 @media (hover:hover){.room:hover img{transform:scale(1.06)}.plan-card{transition:transform .25s}.plan-card:hover{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.room img,.plan-card{transition:none}.room:hover img,.plan-card:hover{transform:none}}
 
