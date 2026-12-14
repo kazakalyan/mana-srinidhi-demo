@@ -12,6 +12,7 @@ A.add('enquiries', 'Enquiries', async function (root) {
     return h('article', { class: 'box' + (due(r) ? ' hot' : '') },
       h('div', { class: 'row spread' }, h('h3', {}, r.name), h('span', { class: 'pill' + (r.status === 'New' ? ' on' : '') }, r.status)),
       h('p', { class: 'quiet' }, A.day(r.created_at) + ' · ' + r.phone + (r.service ? ' · ' + r.service : '') + (r.source_page ? ' · page ' + r.source_page : '') + (r.lang === 'te' ? ' · Telugu' : '')),
+      r.visit_on && h('p', { class: 'visit' }, 'Wants a site visit on ' + A.day(r.visit_on)),
       r.message && h('p', { class: 'words' }, r.message),
       h('div', { class: 'row', style: 'margin-top:.6rem' }, A.out('Call', 'tel:+' + A.phone(r.phone)), A.out('WhatsApp', A.wa(r.phone, hello))),
       h('div', { class: 'fields' }, A.field('Status', status), A.field('Follow up on', date), A.field('Notes', notes, { wide: true })),

@@ -307,6 +307,54 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--berry);curs
 .credits{padding-left:1.2rem;display:grid;gap:.6rem;font-size:.92rem;overflow-wrap:anywhere}
 .credits p{line-height:1.75}
 
+/* ---------- Added 14 Dec 2026: who we are, rooms, budget, questions, online links, tips ---------- */
+.intro-grid{display:grid;gap:2rem;align-items:center}
+.ticks{list-style:none;padding:0;margin:1.25rem 0 1.5rem;display:grid;gap:.55rem}
+.ticks li{display:flex;gap:.6rem;align-items:flex-start;font-weight:600;color:var(--plum)}
+.ticks .icon{color:var(--berry);margin-top:.1rem;stroke-width:2.4}
+.mosaic{position:relative;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:.75rem;aspect-ratio:5/4}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:16px;box-shadow:0 18px 36px -20px rgba(60,31,60,.6)}
+.mosaic img:first-child{grid-row:1/3}
+.mosaic .tag{left:.75rem;top:.75rem}
+.rooms{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.room{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/3;color:var(--white);text-decoration:none;background:var(--plum);box-shadow:0 14px 30px -18px rgba(60,31,60,.6)}
+.room img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(40,18,40,.88))}
+.room span{position:absolute;left:.9rem;right:.9rem;bottom:.7rem;z-index:1;font:600 1.35rem/1.15 var(--font-head)}
+.plan-grid{display:grid;gap:1rem}
+.plan-card{display:grid;gap:.35rem;align-content:start;padding:1.4rem;border-radius:16px;text-decoration:none;color:var(--white);background:radial-gradient(120% 120% at 100% 0%,#5A2A4A,transparent 60%),var(--plum);box-shadow:0 18px 36px -18px rgba(60,31,60,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+.plan-card h3{color:var(--white)}
+.plan-card p{color:var(--light-rose)}
+.plan-card .ask{display:inline-flex;align-items:center;gap:.4rem;margin-top:.5rem;font-weight:700;color:var(--white)}
+.icon.big{width:40px;height:40px;stroke-width:1.3;color:var(--rose-gold)}
+.narrow-wide{max-width:52rem}
+.faqs{display:grid;gap:.6rem}
+.faq{background:var(--soft-white);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(60,31,60,.06),0 10px 24px -18px rgba(60,31,60,.35)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:56px;padding:.8rem 1.1rem;font-weight:700;color:var(--plum)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blush);color:var(--deep-berry);font-size:1.3rem;font-weight:500}
+.faq[open] summary::after{content:"–"}
+.faq-a{padding:0 1.1rem 1.1rem}
+.faq-a .slot{margin:0}
+.socials{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.btn.social{flex:0 1 auto}
+.btn.social.off{opacity:.55;cursor:default;pointer-events:none}
+.also{margin-top:1.5rem}
+.also .socials{margin:1rem 0 0}
+.foot-social{display:flex;gap:.5rem;margin-top:1rem}
+.foot-social a{justify-content:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--rose-gold)}
+.foot-social a[hidden]{display:none}
+.tips-grid{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
+.tip-card{position:relative;background:var(--soft-white);border:1px solid var(--line);border-radius:16px;padding:1.4rem;box-shadow:0 1px 2px rgba(60,31,60,.06),0 14px 34px -18px rgba(60,31,60,.35)}
+.tip-card b{position:absolute;right:1.2rem;top:1rem;font:600 2.4rem/1 var(--font-head);color:var(--deep-berry)}
+.tip-card h2{font-size:1.5rem;margin:.6rem 0 .4rem}
+.tip-card .icon.big{color:var(--berry)}
+.tip-card a{display:inline-flex;align-items:center;min-height:44px;margin-top:.3rem;font-weight:700}
+@media(min-width:600px){.rooms{grid-template-columns:repeat(3,minmax(0,1fr))}.plan-grid,.tips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.intro-grid{grid-template-columns:1.05fr 1fr;gap:3.5rem}.rooms{grid-template-columns:repeat(4,minmax(0,1fr))}.rooms li:first-child{grid-column:span 2;grid-row:span 2}.rooms li:first-child .room{aspect-ratio:auto;height:100%}.rooms li:first-child span{font-size:1.9rem}}
+@media (hover:hover){.room:hover img{transform:scale(1.06)}.plan-card{transition:transform .25s}.plan-card:hover{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.room img,.plan-card{transition:none}.room:hover img,.plan-card:hover{transform:none}}
+
 /* ============================================================
    GLOSS: soft light, depth and shine on top of the plain design.
    Every text colour pair still reaches 4.5:1. Delete this block

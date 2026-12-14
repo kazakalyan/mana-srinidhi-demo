@@ -89,6 +89,14 @@
   M.onLang(draw);
   M.data.then(function (d) {
     list = M.ready ? ((d && d.projects) || []) : SAMPLE;
-    draw(); fromHash();
+    draw();
+    // Links such as projects/?room=Kitchen from the home page open with that filter set
+    var q = new URLSearchParams(location.search);
+    if (q.get('room')) room.value = q.get('room');
+    if (q.get('service')) service.value = q.get('service');
+    if (room.selectedIndex < 0) room.value = '';
+    if (service.selectedIndex < 0) service.value = '';
+    if (q.get('room') || q.get('service')) filter();
+    fromHash();
   });
 })();

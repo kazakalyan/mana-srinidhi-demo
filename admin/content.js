@@ -32,5 +32,25 @@ A.add('content', 'Content', async function (root) {
       function nice(p) { var d = A.phone(p).slice(2); return '+91 ' + d.slice(0, 5) + ' ' + d.slice(5); }
       await A.db(A.sb.from('site_settings').upsert([{ key: 'phone', value: nice(ph.value) }, { key: 'whatsapp', value: A.phone(wa.value) }, { key: 'email', value: em.value.trim() }, { key: 'estimate_range', value: String(r) }]));
       A.say('Saved. The website changes within a minute.');
-    }, 'btn-berry'))), h('h2', {}, 'Words on the website'), A.field('Search', find), h('div', {}, lists));
+    }, 'btn-berry'))), h('h2', {}, 'Your pages online'), (function () {
+      // Buttons on the website ("Review us on Google", Facebook, Instagram, YouTube) work once a link is saved here
+      var L = [['google_review', 'Google review link', 'On Google, open your Business Profile, tap "Ask for reviews" and copy the link.'],
+        ['facebook', 'Facebook page', 'Open your Facebook page and copy the address, such as https://www.facebook.com/yourpage'],
+        ['instagram', 'Instagram page', 'Such as https://www.instagram.com/yourpage'],
+        ['youtube', 'YouTube channel', 'Such as https://www.youtube.com/@yourchannel']];
+      var boxes = L.map(function (l) { return A.input(set[l[0]] || '', { type: 'url', inputmode: 'url', placeholder: 'https://', maxlength: 200 }); });
+      return h('div', { class: 'box' }, h('p', { class: 'quiet', style: 'margin-bottom:.6rem' }, 'Paste a link and press Save. Leave a box empty to hide that button.'),
+        h('div', { class: 'fields', style: 'margin:0' }, A.field(L[0][1], boxes[0], { hint: L[0][2] }), A.field(L[1][1], boxes[1], { hint: L[1][2] }), A.field(L[2][1], boxes[2], { hint: L[2][2] }), A.field(L[3][1], boxes[3], { hint: L[3][2] })),
+        h('div', { class: 'row', style: 'margin-top:.8rem' }, A.btn('Save', async function () {
+          var keep = [], drop = [];
+          L.forEach(function (l, i) {
+            var v = boxes[i].value.trim();
+            if (v && !/^https:\/\/[^\s<>"]+$/.test(v)) throw new Error(l[1] + ': please paste a full link that starts with https://');
+            if (v) keep.push({ key: l[0], value: v }); else drop.push(l[0]);
+          });
+          if (keep.length) await A.db(A.sb.from('site_settings').upsert(keep));
+          if (drop.length) await A.db(A.sb.from('site_settings').delete().in('key', drop));
+          A.say('Saved. The website changes within a minute.');
+        }, 'btn-berry')));
+    })(), h('h2', {}, 'Words on the website'), A.field('Search', find), h('div', {}, lists));
 });

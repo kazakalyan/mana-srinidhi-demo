@@ -103,6 +103,8 @@
       if (a.dataset.wa === 'design') a.href = link(msg('m_design', a.dataset.item));
       else a.href = link(viewing() ? msg('m_service', viewing()) : msg('m_general'));
     });
+    // "Share this website": sends the home page address, wherever the site is hosted
+    all('[data-share]').forEach(function (a) { a.href = 'https://wa.me/?text=' + encodeURIComponent(msg('m_share') + ' ' + $('.brand').href); });
   }
   function preset(name) { var s = $('#f-service'); if (s && name) s.value = name; if (s && s.selectedIndex < 0) s.value = ''; }
   all('[data-enquire]').forEach(function (a) {
@@ -186,6 +188,10 @@
   }
 
   var form = $('#form');
+  if ($('#f-visit')) {   // a visit day can only be today or later
+    var now = new Date(), two = function (n) { return (n < 10 ? '0' : '') + n; };
+    $('#f-visit').min = now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' + two(now.getDate());
+  }
   if (form) {
     var name = $('#f-name'), phone = $('#f-phone');
     var checkName = function () { return fail(name, 'e-name', name.value.trim() ? '' : msg('e_name')); };
@@ -197,12 +203,13 @@
       var okName = checkName(), okPhone = checkPhone();
       if (!okName) return name.focus();
       if (!okPhone) return phone.focus();
-      var service = $('#f-service').value, note = $('#f-msg').value.trim();
+      var service = $('#f-service').value, note = $('#f-msg').value.trim(), visit = $('#f-visit') ? $('#f-visit').value : '';
       var lines = [service ? msg('m_service', service) : msg('m_general'), '', 'Name: ' + name.value.trim(), 'Phone: ' + phone.value.trim()];
+      if (visit) lines.push(msg('x_visit') + ': ' + new Date(visit + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }));
       if (note) lines.push('Message: ' + note);
       send(form, 'enquiries', {
         name: name.value.trim(), phone: cleanPhone(phone.value), service: service || null, message: note || null,
-        source_page: location.pathname.slice(0, 80), lang: lang
+        source_page: location.pathname.slice(0, 80), lang: lang, visit_on: visit || null
       }, lines.join('\n'), 'x_thanks');
     });
   }
@@ -217,6 +224,17 @@
       var last = a.lastChild;
       if (last.nodeType === 3 && last.nodeValue.trim()) last.nodeValue = s.phone;
     });
+    // Google review, Facebook, Instagram, YouTube: a button works once the owner adds its link.
+    // When at least one link is added, buttons without a link and the note for the owner are hidden.
+    var soc = ['google_review', 'facebook', 'instagram', 'youtube'], any = soc.some(function (k) { return s[k]; });
+    all('[data-social]').forEach(function (a) {
+      var url = s[a.dataset.social];
+      if (url && /^https:\/\//.test(url)) { a.href = url; a.classList.remove('off'); a.removeAttribute('aria-disabled'); }
+      else if (any) a.hidden = true;
+    });
+    if (any) all('.socials ~ .slot').forEach(function (x) { x.hidden = true; });
+    var fs = $('.foot-social');
+    if (fs && soc.slice(1).some(function (k) { return s[k]; })) fs.hidden = false;
     if (s.email) all('a[href^="mailto:"]').forEach(function (a) { a.href = 'mailto:' + s.email; a.lastChild.nodeValue = s.email; });
     (d.text || []).forEach(function (t) {
       if (t.te) TEXT.te[t.key] = t.te;
@@ -233,6 +251,8 @@
         }
       });
     });
+    // A question whose answer box the owner removed ("-") is hidden too
+    all('details.faq').forEach(function (q) { var box = q.querySelector('.slot'); if (box) q.hidden = box.hidden; });
     setLang(lang);
     return d;
   });

@@ -23,6 +23,27 @@ window.MANA_ADMIN = {
 "fill": 1
 },
 {
+"k": "faq_time",
+"en": "How many weeks does a kitchen, or a full 2 BHK, usually take?",
+"te": "ఒక కిచెన్‌కు లేదా పూర్తి 2 BHK కి సాధారణంగా ఎన్ని వారాలు పడుతుంది?",
+"g": "To fill in",
+"fill": 1
+},
+{
+"k": "faq_pay",
+"en": "In how many stages do customers pay, and how: cash, UPI or bank transfer?",
+"te": "కస్టమర్లు ఎన్ని దశల్లో చెల్లిస్తారు, ఎలా: క్యాష్, UPI లేదా బ్యాంక్ ట్రాన్స్‌ఫర్?",
+"g": "To fill in",
+"fill": 1
+},
+{
+"k": "faq_area",
+"en": "Which areas of Hyderabad and nearby towns do you cover?",
+"te": "హైదరాబాద్‌లో, చుట్టుపక్కల ఏ ప్రాంతాలకు వస్తారు?",
+"g": "To fill in",
+"fill": 1
+},
+{
 "k": "hl_own",
 "en": "Is this wording right? Which banks or agents do you work with? Do you charge for this help?",
 "te": "ఈ మాటలు సరిగ్గా ఉన్నాయా? మీరు ఏ బ్యాంకులు, ఏజెంట్లతో పని చేస్తారు? ఈ సహాయానికి ఛార్జ్ ఉందా?",
@@ -675,6 +696,60 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "who",
+"en": "One team for your whole home",
+"te": "మీ ఇల్లు మొత్తానికి ఒకే చోట",
+"g": "Everything else"
+},
+{
+"k": "who_p",
+"en": "MANA SRINIDHI INFRA INTERIORS does home interiors for families in Hyderabad. False ceilings, kitchens, wardrobes, glass, tiles, painting and lighting: you can ask us for all of it in one place, and you speak to the owner directly.",
+"te": "MANA SRINIDHI INFRA INTERIORS హైదరాబాద్ కుటుంబాల ఇళ్లకు ఇంటీరియర్స్ చేస్తుంది. ఫాల్స్ సీలింగ్, కిచెన్, వార్డ్‌రోబ్స్, గ్లాస్, టైల్స్, పెయింటింగ్, లైటింగ్: అన్నీ ఒకే చోట అడగవచ్చు, ఓనర్‌తో నేరుగా మాట్లాడవచ్చు.",
+"g": "Everything else"
+},
+{
+"k": "k1",
+"en": "15 services in one place",
+"te": "ఒకే చోట 15 సర్వీసులు",
+"g": "Everything else"
+},
+{
+"k": "k2",
+"en": "Talk to the owner, Vunnam Mahendra",
+"te": "ఓనర్ వున్నం మహేంద్రతో నేరుగా మాట్లాడండి",
+"g": "Everything else"
+},
+{
+"k": "k3",
+"en": "See the design and price before work starts",
+"te": "పని మొదలయ్యే ముందే డిజైన్, ధర చూడండి",
+"g": "Everything else"
+},
+{
+"k": "k4",
+"en": "A rough budget online in one minute",
+"te": "ఒక్క నిమిషంలో ఆన్‌లైన్‌లో సుమారు బడ్జెట్",
+"g": "Everything else"
+},
+{
+"k": "k5",
+"en": "Help to find a home loan",
+"te": "హోమ్ లోన్ దొరకడంలో సహాయం",
+"g": "Everything else"
+},
+{
+"k": "who_btn",
+"en": "Meet the owner",
+"te": "ఓనర్‌ను కలవండి",
+"g": "Everything else"
+},
+{
+"k": "ideas_tag",
+"en": "Design ideas",
+"te": "డిజైన్ ఐడియాలు",
+"g": "Everything else"
+},
+{
 "k": "services",
 "en": "What we do",
 "te": "మేము చేసే పనులు",
@@ -690,6 +765,60 @@ window.MANA_ADMIN = {
 "k": "designs_p",
 "en": "Tap one you like. We will talk about it on WhatsApp.",
 "te": "నచ్చిన డిజైన్‌ను నొక్కండి. వాట్సాప్‌లో మాట్లాడుకుందాం.",
+"g": "Everything else"
+},
+{
+"k": "rooms",
+"en": "Ideas for every room",
+"te": "ప్రతి గదికి ఐడియాలు",
+"g": "Everything else"
+},
+{
+"k": "rooms_p",
+"en": "Pick a room to see our projects for it.",
+"te": "గదిని ఎంచుకుంటే దానికి సంబంధించిన మా ప్రాజెక్టులు కనిపిస్తాయి.",
+"g": "Everything else"
+},
+{
+"k": "plan",
+"en": "Plan your budget",
+"te": "మీ బడ్జెట్ ప్లాన్ చేసుకోండి",
+"g": "Everything else"
+},
+{
+"k": "plan_est",
+"en": "Free estimate",
+"te": "ఉచిత అంచనా",
+"g": "Everything else"
+},
+{
+"k": "plan_est_p",
+"en": "Pick a room, its size and a grade. See a rough price range in a minute.",
+"te": "గది, దాని సైజు, గ్రేడ్ ఎంచుకోండి. ఒక్క నిమిషంలో సుమారు ధర చూడండి.",
+"g": "Everything else"
+},
+{
+"k": "plan_est_btn",
+"en": "Get my estimate",
+"te": "నా అంచనా చూడండి",
+"g": "Everything else"
+},
+{
+"k": "plan_emi",
+"en": "EMI calculator",
+"te": "EMI కాలిక్యులేటర్",
+"g": "Everything else"
+},
+{
+"k": "plan_emi_p",
+"en": "Type the loan amount, interest and years. See the monthly EMI. For guidance only.",
+"te": "లోన్ మొత్తం, వడ్డీ, సంవత్సరాలు రాయండి. నెలవారీ EMI చూడండి. అవగాహన కోసం మాత్రమే.",
+"g": "Everything else"
+},
+{
+"k": "plan_emi_btn",
+"en": "Check my EMI",
+"te": "నా EMI చూడండి",
 "g": "Everything else"
 },
 {
@@ -723,6 +852,84 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "faq",
+"en": "Questions families ask",
+"te": "కుటుంబాలు అడిగే ప్రశ్నలు",
+"g": "Everything else"
+},
+{
+"k": "fa_q1",
+"en": "No. It is a rough range from our rates. The final price is the written quote you get after we visit and measure your home.",
+"te": "కాదు. అది మా రేట్ల ఆధారంగా సుమారు ధర మాత్రమే. మేము మీ ఇంటికి వచ్చి కొలతలు తీసుకున్నాక ఇచ్చే రాతపూర్వక కొటేషనే ఫైనల్ ధర.",
+"g": "Everything else"
+},
+{
+"k": "fq_q1",
+"en": "Is the online estimate the final price?",
+"te": "ఆన్‌లైన్ అంచనానే ఫైనల్ ధరా?",
+"g": "Everything else"
+},
+{
+"k": "fa_q2",
+"en": "Yes. Every job starts with a visit. We listen, measure, and then show you the design and the price.",
+"te": "అవును. ప్రతి పని ఇంటికి రావడంతోనే మొదలవుతుంది. మీ మాట విని, కొలతలు తీసుకుని, తర్వాత డిజైన్, ధర చూపిస్తాం.",
+"g": "Everything else"
+},
+{
+"k": "fq_q2",
+"en": "Do you come to see my home first?",
+"te": "ముందు మా ఇంటికి వచ్చి చూస్తారా?",
+"g": "Everything else"
+},
+{
+"k": "fq_q3",
+"en": "How long does the work take?",
+"te": "పని ఎంత కాలం పడుతుంది?",
+"g": "Everything else"
+},
+{
+"k": "fq_q4",
+"en": "How do I pay?",
+"te": "డబ్బు ఎలా చెల్లించాలి?",
+"g": "Everything else"
+},
+{
+"k": "fq_q5",
+"en": "Which areas do you work in?",
+"te": "మీరు ఏ ప్రాంతాల్లో పని చేస్తారు?",
+"g": "Everything else"
+},
+{
+"k": "fa_q6",
+"en": "Yes. We help you find a home loan. We are not a bank or lender, and the bank decides the loan.",
+"te": "అవును. హోమ్ లోన్ దొరకడంలో సహాయం చేస్తాం. మేము బ్యాంక్ లేదా లోన్ కంపెనీ కాదు, లోన్ ఇవ్వాలా వద్దా అనేది బ్యాంకే నిర్ణయిస్తుంది.",
+"g": "Everything else"
+},
+{
+"k": "fq_q6",
+"en": "Do you help with home loans?",
+"te": "హోమ్ లోన్ విషయంలో సహాయం చేస్తారా?",
+"g": "Everything else"
+},
+{
+"k": "fa_q7",
+"en": "Yes. See finished homes on the Projects page, or ask us on WhatsApp for more photos.",
+"te": "అవును. ప్రాజెక్టులు పేజీలో పూర్తి చేసిన ఇళ్లు చూడండి, లేదా ఇంకా ఫోటోల కోసం వాట్సాప్‌లో అడగండి.",
+"g": "Everything else"
+},
+{
+"k": "fq_q7",
+"en": "Can I see your work?",
+"te": "మీ పని చూడవచ్చా?",
+"g": "Everything else"
+},
+{
+"k": "more_tips",
+"en": "More ideas and tips before you start",
+"te": "మొదలుపెట్టే ముందు మరిన్ని ఐడియాలు, సూచనలు",
+"g": "Everything else"
+},
+{
 "k": "reviews",
 "en": "Customer reviews",
 "te": "కస్టమర్ల అభిప్రాయాలు",
@@ -732,6 +939,42 @@ window.MANA_ADMIN = {
 "k": "review_btn",
 "en": "Write a review",
 "te": "రివ్యూ రాయండి",
+"g": "Everything else"
+},
+{
+"k": "online",
+"en": "Find us online",
+"te": "ఆన్‌లైన్‌లో మమ్మల్ని చూడండి",
+"g": "Everything else"
+},
+{
+"k": "online_p",
+"en": "Liked our work? A review on Google helps other families find us.",
+"te": "మా పని నచ్చిందా? గూగుల్‌లో మీ రివ్యూ ఇతర కుటుంబాలు మమ్మల్ని కనుక్కోవడానికి సహాయపడుతుంది.",
+"g": "Everything else"
+},
+{
+"k": "soc_g",
+"en": "Review us on Google",
+"te": "గూగుల్‌లో రివ్యూ ఇవ్వండి",
+"g": "Everything else"
+},
+{
+"k": "soc_fb",
+"en": "Facebook",
+"te": "ఫేస్‌బుక్",
+"g": "Everything else"
+},
+{
+"k": "soc_in",
+"en": "Instagram",
+"te": "ఇన్‌స్టాగ్రామ్",
+"g": "Everything else"
+},
+{
+"k": "soc_yt",
+"en": "YouTube",
+"te": "యూట్యూబ్",
 "g": "Everything else"
 },
 {
@@ -762,6 +1005,12 @@ window.MANA_ADMIN = {
 "k": "f_service",
 "en": "What do you need?",
 "te": "మీకు ఏ పని కావాలి?",
+"g": "Everything else"
+},
+{
+"k": "f_visit",
+"en": "Best day for a site visit (you can leave this empty)",
+"te": "ఇంటికి రావడానికి మీకు అనుకూలమైన రోజు (ఖాళీగా వదిలేయవచ్చు)",
 "g": "Everything else"
 },
 {
@@ -813,6 +1062,12 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "n_ideas",
+"en": "Ideas and tips",
+"te": "ఐడియాలు, సూచనలు",
+"g": "Everything else"
+},
+{
 "k": "n_privacy",
 "en": "Privacy and terms",
 "te": "ప్రైవసీ, నిబంధనలు",
@@ -828,6 +1083,12 @@ window.MANA_ADMIN = {
 "k": "contact",
 "en": "Contact",
 "te": "సంప్రదించండి",
+"g": "Everything else"
+},
+{
+"k": "share",
+"en": "Share this website on WhatsApp",
+"te": "ఈ వెబ్‌సైట్‌ను వాట్సాప్‌లో షేర్ చేయండి",
 "g": "Everything else"
 },
 {
@@ -1029,6 +1290,18 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "rv_also",
+"en": "Also review us on Google or Facebook",
+"te": "గూగుల్ లేదా ఫేస్‌బుక్‌లో కూడా రివ్యూ ఇవ్వండి",
+"g": "Everything else"
+},
+{
+"k": "rv_also_p",
+"en": "Your words there help other families in Hyderabad find us.",
+"te": "అక్కడ మీ మాటలు హైదరాబాద్‌లోని ఇతర కుటుంబాలు మమ్మల్ని కనుక్కోవడానికి సహాయపడతాయి.",
+"g": "Everything else"
+},
+{
 "k": "rv_write",
 "en": "Write a review",
 "te": "రివ్యూ రాయండి",
@@ -1050,6 +1323,132 @@ window.MANA_ADMIN = {
 "k": "rv_note",
 "en": "The owner reads each review before it appears here.",
 "te": "ప్రతి రివ్యూను ఓనర్ చూశాకే ఇక్కడ కనిపిస్తుంది.",
+"g": "Everything else"
+},
+{
+"k": "id_h",
+"en": "Ideas and tips",
+"te": "ఐడియాలు, సూచనలు",
+"g": "Everything else"
+},
+{
+"k": "id_h_p",
+"en": "Simple advice before you start your home interiors.",
+"te": "ఇంటీరియర్స్ మొదలుపెట్టే ముందు తెలుసుకోవలసిన సులభమైన సూచనలు.",
+"g": "Everything else"
+},
+{
+"k": "ti_go_est",
+"en": "Try the estimate",
+"te": "అంచనా చూడండి",
+"g": "Everything else"
+},
+{
+"k": "ti_measure",
+"en": "Measure before you call",
+"te": "కాల్ చేసే ముందు కొలతలు తీసుకోండి",
+"g": "Everything else"
+},
+{
+"k": "ti_measure_p",
+"en": "Note the length and width of each room and the ceiling height. Take a few photos of each wall. It helps us give you a closer first estimate.",
+"te": "ప్రతి గది పొడవు, వెడల్పు, సీలింగ్ ఎత్తు రాసుకోండి. ప్రతి గోడకు కొన్ని ఫోటోలు తీయండి. దీంతో మొదటి అంచనా ఇంకా దగ్గరగా చెప్పగలం.",
+"g": "Everything else"
+},
+{
+"k": "ti_points",
+"en": "Plan lights and plugs before carpentry",
+"te": "కార్పెంటరీకి ముందే లైట్లు, ప్లగ్‌లు ప్లాన్ చేయండి",
+"g": "Everything else"
+},
+{
+"k": "ti_points_p",
+"en": "Decide where the TV, fridge, chimney, microwave, water purifier and bedside lamps will go. Wiring is easy to add before cabinets and ceilings are fitted, and hard after.",
+"te": "టీవీ, ఫ్రిజ్, చిమ్నీ, మైక్రోవేవ్, వాటర్ ప్యూరిఫైయర్, బెడ్ పక్కన లైట్లు ఎక్కడ వస్తాయో ముందే నిర్ణయించుకోండి. క్యాబినెట్లు, సీలింగ్ బిగించే ముందు వైరింగ్ వేయడం సులభం, తర్వాత కష్టం.",
+"g": "Everything else"
+},
+{
+"k": "ti_layout",
+"en": "Choose your kitchen shape",
+"te": "మీ కిచెన్ ఆకారం ఎంచుకోండి",
+"g": "Everything else"
+},
+{
+"k": "ti_layout_p",
+"en": "Straight, L-shaped, U-shaped or parallel: the right shape depends on your walls, doors and windows. Keep the sink, stove and fridge close to each other, so cooking takes fewer steps.",
+"te": "స్ట్రెయిట్, L ఆకారం, U ఆకారం లేదా ప్యారలల్: మీ గోడలు, తలుపులు, కిటికీలను బట్టి సరైన ఆకారం మారుతుంది. సింక్, స్టవ్, ఫ్రిజ్ దగ్గర దగ్గరగా ఉంటే వంట చేసేటప్పుడు తక్కువ నడక.",
+"g": "Everything else"
+},
+{
+"k": "ti_board",
+"en": "Use water-proof board where it gets wet",
+"te": "తడి తగిలే చోట వాటర్‌ప్రూఫ్ బోర్డ్ వాడండి",
+"g": "Everything else"
+},
+{
+"k": "ti_board_p",
+"en": "Under the kitchen sink and near bathrooms, ask for BWP (boiling water proof) plywood. Dry places such as wardrobes can use MR (moisture resistant) plywood. Ask which grade is in your quote.",
+"te": "కిచెన్ సింక్ కింద, బాత్రూమ్ దగ్గర BWP (బాయిలింగ్ వాటర్ ప్రూఫ్) ప్లైవుడ్ అడగండి. వార్డ్‌రోబ్ లాంటి పొడి చోట్ల MR (మాయిశ్చర్ రెసిస్టెంట్) ప్లైవుడ్ సరిపోతుంది. మీ కొటేషన్‌లో ఏ గ్రేడ్ ఉందో అడిగి తెలుసుకోండి.",
+"g": "Everything else"
+},
+{
+"k": "ti_finish",
+"en": "Laminate, acrylic or PU paint?",
+"te": "లామినేట్, అక్రిలిక్ లేదా PU పెయింట్?",
+"g": "Everything else"
+},
+{
+"k": "ti_finish_p",
+"en": "Laminate is tough, easy to clean and comes in many colours. Acrylic gives a high, mirror-like shine. PU paint gives a smooth, seamless finish in almost any colour, and usually costs more.",
+"te": "లామినేట్ గట్టిగా ఉంటుంది, శుభ్రం చేయడం సులభం, చాలా రంగుల్లో దొరుకుతుంది. అక్రిలిక్ అద్దంలా మెరుస్తుంది. PU పెయింట్ దాదాపు ఏ రంగులోనైనా నున్నగా, జాయింట్లు లేకుండా వస్తుంది, సాధారణంగా ధర ఎక్కువ.",
+"g": "Everything else"
+},
+{
+"k": "ti_ceil",
+"en": "Pick the right false ceiling",
+"te": "సరైన ఫాల్స్ సీలింగ్ ఎంచుకోండి",
+"g": "Everything else"
+},
+{
+"k": "ti_ceil_p",
+"en": "Gypsum board suits living rooms and bedrooms and works well with hidden cove lights. PVC panels resist water, so they suit bathrooms and balconies. Plan fan and light positions first.",
+"te": "హాల్, బెడ్‌రూమ్‌లకు జిప్సం బోర్డ్ బాగుంటుంది, దాగి ఉండే కోవ్ లైట్లకు సరిపోతుంది. PVC ప్యానెల్స్ నీటిని తట్టుకుంటాయి, అందుకే బాత్రూమ్, బాల్కనీలకు సరిపోతాయి. ముందుగా ఫ్యాన్, లైట్లు ఎక్కడో ప్లాన్ చేయండి.",
+"g": "Everything else"
+},
+{
+"k": "ti_quote",
+"en": "Ask for a clear written quote",
+"te": "స్పష్టమైన రాతపూర్వక కొటేషన్ అడగండి",
+"g": "Everything else"
+},
+{
+"k": "ti_quote_p",
+"en": "A good quote lists each item with its size, material, finish and price, how long the work takes, and when each payment is due. Compare quotes item by item, not only the total.",
+"te": "మంచి కొటేషన్‌లో ప్రతి వస్తువు సైజు, మెటీరియల్, ఫినిష్, ధర, పని ఎంత కాలం పడుతుంది, ఏ దశలో ఎంత చెల్లించాలి అన్నీ ఉంటాయి. మొత్తం ధర మాత్రమే కాదు, ఒక్కో వస్తువు వారీగా పోల్చండి.",
+"g": "Everything else"
+},
+{
+"k": "ti_go_emi",
+"en": "Open the EMI calculator",
+"te": "EMI కాలిక్యులేటర్ తెరవండి",
+"g": "Everything else"
+},
+{
+"k": "ti_emi",
+"en": "Check your EMI before you decide",
+"te": "నిర్ణయించే ముందు మీ EMI చూసుకోండి",
+"g": "Everything else"
+},
+{
+"k": "ti_emi_p",
+"en": "If you need a loan, work out the monthly amount first. Our EMI calculator gives a guide. The bank decides the real rate and amount.",
+"te": "లోన్ కావాలంటే ముందుగా నెలవారీ మొత్తం లెక్క వేసుకోండి. మా EMI కాలిక్యులేటర్ ఒక అవగాహన ఇస్తుంది. అసలు వడ్డీ, మొత్తం బ్యాంకే నిర్ణయిస్తుంది.",
+"g": "Everything else"
+},
+{
+"k": "id_enq",
+"en": "Have a question? Ask us",
+"te": "ఏదైనా సందేహమా? మమ్మల్ని అడగండి",
 "g": "Everything else"
 },
 {
@@ -1122,6 +1521,18 @@ window.MANA_ADMIN = {
 "k": "m_project",
 "en": "Hello MANA SRINIDHI INFRA INTERIORS, I saw the project \"{x}\" on your website. Please share details.",
 "te": "నమస్కారం MANA SRINIDHI INFRA INTERIORS. మీ వెబ్‌సైట్‌లో \"{x}\" ప్రాజెక్ట్ చూశాను. వివరాలు పంపండి.",
+"g": "Everything else"
+},
+{
+"k": "m_share",
+"en": "Have a look at MANA SRINIDHI INFRA INTERIORS, home interiors in Hyderabad:",
+"te": "MANA SRINIDHI INFRA INTERIORS చూడండి, హైదరాబాద్‌లో ఇంటి ఇంటీరియర్స్:",
+"g": "Everything else"
+},
+{
+"k": "x_visit",
+"en": "Visit",
+"te": "ఇంటికి రావలసిన రోజు",
 "g": "Everything else"
 },
 {

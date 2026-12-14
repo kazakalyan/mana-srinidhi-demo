@@ -64,3 +64,4 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
   #print .q-total td{font-weight:700;font-size:13pt;border:0}
   #print .words{margin-top:6mm}
 }
+.visit{margin:.5rem 0 0;font-weight:700;color:var(--deep-berry)}
