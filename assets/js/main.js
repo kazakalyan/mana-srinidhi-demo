@@ -230,10 +230,17 @@
     // The footer icons wait in a <template> until the owner adds a Facebook, Instagram or YouTube link.
     var fs = $('.foot-social'), tpl = $('#foot-social');
     if (fs && tpl && soc.slice(1).some(function (k) { return s[k]; })) { fs.append(tpl.content.cloneNode(true)); fs.hidden = false; }
-    all('[data-social]').forEach(function (a) {
-      var url = s[a.dataset.social];
-      if (url && /^https:\/\//.test(url)) { a.href = url; a.classList.remove('off'); a.removeAttribute('aria-disabled'); }
-      else if (any) a.hidden = true;
+    // A button without a link is a plain label, so search engines do not see a broken link. Give it one: it becomes a real link.
+    all('[data-social]').forEach(function (b) {
+      var url = s[b.dataset.social];
+      if (url && /^https:\/\//.test(url)) {
+        var a = document.createElement('a');
+        a.className = b.className; a.classList.remove('off'); a.dataset.social = b.dataset.social;
+        if (b.getAttribute('aria-label')) a.setAttribute('aria-label', b.getAttribute('aria-label'));
+        a.href = url; a.target = '_blank'; a.rel = 'noopener';
+        while (b.firstChild) a.appendChild(b.firstChild);
+        b.replaceWith(a);
+      } else if (any) b.hidden = true;
     });
     if (any) all('.socials ~ .slot').forEach(function (x) { x.hidden = true; });
     if (s.email) all('a[href^="mailto:"]').forEach(function (a) { a.href = 'mailto:' + s.email; a.lastChild.nodeValue = s.email; });
