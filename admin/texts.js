@@ -1508,6 +1508,18 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "more_ideas",
+"en": "More design ideas",
+"te": "మరిన్ని డిజైన్ ఐడియాలు",
+"g": "Everything else"
+},
+{
+"k": "ideas_note",
+"en": "Examples from other homes to help you choose, not our own work. Tap a photo to see it large. Credits are on the Privacy page.",
+"te": "మీరు ఎంచుకోవడానికి ఇతర ఇళ్ల ఉదాహరణలు, మా పని కాదు. పెద్దగా చూడడానికి ఫోటో నొక్కండి. క్రెడిట్స్ ప్రైవసీ పేజీలో ఉన్నాయి.",
+"g": "Everything else"
+},
+{
 "k": "sv_h",
 "en": "Our services",
 "te": "మా సర్వీసులు",

@@ -436,10 +436,11 @@ html[lang=te] .hero h1{font-size:clamp(1.9rem,6.6vw,3.1rem)}
 .tel{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:.5rem}
 fieldset.reply{border:0;padding:0;margin:0;min-width:0}
 fieldset.reply legend{font-weight:700;color:var(--plum);margin-bottom:.3rem;padding:0}
-.choices{display:flex;flex-wrap:wrap;gap:.5rem}
-.choice{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.5rem .95rem;margin:0;border:1.5px solid var(--field-line);border-radius:10px;background:var(--white);font-weight:600;cursor:pointer}
+/* Choice tiles (estimate and enquiry forms share one look): equal widths in each row, the same height and the same selected style */
+.choices{display:grid;gap:.6rem}
+.choice{display:flex;align-items:center;gap:.7rem;min-height:56px;padding:.6rem 1rem;margin:0;border:1.5px solid var(--field-line);border-radius:10px;background:var(--white);font-weight:500;cursor:pointer}
 .choice:has(input:checked){border-color:var(--berry);background:var(--blush)}
-.choice input{width:20px;height:20px;margin:0;accent-color:var(--berry)}
+.choice input{width:22px;height:22px;margin:0;accent-color:var(--berry);flex:none}
 details.more{border-top:1px solid var(--line);padding-top:.25rem}
 details.more summary{min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--deep-berry);cursor:pointer}
 details.more[open]{display:grid;gap:1.1rem}
@@ -469,9 +470,9 @@ html.typing .bar{transform:translateY(110%)}
 .result .demo-rates{margin-top:.8rem;opacity:.92}
 .result-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
 /* Estimate: one room or the whole home */
-.choices.two{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}
 .choices.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.choices.three .choice{padding:.6rem .7rem;gap:.5rem}
+.choices.three .choice{padding:.55rem .6rem;gap:.45rem;font-weight:600}
+@media(min-width:600px){.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .h-rooms{display:grid;gap:.5rem}
 .h-row{display:flex;align-items:center;gap:.6rem;min-height:52px;padding:.35rem .5rem .35rem .8rem;border:1.5px solid var(--field-line);border-radius:10px;background:var(--white)}
 .h-row:has(:checked){border-color:var(--berry)}
