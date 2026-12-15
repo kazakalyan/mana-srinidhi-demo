@@ -454,3 +454,16 @@ html.typing .bar{transform:translateY(110%)}
 .result .covers li{margin-top:.15rem}
 .result .demo-rates{margin-top:.8rem;opacity:.92}
 .result-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+/* Estimate: one room or the whole home */
+.choices.two{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}
+.choices.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choices.three .choice{padding:.6rem .7rem;gap:.5rem}
+.h-rooms{display:grid;gap:.5rem}
+.h-row{display:flex;align-items:center;gap:.6rem;min-height:52px;padding:.35rem .5rem .35rem .8rem;border:1.5px solid var(--field-line);border-radius:10px;background:var(--white)}
+.h-row:has(:checked){border-color:var(--berry)}
+.h-pick{flex:1;display:flex;align-items:center;gap:.7rem;margin:0;font-weight:600;cursor:pointer;min-height:44px}
+.h-pick input{width:22px;height:22px;accent-color:var(--berry);flex:none}
+#es-home .h-row .h-size{width:5.5rem;min-height:44px;text-align:right;flex:none}
+.h-row .unit{font-size:.85rem;color:var(--deep-berry);min-width:2.4rem}
+#es-home .h-row:not(:has(:checked)) .h-size{opacity:.55}
+.result dt{color:var(--light-rose)}

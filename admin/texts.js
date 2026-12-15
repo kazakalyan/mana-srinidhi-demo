@@ -825,8 +825,8 @@ window.MANA_ADMIN = {
 },
 {
 "k": "plan_est_p",
-"en": "Pick a room, its size and a grade. See a rough price range in a minute.",
-"te": "గది, దాని సైజు, గ్రేడ్ ఎంచుకోండి. ఒక్క నిమిషంలో సుమారు ధర చూడండి.",
+"en": "Price one room, or your whole home room by room. See a rough range in a minute.",
+"te": "ఒక గదికి, లేదా ఇల్లు మొత్తానికి గది గదికీ ధర చూడండి. ఒక్క నిమిషంలో సుమారు ధర.",
 "g": "Everything else"
 },
 {
@@ -1532,6 +1532,90 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "hr_living",
+"en": "Living room",
+"te": "హాల్",
+"g": "Everything else"
+},
+{
+"k": "hs_living",
+"en": "Living room: size in square feet",
+"te": "హాల్: సైజు (చదరపు అడుగులు)",
+"g": "Everything else"
+},
+{
+"k": "hr_kitchen",
+"en": "Kitchen",
+"te": "కిచెన్",
+"g": "Everything else"
+},
+{
+"k": "hs_kitchen",
+"en": "Kitchen: size in square feet",
+"te": "కిచెన్: సైజు (చదరపు అడుగులు)",
+"g": "Everything else"
+},
+{
+"k": "hr_bed1",
+"en": "Main bedroom",
+"te": "మెయిన్ బెడ్‌రూమ్",
+"g": "Everything else"
+},
+{
+"k": "hs_bed1",
+"en": "Main bedroom: size in square feet",
+"te": "మెయిన్ బెడ్‌రూమ్: సైజు (చదరపు అడుగులు)",
+"g": "Everything else"
+},
+{
+"k": "hr_bed2",
+"en": "Second bedroom",
+"te": "రెండో బెడ్‌రూమ్",
+"g": "Everything else"
+},
+{
+"k": "hs_bed2",
+"en": "Second bedroom: size in square feet",
+"te": "రెండో బెడ్‌రూమ్: సైజు (చదరపు అడుగులు)",
+"g": "Everything else"
+},
+{
+"k": "hr_kids",
+"en": "Kids room",
+"te": "పిల్లల గది",
+"g": "Everything else"
+},
+{
+"k": "hs_kids",
+"en": "Kids room: size in square feet",
+"te": "పిల్లల గది: సైజు (చదరపు అడుగులు)",
+"g": "Everything else"
+},
+{
+"k": "hr_dining",
+"en": "Dining area",
+"te": "డైనింగ్",
+"g": "Everything else"
+},
+{
+"k": "hs_dining",
+"en": "Dining area: size in square feet",
+"te": "డైనింగ్: సైజు (చదరపు అడుగులు)",
+"g": "Everything else"
+},
+{
+"k": "hr_pooja",
+"en": "Pooja room",
+"te": "పూజ గది",
+"g": "Everything else"
+},
+{
+"k": "hs_pooja",
+"en": "Pooja room: size in square feet",
+"te": "పూజ గది: సైజు (చదరపు అడుగులు)",
+"g": "Everything else"
+},
+{
 "k": "es_h",
 "en": "Free estimate",
 "te": "ఉచిత అంచనా",
@@ -1541,6 +1625,36 @@ window.MANA_ADMIN = {
 "k": "es_h_p",
 "en": "Answer three questions about your home in Hyderabad.",
 "te": "హైదరాబాద్‌లోని మీ ఇంటి గురించి మూడు ప్రశ్నలకు జవాబు చెప్పండి.",
+"g": "Everything else"
+},
+{
+"k": "es_mode",
+"en": "What would you like to price?",
+"te": "దేనికి ధర చూడాలి?",
+"g": "Everything else"
+},
+{
+"k": "es_m_room",
+"en": "One room",
+"te": "ఒక గది",
+"g": "Everything else"
+},
+{
+"k": "es_m_room_p",
+"en": "Kitchen, bedroom, living room and more",
+"te": "కిచెన్, బెడ్‌రూమ్, హాల్ ఇంకా",
+"g": "Everything else"
+},
+{
+"k": "es_m_home",
+"en": "Whole home",
+"te": "ఇల్లు మొత్తం",
+"g": "Everything else"
+},
+{
+"k": "es_m_home_p",
+"en": "Room by room, with a total",
+"te": "గది గదికీ, మొత్తం కలిపి",
 "g": "Everything else"
 },
 {
@@ -1559,6 +1673,24 @@ window.MANA_ADMIN = {
 "k": "es_hint",
 "en": "Not sure? Multiply length by width. A room 10 feet by 12 feet is 120.",
 "te": "తెలియకపోతే పొడవును వెడల్పుతో గుణించండి. 10 అడుగులు × 12 అడుగుల గది అంటే 120.",
+"g": "Everything else"
+},
+{
+"k": "es_bhk",
+"en": "Your home",
+"te": "మీ ఇల్లు",
+"g": "Everything else"
+},
+{
+"k": "es_rooms",
+"en": "Rooms to do, and their size",
+"te": "చేయించాల్సిన గదులు, వాటి సైజు",
+"g": "Everything else"
+},
+{
+"k": "es_rooms_p",
+"en": "Typical sizes are filled in. Change them to match your home.",
+"te": "సాధారణ సైజులు ముందే నింపాం. మీ ఇంటికి తగ్గట్టు మార్చండి.",
 "g": "Everything else"
 },
 {
@@ -1907,6 +2039,24 @@ window.MANA_ADMIN = {
 "k": "x_includes",
 "en": "This estimate covers:",
 "te": "ఈ అంచనాలో ఉన్నవి:",
+"g": "Everything else"
+},
+{
+"k": "x_total",
+"en": "Whole home total",
+"te": "ఇల్లు మొత్తం కలిపి",
+"g": "Everything else"
+},
+{
+"k": "x_e_home",
+"en": "Tick at least one room and give its size (10 to 20,000 sq ft).",
+"te": "కనీసం ఒక గదిని ఎంచుకుని దాని సైజు ఇవ్వండి (10 నుంచి 20,000 చ.అ.).",
+"g": "Everything else"
+},
+{
+"k": "x_no_rate",
+"en": "ask us",
+"te": "మమ్మల్ని అడగండి",
 "g": "Everything else"
 },
 {
