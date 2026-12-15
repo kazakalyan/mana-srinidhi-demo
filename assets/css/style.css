@@ -162,6 +162,8 @@ html[lang=te] .page-head h1{font-size:clamp(1.8rem,6.4vw,2.8rem);line-height:1.3
 .notice{border-left:4px solid var(--berry);padding:.2rem 0 .2rem 1rem;font-weight:600;color:var(--plum)}
 .slot.filled{border:0;padding:0;background:none}
 .slot.filled strong{display:none}
+.slot.demo-ans::before{content:attr(data-tag);display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.02em;color:var(--deep-berry);background:var(--blush);border:1px solid var(--light-rose);border-radius:999px;padding:.1rem .55rem;margin-bottom:.35rem}
+.on-plum .slot.demo-ans::before,.stats-band .slot.demo-ans::before{color:var(--plum);background:var(--light-rose);border-color:var(--light-rose)}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{font-weight:700;color:var(--plum);padding:0;margin-bottom:.4rem}
 
@@ -439,3 +441,16 @@ html.typing .bar{transform:translateY(110%)}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
 .p-acts{display:flex;flex-wrap:wrap;gap:.6rem}
 .sent .row{display:flex;flex-wrap:wrap;gap:.6rem}
+
+/* Numbers under the home banner (owner answers; the release build shows them only once answered) */
+.stats-band{background:var(--soft-white);border-bottom:1px solid var(--light-rose);padding:1.4rem 0}
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem 1rem;text-align:center;align-items:end}
+.stats .slot.filled p,.stats .stat{font-family:var(--font-head);font-weight:700;color:var(--plum);font-size:clamp(1.1rem,4.6vw,1.9rem);line-height:1.12;text-wrap:balance;font-variant-numeric:lining-nums}
+.stats .slot:not(.filled){text-align:left;font-size:.85rem}
+@media (max-width:600px){.stats:has(.slot:not(.filled)){grid-template-columns:1fr}}
+.stats .slot.demo-ans::before{margin-bottom:.25rem}
+.result .covers{margin-top:.9rem;text-align:left}
+.result .covers ul{margin:.35rem 0 0 1.1rem;list-style:disc}
+.result .covers li{margin-top:.15rem}
+.result .demo-rates{margin-top:.8rem;opacity:.92}
+.result-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}

@@ -269,6 +269,10 @@
     // "Get a quote for something similar" on a project brings its reference here
     var q = new URLSearchParams(location.search), project = /^p\d{1,10}$/.test(q.get('project') || '') ? q.get('project') : null;
     if (q.get('service')) preset(q.get('service'));
+    if (q.get('est') && $('#f-msg') && !$('#f-msg').value) {   // from the Estimate page: the estimate goes into the message
+      $('#f-msg').value = msg('x_est_msg', q.get('est').slice(0, 160));
+      var more = $('#f-msg').closest('details'); if (more) more.open = true;
+    }
     showProject = function (d) {
       var chip = $('#f-project'), p = project && d && (d.projects || []).find(function (x) { return x.id === project; });
       if (!p) { project = null; chip.hidden = true; return; }
@@ -390,6 +394,10 @@
           slot.hidden = t.en.trim() === '-';   // the owner chose to remove this box (a release build hides unanswered boxes from the start)
           slot.classList.add('filled');
           if (!t.te) TEXT.te[l.key] = t.en;
+          if (msg('x_sample_ans')) {   // demo copies only: a filled box still says it is a sample answer
+            slot.classList.add('demo-ans');
+            var tag = function () { slot.dataset.tag = msg('x_sample_ans'); }; tag(); later.push(tag);
+          }
         }
       });
     });

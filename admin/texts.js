@@ -23,6 +23,20 @@ window.MANA_ADMIN = {
 "fill": 1
 },
 {
+"k": "st_years",
+"en": "How many years have you worked on homes in Hyderabad? Write it short, for example: 15+ years in Hyderabad",
+"te": "హైదరాబాద్‌లో ఎన్ని సంవత్సరాలుగా ఇళ్ల పని చేస్తున్నారు? చిన్నగా రాయండి, ఉదాహరణకు: హైదరాబాద్‌లో 15+ సంవత్సరాలు",
+"g": "To fill in",
+"fill": 1
+},
+{
+"k": "st_homes",
+"en": "How many homes have you finished? Write it short, for example: 100+ homes finished",
+"te": "ఎన్ని ఇళ్లు పూర్తి చేశారు? చిన్నగా రాయండి, ఉదాహరణకు: 100+ ఇళ్లు పూర్తి",
+"g": "To fill in",
+"fill": 1
+},
+{
 "k": "faq_time",
 "en": "How many weeks does a kitchen, or a full 2 BHK, usually take?",
 "te": "ఒక కిచెన్‌కు లేదా పూర్తి 2 BHK కి సాధారణంగా ఎన్ని వారాలు పడుతుంది?",
@@ -705,6 +719,12 @@ window.MANA_ADMIN = {
 "k": "x_idea",
 "en": "Design idea",
 "te": "డిజైన్ ఐడియా",
+"g": "Everything else"
+},
+{
+"k": "st_svc",
+"en": "15 services in one place",
+"te": "ఒకే చోట 15 సర్వీసులు",
 "g": "Everything else"
 },
 {
@@ -1869,6 +1889,36 @@ window.MANA_ADMIN = {
 "k": "x_try",
 "en": "Try again",
 "te": "మళ్లీ ప్రయత్నించండి",
+"g": "Everything else"
+},
+{
+"k": "x_sample_ans",
+"en": "Sample answer",
+"te": "నమూనా జవాబు",
+"g": "Everything else"
+},
+{
+"k": "x_demo_rates",
+"en": "Demo: sample Hyderabad market rates, not this firm's own prices.",
+"te": "డెమో: హైదరాబాద్ మార్కెట్ నమూనా రేట్లు, ఈ సంస్థ సొంత ధరలు కావు.",
+"g": "Everything else"
+},
+{
+"k": "x_includes",
+"en": "This estimate covers:",
+"te": "ఈ అంచనాలో ఉన్నవి:",
+"g": "Everything else"
+},
+{
+"k": "x_book",
+"en": "Book a free site visit",
+"te": "ఉచిత సైట్ విజిట్ బుక్ చేయండి",
+"g": "Everything else"
+},
+{
+"k": "x_est_msg",
+"en": "I saw an estimate of {x}. Please visit to measure and give a final quote.",
+"te": "నేను {x} అంచనా చూశాను. దయచేసి వచ్చి కొలతలు తీసుకుని ఫైనల్ కొటేషన్ ఇవ్వండి.",
 "g": "Everything else"
 },
 {
