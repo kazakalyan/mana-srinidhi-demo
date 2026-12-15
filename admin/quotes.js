@@ -23,7 +23,12 @@ A.add('quotes', 'Quotations', async function (root) {
   function lineText(i) { return '• ' + i.name + ': ' + i.qty + ' ' + i.unit + ' × ' + A.rupees(i.rate) + ' = ' + A.rupees(i.qty * i.rate); }
   function text(q) {
     return ['Hello ' + q.customer + ',', 'Quotation ' + A.qref(q) + ' from ' + company(q).name + ', ' + A.day(q.quote_date) + ':', ''].concat(q.items.map(lineText),
-      ['', 'Total: ' + A.rupees(q.total)], q.valid_until ? ['Valid until ' + A.day(q.valid_until) + '.'] : [], q.notes ? ['', q.notes] : []).join('\n');
+      ['', 'Total: ' + A.rupees(q.total)], q.valid_until ? ['Valid until ' + A.day(q.valid_until) + '.'] : [], q.notes ? ['', q.notes] : [], online(q)).join('\n');
+  }
+  // A quotation from an enquiry can be seen and accepted on the website (Track my home), with the reference and the phone's last 4 digits
+  function online(q) {
+    var e = q.enquiry_id && enq[q.enquiry_id];
+    return e && e.ref ? ['', 'See it and accept it online: ' + new URL('../track/?ref=' + encodeURIComponent(e.ref), location.href).href + ' (type the last 4 digits of your phone' + (e.email ? ' or your email' : '') + ')'] : [];
   }
   // WhatsApp only to the customer's own number; never a share without a recipient
   function share(q) { return A.phone(q.phone) ? A.wa(q.phone, text(q)) : null; }

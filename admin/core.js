@@ -92,6 +92,20 @@ window.A = (function () {
   A.month = function (ym) { return new Date(ym + '-01T00:00:00+05:30').toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }); };
   var inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2, minimumFractionDigits: 0 });
   A.rupees = function (x) { return inr.format(Number(x) || 0); };
+  // Amount in words, Indian style, for receipts: "Rupees one lakh twenty thousand only"
+  A.words = function (x) {
+    var a = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'],
+      t = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+    function two(n) { return n < 20 ? a[n] : t[Math.floor(n / 10)] + (n % 10 ? '-' + a[n % 10] : ''); }
+    function three(n) { return n >= 100 ? a[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' ' + two(n % 100) : '') : two(n); }
+    var r = Math.floor(x), p = Math.round((x - r) * 100), out = [];
+    if (r >= 1e7) out.push(three(Math.floor(r / 1e7)) + ' crore');
+    if (Math.floor(r / 1e5) % 100) out.push(two(Math.floor(r / 1e5) % 100) + ' lakh');
+    if (Math.floor(r / 1000) % 100) out.push(two(Math.floor(r / 1000) % 100) + ' thousand');
+    if (r % 1000) out.push(three(r % 1000));
+    return 'Rupees ' + (out.join(' ') || 'zero') + (p ? ' and ' + two(p) + ' paise' : '') + ' only';
+  };
+  A.rno = function (id) { return 'R-' + String(id).padStart(5, '0'); };
   A.num = function (v) { v = String(v).replace(/[,\s₹]/g, ''); return v === '' ? null : Number(v); };
   // Phone numbers, in one place for every screen. New enquiries keep the country code (+65…).
   // Older ones were Indian mobiles typed as 10 digits; only those get 91 in front. Nothing else is guessed.

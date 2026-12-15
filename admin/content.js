@@ -55,5 +55,16 @@ A.add('content', 'Content', async function (root) {
           if (drop.length) await A.db(A.sb.from('site_settings').delete().in('key', drop));
           A.say('Saved. The website changes within a minute.');
         }, 'btn-berry')));
+    })(), h('h2', {}, 'Payments by UPI'), (function () {
+      // Customers see "Pay by UPI" for their next payment on Track my home. The ID is not shown anywhere else on the website.
+      var up = A.input(set.upi || '', { maxlength: 130, autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', placeholder: 'For example: 9876543210@ybl' });
+      return h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Your UPI ID', up, { wide: true,
+          hint: 'Customers then see "Pay by UPI" for their next payment on Track my home, with the amount filled in. A business UPI ID (Google Pay for Business, PhonePe Business or Paytm for Business, all free) works best. Pay yourself ₹1 from Track my home first to check it. Leave empty to hide the button.' })),
+        h('div', { class: 'row', style: 'margin-top:.8rem' }, A.btn('Save', async function () {
+          var v = up.value.trim();
+          if (v && !/^[A-Za-z0-9._-]{2,64}@[A-Za-z0-9.-]{2,64}$/.test(v)) throw new Error('That does not look like a UPI ID. It has one @, like 9876543210@ybl or name@okaxis.');
+          if (v) await A.db(A.sb.from('site_settings').upsert([{ key: 'upi', value: v }])); else await A.db(A.sb.from('site_settings').delete().eq('key', 'upi'));
+          A.say(v ? 'Saved. Customers see Pay by UPI on Track my home.' : 'Removed. The Pay by UPI button is hidden.');
+        }, 'btn-berry')));
     })(), h('h2', {}, 'Words on the website'), A.field('Search', find), h('div', {}, lists));
 });

@@ -6,7 +6,7 @@ A.add('orders', 'Orders', async function (root) {
   var list = [], links = {};
   function trackLink(o) { return new URL('../track/?ref=' + encodeURIComponent(o.ref), location.href).href; }
   async function load() {
-    var r = await Promise.all([A.db(A.sb.rpc('owner_orders')), A.db(A.sb.from('site_settings').select('key,value').in('key', ['google_review', 'facebook', 'justdial', 'sulekha']))]);
+    var r = await Promise.all([A.db(A.sb.rpc('owner_orders')), A.db(A.sb.from('site_settings').select('key,value').in('key', ['google_review', 'facebook', 'justdial', 'sulekha', 'owner_name', 'phone', 'email']))]);
     list = r[0]; links = {}; r[1].forEach(function (x) { links[x.key] = x.value; }); draw();
   }
   // Asks every customer the same way, happy or not: review sites do not allow asking only happy customers
@@ -14,6 +14,26 @@ A.add('orders', 'Orders', async function (root) {
     var where = [['Google', links.google_review], ['Facebook', links.facebook], ['Justdial', links.justdial], ['Sulekha', links.sulekha]].filter(function (x) { return x[1]; });
     return 'Hello ' + (o.name || '') + ', thank you for choosing us for your ' + (o.service || 'home') + '. We would like to hear how it went. Please write a few words here: ' + new URL('../reviews/', location.href).href +
       (where.length ? '\nOr on ' + where.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n') : '');
+  }
+  // A receipt for one payment received: printed or saved as PDF, or sent on WhatsApp or email. Not a tax invoice.
+  function paidSoFar(o) { return o.payments.reduce(function (s, p) { return s + (p.paid_on ? Number(p.amount) : 0); }, 0); }
+  function receiptText(o, p) {
+    return ['Payment receipt ' + A.rno(p.id) + ' from MANA SRINIDHI INFRA INTERIORS', 'Date: ' + A.day(p.paid_on), 'Received from: ' + (o.name || '') + (o.ref ? ' (' + o.ref + ')' : ''),
+      'Amount: ' + A.rupees(p.amount) + ' (' + A.words(Number(p.amount)) + ')', 'For: ' + p.label + (o.service ? ', ' + o.service : ''),
+      p.paid_by ? 'Paid by: ' + p.paid_by + (p.paid_ref ? ', transaction ID ' + p.paid_ref : '') : null,
+      'Paid so far: ' + A.rupees(paidSoFar(o)) + ' of ' + A.rupees(o.value) + '. Still to pay: ' + A.rupees(Math.max(0, o.value - paidSoFar(o))) + '.', '', 'Thank you. ' + (links.owner_name || 'Vunnam Mahendra') + ', ' + (links.phone || '+91 83744 36496')].filter(function (x) { return x !== null; }).join('\n');
+  }
+  function printReceipt(o, p) {
+    var pr = document.getElementById('print'), paid = paidSoFar(o);
+    pr.replaceChildren(h('div', { class: 'q-head' }, h('div', {}, h('img', { src: '../assets/img/logo-full.webp', alt: 'MANA SRINIDHI INFRA INTERIORS', class: 'q-logo' }),
+        links.owner_name || 'Vunnam Mahendra', h('br'), links.phone || '+91 83744 36496', h('br'), links.email || 'umahendra1993@gmail.com'),
+        h('div', {}, h('h1', {}, 'Payment receipt'), 'No. ' + A.rno(p.id), h('br'), A.day(p.paid_on))),
+      h('p', {}, 'Received from ', h('strong', {}, o.name || ''), o.ref ? ', reference ' + o.ref : '', o.service ? ', ' + o.service : '', '.'),
+      h('p', { style: 'font-size:20pt;font-weight:800;margin:4mm 0 0' }, A.rupees(p.amount)), h('p', {}, A.words(Number(p.amount))),
+      h('table', { style: 'margin-top:5mm' }, h('tbody', {}, [['For', p.label], ['Paid by', (p.paid_by || 'Not recorded') + (p.paid_ref ? ', transaction ID ' + p.paid_ref : '')],
+        ['Order', A.oref(o.id) + ', value ' + A.rupees(o.value)], ['Paid so far', A.rupees(paid)], ['Still to pay', A.rupees(Math.max(0, o.value - paid))]].map(function (x) { return h('tr', {}, h('th', {}, x[0]), h('td', {}, x[1])); }))),
+      h('p', { class: 'words' }, 'This is a receipt for a payment received. It is not a tax invoice.'));
+    var old = document.title; document.title = 'Receipt ' + A.rno(p.id) + ' ' + (o.name || ''); window.print(); document.title = old;
   }
   function money(v) { var x = A.num(v); if (x === null || !(x >= 0 && x < 1e9)) throw new Error('Amounts must be numbers.'); return x; }
 
@@ -42,15 +62,22 @@ A.add('orders', 'Orders', async function (root) {
     var paid = o.payments.reduce(function (s, p) { return s + (p.paid_on ? Number(p.amount) : 0); }, 0);
     function row(p) {
       var lb = A.input(p.label || '', { maxlength: 80 }), am = A.input(p.amount === undefined ? '' : p.amount, { inputmode: 'decimal' }),
-        du = A.input(p.due_on || '', { type: 'date' }), pd = A.input(p.paid_on || '', { type: 'date' });
-      return h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Stage', lb), A.field('Amount ₹', am), A.field('Due by', du), A.field('Paid on (leave empty if not paid)', pd)),
+        du = A.input(p.due_on || '', { type: 'date' }), pd = A.input(p.paid_on || '', { type: 'date' }),
+        by = A.pick([['', 'Choose'], 'UPI', 'Cash', 'Bank transfer', 'Cheque', 'Card'], p.paid_by || ''), tx = A.input(p.paid_ref || '', { maxlength: 60, autocomplete: 'off' });
+      var d = A.phone(o.phone_e164 || o.phone);
+      return h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Stage', lb), A.field('Amount ₹', am), A.field('Due by', du), A.field('Paid on (leave empty if not paid)', pd),
+          A.field('Paid by', by), A.field('Transaction ID or cheque number (optional)', tx, { hint: 'For UPI, the 12-digit UTR from the payment message.' })),
         h('div', { class: 'row', style: 'margin-top:.6rem' }, A.btn(p.id ? 'Save' : 'Add', async function () {
-          var v = { label: lb.value.trim(), amount: money(am.value), due_on: du.value || null, paid_on: pd.value || null };
+          var v = { label: lb.value.trim(), amount: money(am.value), due_on: du.value || null, paid_on: pd.value || null, paid_by: pd.value ? by.value || null : null, paid_ref: pd.value ? tx.value.trim() || null : null };
           if (!v.label) { lb.focus(); throw new Error('Please name this stage, for example Booking advance.'); }
           if (p.id) await A.db(A.sb.from('order_payments').update(v).eq('id', p.id));
           else await A.db(A.sb.from('order_payments').insert(Object.assign({ order_id: o.id, sort: o.payments.length }, v)));
           A.say('Saved'); await load();
-        }, 'btn-berry'), p.id && A.btn('Delete', async function () { if (!confirm('Delete this payment stage?')) return; await A.db(A.sb.from('order_payments').delete().eq('id', p.id)); A.say('Deleted'); await load(); }, 'btn-plain')));
+        }, 'btn-berry'), p.id && A.btn('Delete', async function () { if (!confirm('Delete this payment stage?')) return; await A.db(A.sb.from('order_payments').delete().eq('id', p.id)); A.say('Deleted'); await load(); }, 'btn-plain')),
+        p.id && p.paid_on ? h('div', { class: 'row', style: 'margin-top:.5rem' }, h('span', { class: 'pill done' }, 'Receipt ' + A.rno(p.id)),
+          A.btn('Print or save receipt', function () { printReceipt(o, p); }, 'btn-plain'),
+          d ? A.out('Send receipt on WhatsApp', A.wa(o.phone_e164 || o.phone, receiptText(o, p)), 'btn-plain')
+            : o.email ? A.out('Send receipt by email', 'mailto:' + o.email + '?subject=' + encodeURIComponent('Receipt ' + A.rno(p.id)) + '&body=' + encodeURIComponent(receiptText(o, p)), 'btn-plain') : null) : null);
     }
     return h('details', { class: 'box' }, h('summary', {}, 'Payments: ' + A.rupees(paid) + ' paid of ' + A.rupees(o.value)),
       !o.payments.length && h('div', { class: 'row', style: 'margin:.6rem 0' }, A.btn('Add the usual 3 stages (10%, 50%, 40%)', async function () {

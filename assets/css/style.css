@@ -506,6 +506,36 @@ html.typing .bar{transform:translateY(110%)}
 .track-pay .paid dt small::before{content:'✓ '}
 .track-pay .sum dt{font-weight:700}
 .track-pay .sum + .sum dd{color:var(--berry)}
+.linkish{background:none;border:0;padding:.35rem 0;min-height:44px;font:inherit;font-weight:700;color:var(--deep-berry);text-decoration:underline;cursor:pointer}
+.track-pay dt .linkish{display:block;min-height:0;padding:.15rem 0;font-size:.9rem}
+.track-upi{margin-top:1.1rem;padding-top:1rem;border-top:2px solid var(--light-rose);display:grid;gap:.55rem;justify-items:start}
+.track-upi .upi-id{font-weight:600;color:var(--plum);overflow-wrap:anywhere}
+.track-upi .upi-id .linkish{min-height:0;padding:0 .3rem}
+.track-quote .scroll{overflow-x:auto}
+.track-quote table{width:100%;border-collapse:collapse;margin-top:.9rem}
+.track-quote th,.track-quote td{text-align:left;padding:.55rem .3rem;border-bottom:1px solid var(--light-rose);vertical-align:top;color:var(--plum)}
+.track-quote td small{display:block;color:var(--deep-berry);font-size:.85rem}
+.track-quote .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.track-quote .total th,.track-quote .total td{font-weight:700;font-size:1.1rem;border-bottom:0}
+.track-quote .q-notes{margin-top:.8rem;white-space:pre-line}
+.track-quote > .btn{margin-top:1rem}
+.track-accept{margin-top:1.2rem;padding:1rem;border-radius:12px;background:var(--blush);border:1.5px solid var(--light-rose);display:grid;gap:.75rem}
+.track-accept h3{margin:0}
+.track-accept .choice{min-height:56px}
+.track-accept .btn{justify-self:start}
+/* Receipt: printed on its own, everything else hidden */
+#receipt{display:none}
+@media print{
+  html.printing body>*:not(#receipt){display:none!important}
+  html.printing #receipt{display:block;color:#000;font:11pt/1.5 var(--font-body)}
+  #receipt .rc-head{display:flex;justify-content:space-between;gap:2rem;border-bottom:3px solid var(--plum);padding-bottom:5mm;margin-bottom:6mm}
+  #receipt h1{font-size:18pt;color:var(--plum);margin:0 0 2mm}
+  #receipt img{width:55mm;height:auto}
+  #receipt .rc-amount{font-size:22pt;font-weight:800;margin:4mm 0 0}
+  #receipt table{border-collapse:collapse;margin:5mm 0;width:100%}
+  #receipt th,#receipt td{text-align:left;padding:2mm 3mm;border-bottom:1px solid #ccc}
+  #receipt th{width:40%}
+}
 
 /* Style quiz */
 .choices.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}

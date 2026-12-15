@@ -2300,6 +2300,204 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "x_tr_q_h",
+"en": "Your quotation",
+"te": "మీ కొటేషన్",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_valid",
+"en": "valid until {x}",
+"te": "{x} వరకు చెల్లుతుంది",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_item",
+"en": "Item",
+"te": "వివరం",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_amt",
+"en": "Amount",
+"te": "మొత్తం",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_total",
+"en": "Total",
+"te": "మొత్తం కలిపి",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_late",
+"en": "This quotation was valid until {x}. Ask us for an updated one.",
+"te": "ఈ కొటేషన్ {x} వరకే చెల్లుతుంది. కొత్తది కావాలంటే మమ్మల్ని అడగండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_ok_h",
+"en": "Happy with it? Accept it here",
+"te": "నచ్చిందా? ఇక్కడే అంగీకరించండి",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_ok_p",
+"en": "Type your full name and tap Accept. This confirms the order at this price. We then plan the work with you and post the progress on this page.",
+"te": "మీ పూర్తి పేరు రాసి అంగీకరించండి నొక్కండి. దీంతో ఈ ధరకు ఆర్డర్ ఖరారవుతుంది. తర్వాత మీతో కలిసి పని ప్లాన్ చేసి, పని ఎలా జరుగుతోందో ఈ పేజీలో పెడతాం.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_name",
+"en": "Your full name",
+"te": "మీ పూర్తి పేరు",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_agree",
+"en": "I accept this quotation, including its notes.",
+"te": "ఈ కొటేషన్‌ను, దాని నోట్స్‌తో సహా అంగీకరిస్తున్నాను.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_btn",
+"en": "Accept the quotation",
+"te": "కొటేషన్ అంగీకరించండి",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_change",
+"en": "Ask for a change on WhatsApp",
+"te": "మార్పు కోసం వాట్సాప్‌లో అడగండి",
+"g": "Everything else"
+},
+{
+"k": "m_q_change",
+"en": "Hello, about my quotation {x}: I would like to change ",
+"te": "నమస్కారం, నా కొటేషన్ {x} గురించి: నేను మార్చాలనుకుంటున్నది ",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_e_name",
+"en": "Please type your full name.",
+"te": "దయచేసి మీ పూర్తి పేరు రాయండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_e_tick",
+"en": "Please tick the box to accept.",
+"te": "అంగీకరించడానికి బాక్స్‌లో టిక్ పెట్టండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_err",
+"en": "This quotation can no longer be accepted here. Please call or WhatsApp us.",
+"te": "ఈ కొటేషన్‌ను ఇక్కడ ఇక అంగీకరించలేరు. దయచేసి కాల్ లేదా వాట్సాప్ చేయండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_q_done",
+"en": "Thank you, {x}. Your order is confirmed. You can follow the work on this page.",
+"te": "ధన్యవాదాలు {x}. మీ ఆర్డర్ ఖరారైంది. పని ఎలా జరుగుతోందో ఈ పేజీలో చూడవచ్చు.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_upi",
+"en": "Pay {x} by UPI",
+"te": "{x} యూపీఐ ద్వారా చెల్లించండి",
+"g": "Everything else"
+},
+{
+"k": "x_tr_upi_p",
+"en": "Opens Google Pay, PhonePe, Paytm or your bank app with the amount filled in. Check that the name is ours before you pay.",
+"te": "గూగుల్ పే, ఫోన్‌పే, పేటీఎమ్ లేదా మీ బ్యాంక్ యాప్ మొత్తంతో సహా తెరుచుకుంటుంది. చెల్లించే ముందు పేరు మాదేనా అని సరిచూడండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_upi_big",
+"en": "Most banks allow up to ₹1,00,000 by UPI at a time. Type the amount yourself and pay in parts, or ask us for bank details.",
+"te": "చాలా బ్యాంకులు ఒకసారికి యూపీఐ ద్వారా ₹1,00,000 వరకే అనుమతిస్తాయి. మొత్తాన్ని మీరే రాసి విడతలుగా చెల్లించండి, లేదా బ్యాంక్ వివరాలు అడగండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_upi_id",
+"en": "Our UPI ID: {x}",
+"te": "మా యూపీఐ ఐడీ: {x}",
+"g": "Everything else"
+},
+{
+"k": "x_tr_upi_copy",
+"en": "Copy",
+"te": "కాపీ",
+"g": "Everything else"
+},
+{
+"k": "x_tr_upi_copied",
+"en": "Copied",
+"te": "కాపీ అయింది",
+"g": "Everything else"
+},
+{
+"k": "x_tr_upi_told",
+"en": "Paid? Tell us on WhatsApp",
+"te": "చెల్లించారా? వాట్సాప్‌లో చెప్పండి",
+"g": "Everything else"
+},
+{
+"k": "m_paid",
+"en": "Hello, I have paid {x}. My UPI transaction ID (UTR) is: ",
+"te": "నమస్కారం, నేను {x} చెల్లించాను. నా యూపీఐ ట్రాన్సాక్షన్ ఐడీ (UTR): ",
+"g": "Everything else"
+},
+{
+"k": "x_tr_upi_wait",
+"en": "It shows here as paid once we have checked that it arrived.",
+"te": "డబ్బు అందిందని మేము సరిచూశాక ఇక్కడ చెల్లించినట్లు కనిపిస్తుంది.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_receipt",
+"en": "Receipt",
+"te": "రసీదు",
+"g": "Everything else"
+},
+{
+"k": "x_pb_0",
+"en": "by UPI",
+"te": "యూపీఐ ద్వారా",
+"g": "Everything else"
+},
+{
+"k": "x_pb_1",
+"en": "in cash",
+"te": "నగదుగా",
+"g": "Everything else"
+},
+{
+"k": "x_pb_2",
+"en": "by bank transfer",
+"te": "బ్యాంక్ ట్రాన్స్‌ఫర్ ద్వారా",
+"g": "Everything else"
+},
+{
+"k": "x_pb_3",
+"en": "by cheque",
+"te": "చెక్ ద్వారా",
+"g": "Everything else"
+},
+{
+"k": "x_pb_4",
+"en": "by card",
+"te": "కార్డ్ ద్వారా",
+"g": "Everything else"
+},
+{
+"k": "x_upi_sample",
+"en": "Demo: this is a sample UPI ID that does not exist, so no money can be sent.",
+"te": "డెమో: ఇది లేని నమూనా యూపీఐ ఐడీ, కాబట్టి డబ్బు వెళ్లదు.",
+"g": "Everything else"
+},
+{
 "k": "x_try",
 "en": "Try again",
 "te": "మళ్లీ ప్రయత్నించండి",
