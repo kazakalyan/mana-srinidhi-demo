@@ -836,6 +836,24 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "plan_qz",
+"en": "Style quiz",
+"te": "స్టైల్ క్విజ్",
+"g": "Everything else"
+},
+{
+"k": "plan_qz_p",
+"en": "Not sure what you like? Four quick questions show the style that suits your home.",
+"te": "మీకు ఏది నచ్చుతుందో తెలియదా? నాలుగు చిన్న ప్రశ్నలు మీ ఇంటికి సరిపోయే స్టైల్ చూపిస్తాయి.",
+"g": "Everything else"
+},
+{
+"k": "plan_qz_btn",
+"en": "Find my style",
+"te": "నా స్టైల్ కనుక్కోండి",
+"g": "Everything else"
+},
+{
 "k": "plan_emi",
 "en": "EMI calculator",
 "te": "EMI కాలిక్యులేటర్",
@@ -1406,6 +1424,12 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "n_style-quiz",
+"en": "Style quiz",
+"te": "స్టైల్ క్విజ్",
+"g": "Everything else"
+},
+{
 "k": "n_home-loans",
 "en": "Home Loans",
 "te": "హోమ్ లోన్స్",
@@ -1916,6 +1940,144 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "qz_q1",
+"en": "Which colours feel like home?",
+"te": "ఏ రంగులు ఇంటిలా అనిపిస్తాయి?",
+"g": "Everything else"
+},
+{
+"k": "qz_1a",
+"en": "Whites and soft greys",
+"te": "తెలుపు, లేత బూడిద",
+"g": "Everything else"
+},
+{
+"k": "qz_1b",
+"en": "Wood and cream",
+"te": "చెక్క రంగు, క్రీమ్",
+"g": "Everything else"
+},
+{
+"k": "qz_1c",
+"en": "Deep red, green and gold",
+"te": "ముదురు ఎరుపు, ఆకుపచ్చ, బంగారు",
+"g": "Everything else"
+},
+{
+"k": "qz_1d",
+"en": "Yellow, teal and coral",
+"te": "పసుపు, టీల్, కోరల్",
+"g": "Everything else"
+},
+{
+"k": "qz_q2",
+"en": "Which cabinet finish do you like?",
+"te": "క్యాబినెట్‌కు ఏ ఫినిష్ నచ్చుతుంది?",
+"g": "Everything else"
+},
+{
+"k": "qz_2a",
+"en": "Matte, no shine",
+"te": "మ్యాట్, మెరుపు లేకుండా",
+"g": "Everything else"
+},
+{
+"k": "qz_2b",
+"en": "Wood grain",
+"te": "చెక్క గీతలతో",
+"g": "Everything else"
+},
+{
+"k": "qz_2c",
+"en": "Carved or panelled",
+"te": "చెక్కిన లేదా ప్యానెల్ డిజైన్",
+"g": "Everything else"
+},
+{
+"k": "qz_2d",
+"en": "Glossy, like a mirror",
+"te": "మెరిసే, అద్దంలా",
+"g": "Everything else"
+},
+{
+"k": "qz_q3",
+"en": "What matters most to you?",
+"te": "మీకు ఏది ముఖ్యం?",
+"g": "Everything else"
+},
+{
+"k": "qz_3a",
+"en": "Easy to clean, nothing extra",
+"te": "శుభ్రం చేయడం సులభం, అదనంగా ఏమీ వద్దు",
+"g": "Everything else"
+},
+{
+"k": "qz_3b",
+"en": "A cosy place to relax",
+"te": "విశ్రాంతికి హాయైన చోటు",
+"g": "Everything else"
+},
+{
+"k": "qz_3c",
+"en": "Looks grand for guests and festivals",
+"te": "అతిథులకు, పండుగలకు ఘనంగా కనిపించాలి",
+"g": "Everything else"
+},
+{
+"k": "qz_3d",
+"en": "Fun for the children",
+"te": "పిల్లలకు సరదాగా ఉండాలి",
+"g": "Everything else"
+},
+{
+"k": "qz_q4",
+"en": "How much decoration?",
+"te": "అలంకరణ ఎంత ఉండాలి?",
+"g": "Everything else"
+},
+{
+"k": "qz_4a",
+"en": "Plain and calm",
+"te": "సాదాగా, ప్రశాంతంగా",
+"g": "Everything else"
+},
+{
+"k": "qz_4b",
+"en": "A few plants and lamps",
+"te": "కొన్ని మొక్కలు, దీపాలు",
+"g": "Everything else"
+},
+{
+"k": "qz_4c",
+"en": "Patterns, jali and brass",
+"te": "డిజైన్లు, జాలీ, ఇత్తడి",
+"g": "Everything else"
+},
+{
+"k": "qz_4d",
+"en": "Wallpaper and colourful art",
+"te": "వాల్‌పేపర్, రంగుల బొమ్మలు",
+"g": "Everything else"
+},
+{
+"k": "qz_h",
+"en": "Find your home style",
+"te": "మీ ఇంటి స్టైల్ కనుక్కోండి",
+"g": "Everything else"
+},
+{
+"k": "qz_h_p",
+"en": "Four quick questions. No sign-up.",
+"te": "నాలుగు చిన్న ప్రశ్నలు. సైన్-అప్ అవసరం లేదు.",
+"g": "Everything else"
+},
+{
+"k": "qz_go",
+"en": "Show my style",
+"te": "నా స్టైల్ చూపించు",
+"g": "Everything else"
+},
+{
 "k": "id_h",
 "en": "Ideas and tips",
 "te": "ఐడియాలు, సూచనలు",
@@ -2141,6 +2303,126 @@ window.MANA_ADMIN = {
 "k": "x_try",
 "en": "Try again",
 "te": "మళ్లీ ప్రయత్నించండి",
+"g": "Everything else"
+},
+{
+"k": "e_quiz",
+"en": "Please answer all four questions.",
+"te": "దయచేసి నాలుగు ప్రశ్నలకూ జవాబు ఇవ్వండి.",
+"g": "Everything else"
+},
+{
+"k": "x_qs_your",
+"en": "Your style",
+"te": "మీ స్టైల్",
+"g": "Everything else"
+},
+{
+"k": "x_qs_with",
+"en": "Works well with",
+"te": "వీటితో బాగుంటుంది",
+"g": "Everything else"
+},
+{
+"k": "x_qs_mix",
+"en": "Most homes mix two styles. At the free visit we show you real samples of each material.",
+"te": "చాలా ఇళ్లలో రెండు స్టైల్స్ కలిసి ఉంటాయి. ఉచిత విజిట్‌లో ప్రతి మెటీరియల్ నిజమైన శాంపిల్స్ చూపిస్తాం.",
+"g": "Everything else"
+},
+{
+"k": "x_qs_quote",
+"en": "Get a quote for this style",
+"te": "ఈ స్టైల్‌కు కొటేషన్ పొందండి",
+"g": "Everything else"
+},
+{
+"k": "x_qs_again",
+"en": "Start again",
+"te": "మళ్లీ మొదలుపెట్టండి",
+"g": "Everything else"
+},
+{
+"k": "x_style_msg",
+"en": "My style from the quiz: {x}. Please suggest designs and give me a quote.",
+"te": "క్విజ్‌లో నా స్టైల్: {x}. డిజైన్లు సూచించి కొటేషన్ ఇవ్వండి.",
+"g": "Everything else"
+},
+{
+"k": "m_style",
+"en": "Hello, I took the style quiz on your website. My style: {x}. Please suggest designs.",
+"te": "హలో, మీ వెబ్‌సైట్‌లో స్టైల్ క్విజ్ చేశాను. నా స్టైల్: {x}. డిజైన్లు సూచించండి.",
+"g": "Everything else"
+},
+{
+"k": "x_qs_minimal",
+"en": "Modern and simple",
+"te": "ఆధునికం, సింపుల్",
+"g": "Everything else"
+},
+{
+"k": "x_qsd_minimal",
+"en": "Clean lines, plain doors and calm colours. Less clutter, more space.",
+"te": "నేరుగా ఉండే లైన్లు, సాదా తలుపులు, ప్రశాంతమైన రంగులు. తక్కువ గందరగోళం, ఎక్కువ స్థలం.",
+"g": "Everything else"
+},
+{
+"k": "x_qsm_minimal",
+"en": "Matte laminate, handle-less doors, hidden strip lights",
+"te": "మ్యాట్ లామినేట్, హ్యాండిల్ లేని తలుపులు, దాగిన స్ట్రిప్ లైట్లు",
+"g": "Everything else"
+},
+{
+"k": "x_qs_warm",
+"en": "Warm and natural",
+"te": "వెచ్చగా, సహజంగా",
+"g": "Everything else"
+},
+{
+"k": "x_qsd_warm",
+"en": "Wood tones, soft cream walls and warm lights. Feels cosy and welcoming.",
+"te": "చెక్క రంగులు, లేత క్రీమ్ గోడలు, వెచ్చని లైట్లు. హాయిగా, ఆహ్వానించేలా ఉంటుంది.",
+"g": "Everything else"
+},
+{
+"k": "x_qsm_warm",
+"en": "Wood-grain laminate or veneer, cane details, warm white lights",
+"te": "వుడ్-గ్రెయిన్ లామినేట్ లేదా వెనీర్, కేన్ అలంకరణ, వెచ్చని తెల్లని లైట్లు",
+"g": "Everything else"
+},
+{
+"k": "x_qs_classic",
+"en": "Classic and traditional",
+"te": "క్లాసిక్, సాంప్రదాయం",
+"g": "Everything else"
+},
+{
+"k": "x_qsd_classic",
+"en": "Rich colours, carved details and brass touches. Grand for festivals and guests.",
+"te": "గాఢమైన రంగులు, చెక్కిన డిజైన్లు, ఇత్తడి మెరుపు. పండుగలకు, అతిథులకు ఘనంగా ఉంటుంది.",
+"g": "Everything else"
+},
+{
+"k": "x_qsm_classic",
+"en": "PU paint or veneer, CNC jali panels, brass handles, a carved pooja unit",
+"te": "PU పెయింట్ లేదా వెనీర్, CNC జాలీ ప్యానెల్స్, ఇత్తడి హ్యాండిల్స్, చెక్కిన పూజ యూనిట్",
+"g": "Everything else"
+},
+{
+"k": "x_qs_bold",
+"en": "Bright and playful",
+"te": "ప్రకాశవంతం, సరదాగా",
+"g": "Everything else"
+},
+{
+"k": "x_qsd_bold",
+"en": "Cheerful colours and fun shapes. Great for kids rooms and young families.",
+"te": "సంతోషంగా ఉండే రంగులు, సరదా ఆకారాలు. పిల్లల గదులకు, యువ కుటుంబాలకు బాగుంటుంది.",
+"g": "Everything else"
+},
+{
+"k": "x_qsm_bold",
+"en": "High-gloss acrylic, colourful laminate, wallpaper, open shelves",
+"te": "హై-గ్లాస్ అక్రిలిక్, రంగుల లామినేట్, వాల్‌పేపర్, ఓపెన్ షెల్ఫ్‌లు",
 "g": "Everything else"
 },
 {

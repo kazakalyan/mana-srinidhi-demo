@@ -29,7 +29,7 @@
   async function enter() {
     if (!await A.db(A.sb.rpc('is_owner'))) { await A.sb.auth.signOut({ scope: 'local' }); return login('This login is not the owner of this website.'); }
     inside = true;
-    if (!/^#\//.test(location.hash)) history.replaceState(null, '', '#/enquiries');
+    if (!/^#\//.test(location.hash)) history.replaceState(null, '', '#/today');
     await A.show();
   }
   window.addEventListener('hashchange', function () { if (inside) A.show(); });

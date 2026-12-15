@@ -181,11 +181,11 @@ window.A = (function () {
   A.add = function (id, label, render) { A.tabs.push({ id: id, label: label, render: render }); };
   var turn = 0;
   A.show = async function () {
-    var id = (location.hash.match(/^#\/(\w+)/) || [])[1], tab = A.tabs.find(function (t) { return t.id === id; }) || A.tabs[0], mine = ++turn;
+    var id = (location.hash.match(/^#\/(\w+)/) || [])[1], tab = A.tabs.find(function (t) { return t.id === id; }) || A.tabs.find(function (t) { return t.id === 'today'; }) || A.tabs[0], mine = ++turn;
     var nav = document.getElementById('tabs'), app = document.getElementById('app');
     nav.hidden = false;
     // Tabs in three groups: daily work first, then the website, then settings
-    var GROUPS = [['Work', ['enquiries', 'quotes', 'orders', 'sales']], ['Website', ['projects', 'updates', 'reviews', 'website', 'content', 'rates']], ['Settings', ['account', 'help']]];
+    var GROUPS = [['Work', ['today', 'enquiries', 'quotes', 'orders', 'sales']], ['Website', ['projects', 'updates', 'reviews', 'website', 'content', 'rates']], ['Settings', ['account', 'help']]];
     var placed = [], items = [];
     GROUPS.forEach(function (g) {
       var ts = g[1].map(function (id) { return A.tabs.find(function (t) { return t.id === id; }); }).filter(Boolean);

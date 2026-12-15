@@ -270,6 +270,10 @@
     // "Get a quote for something similar" on a project brings its reference here
     var q = new URLSearchParams(location.search), project = /^p\d{1,10}$/.test(q.get('project') || '') ? q.get('project') : null;
     if (q.get('service')) preset(q.get('service'));
+    if (q.get('style') && $('#f-msg') && !$('#f-msg').value) {   // from the style quiz: the style goes into the message
+      $('#f-msg').value = msg('x_style_msg', q.get('style').slice(0, 60));
+      var open1 = $('#f-msg').closest('details'); if (open1) open1.open = true;
+    }
     if (q.get('est') && $('#f-msg') && !$('#f-msg').value) {   // from the Estimate page: the estimate goes into the message
       $('#f-msg').value = msg('x_est_msg', q.get('est').slice(0, 160));
       var more = $('#f-msg').closest('details'); if (more) more.open = true;
