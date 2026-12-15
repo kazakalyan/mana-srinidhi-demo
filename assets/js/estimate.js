@@ -1,5 +1,6 @@
-/* Estimate form: one room, or a whole home room by room. Shows price ranges once the owner
-   has entered rates in admin. Until then it hands the answers over to WhatsApp. */
+/* Estimate form: one room, or a whole home room by room. Shows a price range only where the owner's
+   rates are complete. Otherwise the visitor is asked to request an estimate (answers kept), and a
+   connection problem says so, with Try again. */
 (function () {
   'use strict';
   var M = window.MANA, $ = function (s) { return document.querySelector(s); };
@@ -46,16 +47,18 @@
     if (new URLSearchParams(location.search).get('mode') === 'home') { form.elements.mode.value = 'home'; showMode(); }
   }
 
-  function buttons(visitService, about, waText) {
+  function buttons(visitService, about, waText, label) {
     var visit = '../?' + new URLSearchParams({ service: visitService, est: about.slice(0, 160) }) + '#enquiry';
     return M.h('div', { class: 'result-btns' },
-      M.h('a', { class: 'btn btn-berry', href: visit }, M.msg('x_book')),
+      M.h('a', { class: 'btn btn-berry', href: visit }, M.msg(label || 'x_book')),
       M.h('a', { class: 'btn', href: M.link(waText), target: '_blank', rel: 'noopener' }, M.svg('i-wa'), 'WhatsApp'));
   }
   function demoNote() { return M.msg('x_demo_rates') ? M.h('p', { class: 'small demo-rates' }, M.msg('x_demo_rates')) : null; }
 
   function draw() {
     if (!last) return;
+    if (last.kind === 'none') return drawNone();
+    if (last.kind === 'down') return drawDown();
     if (last.kind === 'home') return drawHome();
     var r = range(last.low, last.high), about = last.room + ', ' + last.size + ' sq ft, ' + last.grade + ': ' + r;
     out.replaceChildren(M.h('div', { class: 'result on-plum' },
@@ -64,6 +67,22 @@
       last.items && last.items.length ? M.h('div', { class: 'covers' }, M.h('p', {}, M.msg('x_includes')), M.h('ul', {}, last.items.map(function (i) { return M.h('li', {}, i); }))) : null,
       demoNote(),
       buttons(SERVICE[last.room] || 'Help me decide', about, last.text + '\nEstimate shown: ' + rupees.format(last.low) + ' to ' + rupees.format(last.high))));
+  }
+  // No complete price list for this yet: keep the answers and ask for an estimate (form or WhatsApp)
+  function drawNone() {
+    out.replaceChildren(M.h('div', { class: 'result on-plum', tabindex: '-1' },
+      M.h('p', { class: 'big-ish' }, M.msg('x_est_none')),
+      M.h('p', {}, M.msg('x_est_keep')),
+      buttons(last.service, last.about, last.text, 'x_req_est')));
+    out.firstChild.focus();
+  }
+  // The price list could not be reached (no signal, server busy): say so and offer Try again
+  function drawDown() {
+    var again = M.h('button', { type: 'button', class: 'btn btn-berry' }, M.msg('x_try'));
+    again.addEventListener('click', function () { form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); });
+    out.replaceChildren(M.h('div', { class: 'result on-plum', tabindex: '-1', role: 'alert' },
+      M.h('p', {}, M.msg('x_est_down')),
+      M.h('div', { class: 'result-btns' }, again, M.h('a', { class: 'btn', href: M.link(last.text), target: '_blank', rel: 'noopener' }, M.svg('i-wa'), 'WhatsApp'))));
   }
   function label(row) { return row.querySelector('.h-pick span').textContent.trim(); }
   function drawHome() {
@@ -89,14 +108,15 @@
     var room = $('#s-room').value, g = grade();
     var text = [M.msg('m_estimate'), '', 'Room: ' + room, 'Size: ' + n + ' sq ft', 'Grade: ' + g].join('\n');
     if (!M.ready) { window.open(M.link(text), '_blank', 'noopener'); return; }
+    var about = room + ', ' + n + ' sq ft, ' + g;
     M.call('GET', 'rpc/get_estimate?p_room=' + encodeURIComponent(room) + '&p_size=' + n + '&p_grade=' + g).then(function (r) {
-      if (!r) throw new Error('no rates yet');
+      if (!r) { last = { kind: 'none', text: text, service: SERVICE[room] || 'Help me decide', about: about }; return draw(); }
       last = { kind: 'room', low: r.low, high: r.high, text: text, room: room, size: n, grade: g, items: null };
       draw();
       M.call('GET', 'rpc/estimate_items?p_room=' + encodeURIComponent(room)).then(function (items) {
         if (last && last.room === room && Array.isArray(items)) { last.items = items.slice(0, 12); draw(); }
       }, function () {});
-    }).catch(function () { ask(text); });
+    }, function () { last = { kind: 'down', text: text }; draw(); });
   }
   function wholeHome() {
     var picked = rows.filter(function (r) { return r.querySelector('input[type=checkbox]').checked; }), bad = false;
@@ -111,16 +131,13 @@
     var text = [M.msg('m_estimate'), '', 'Home: ' + bhk + ' BHK', 'Grade: ' + g].concat(parts.map(function (p) { return label(p.row) + ': ' + p.size + ' sq ft'; })).join('\n');
     if (!M.ready) { window.open(M.link(text), '_blank', 'noopener'); return; }
     Promise.all(parts.map(function (p) {
-      return M.call('GET', 'rpc/get_estimate?p_room=' + encodeURIComponent(p.room) + '&p_size=' + p.size + '&p_grade=' + g).then(function (r) { p.r = r || null; }, function () { p.r = null; });
+      return M.call('GET', 'rpc/get_estimate?p_room=' + encodeURIComponent(p.room) + '&p_size=' + p.size + '&p_grade=' + g).then(function (r) { p.r = r || null; }, function () { p.r = null; p.err = true; });
     })).then(function () {
-      if (!parts.some(function (p) { return p.r; })) return ask(text);
+      if (parts.some(function (p) { return p.err; })) { last = { kind: 'down', text: text }; return draw(); }
+      if (!parts.some(function (p) { return p.r; })) { last = { kind: 'none', text: text, service: 'Help me decide', about: bhk + ' BHK, ' + g + ', ' + parts.map(function (p) { return label(p.row) + ' ' + p.size + ' sq ft'; }).join(', ') }; return draw(); }
       last = { kind: 'home', parts: parts, bhk: bhk, grade: g, text: text };
       draw();
     });
-  }
-  function ask(text) {
-    out.replaceChildren(M.h('a', { class: 'btn', href: M.link(text), target: '_blank', rel: 'noopener' }, M.svg('i-wa'), M.h('span', {}, M.msg('x_ask'))));
-    out.firstChild.focus();
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();

@@ -46,11 +46,24 @@ A.add('rates', 'Rates', async function (root) {
         rows = fresh; preview.replaceChildren(); A.say('Rates replaced'); draw();
       }, 'btn-berry') : '', A.btn('Cancel', function () { preview.replaceChildren(); }, 'btn-plain'))));
   }
+  // See exactly what a visitor would see for a room, before telling customers about it
+  function tryIt() {
+    var room = A.pick(MANA_ADMIN.rooms, MANA_ADMIN.rooms[0]), size = A.input('120', { inputmode: 'decimal' }), grade = A.pick(['Base', 'Medium', 'Premium'], 'Medium'), shown = h('p', { class: 'note-box', hidden: true, role: 'status' });
+    return h('details', { class: 'box' }, h('summary', {}, 'Try the estimate (what visitors see)'),
+      h('div', { class: 'fields' }, A.field('Room', room), A.field('Size in sq ft', size), A.field('Finish', grade)),
+      h('div', { class: 'row', style: 'margin-top:.6rem' }, A.btn('Show the estimate', async function () {
+        var n = A.num(size.value); if (!(n >= 10 && n <= 20000)) { size.focus(); throw new Error('Type a size from 10 to 20,000 sq ft.'); }
+        var r = await A.db(A.sb.rpc('get_estimate', { p_room: room.value, p_size: n, p_grade: grade.value }));
+        shown.hidden = false;
+        shown.textContent = r ? room.value + ', ' + n + ' sq ft, ' + grade.value + ': visitors see ' + A.rupees(r.low) + ' to ' + A.rupees(r.high) + '.'
+          : 'Visitors see "We do not have a ready price for this yet" and are asked to request an estimate. To show a range, give every ' + room.value + ' item a Base, Medium and Premium price.';
+      })), shown);
+  }
   function draw() {
     root.replaceChildren(h('h1', {}, 'Rates'), h('p', {}, 'The Estimate page adds up every item for the room the visitor picks. Items in sq ft are multiplied by the room size. Other items are added once. Visitors only see a price range.'),
       h('h2', {}, 'Use a spreadsheet'), h('div', { class: 'box' }, h('div', { class: 'row' }, A.btn('Download my rates (CSV)', function () { A.save('rates.csv', new Blob([A.csv(rows, COLS)], { type: 'text/csv' })); }, 'btn-plain')),
         h('div', { class: 'fields' }, A.field('Upload a rates file (CSV)', h('input', { type: 'file', accept: '.csv,text/csv', onchange: async function () { try { if (this.files[0]) showPreview(check(await this.files[0].text())); } catch (e) { A.say(A.explain(e), true); } this.value = ''; } }), { hint: 'Rooms you can use: ' + MANA_ADMIN.rooms.join(', ') })), preview),
-      h('h2', {}, 'Add an item'), editor({}), h('h2', {}, 'My rates (' + rows.length + ')'), h('div', {}, rows.length ? rows.map(editor) : h('p', { class: 'box' }, 'No rates yet. The Estimate page sends visitors to WhatsApp until you add some.')));
+      tryIt(), h('h2', {}, 'Add an item'), editor({}), h('h2', {}, 'My rates (' + rows.length + ')'), h('div', {}, rows.length ? rows.map(editor) : h('p', { class: 'box' }, 'No rates yet. Until you add some, the Estimate page asks visitors to request an estimate.')));
   }
   draw();
 });

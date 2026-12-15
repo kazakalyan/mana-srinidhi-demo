@@ -184,7 +184,17 @@ window.A = (function () {
     var id = (location.hash.match(/^#\/(\w+)/) || [])[1], tab = A.tabs.find(function (t) { return t.id === id; }) || A.tabs[0], mine = ++turn;
     var nav = document.getElementById('tabs'), app = document.getElementById('app');
     nav.hidden = false;
-    nav.replaceChildren.apply(nav, A.tabs.map(function (t) { return h('a', { href: '#/' + t.id, 'aria-current': t === tab ? 'page' : null }, t.label); }));
+    // Tabs in three groups: daily work first, then the website, then settings
+    var GROUPS = [['Work', ['enquiries', 'quotes', 'orders', 'sales']], ['Website', ['projects', 'updates', 'reviews', 'website', 'content', 'rates']], ['Settings', ['account', 'help']]];
+    var placed = [], items = [];
+    GROUPS.forEach(function (g) {
+      var ts = g[1].map(function (id) { return A.tabs.find(function (t) { return t.id === id; }); }).filter(Boolean);
+      if (!ts.length) return;
+      items.push(h('span', { class: 'a-group', 'aria-hidden': 'true' }, g[0]));
+      ts.forEach(function (t) { placed.push(t); items.push(h('a', { href: '#/' + t.id, 'aria-current': t === tab ? 'page' : null }, t.label)); });
+    });
+    A.tabs.forEach(function (t) { if (placed.indexOf(t) < 0) items.push(h('a', { href: '#/' + t.id, 'aria-current': t === tab ? 'page' : null }, t.label)); });
+    nav.replaceChildren.apply(nav, items);
     nav.querySelector('[aria-current]').scrollIntoView({ block: 'nearest', inline: 'center' });
     app.replaceChildren(h('p', {}, 'Loading…'));
     var root = h('div');

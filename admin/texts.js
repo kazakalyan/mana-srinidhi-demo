@@ -998,6 +998,18 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "soc_jd",
+"en": "Justdial",
+"te": "జస్ట్‌డయల్",
+"g": "Everything else"
+},
+{
+"k": "soc_su",
+"en": "Sulekha",
+"te": "సులేఖ",
+"g": "Everything else"
+},
+{
 "k": "soc_in",
 "en": "Instagram",
 "te": "ఇన్‌స్టాగ్రామ్",
@@ -1035,8 +1047,8 @@ window.MANA_ADMIN = {
 },
 {
 "k": "enq_p",
-"en": "Fill in the form and we will call you back.",
-"te": "ఫారం నింపండి, మేము మీకు తిరిగి కాల్ చేస్తాం.",
+"en": "Fill in the form. We will reply using the method you choose.",
+"te": "ఫారం నింపండి. మీరు ఎంచుకున్న విధంగా జవాబు ఇస్తాం.",
 "g": "Everything else"
 },
 {
@@ -1352,27 +1364,27 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
-"k": "n_services",
-"en": "Services",
-"te": "సర్వీసులు",
-"g": "Everything else"
-},
-{
 "k": "n_projects",
 "en": "Projects",
 "te": "ప్రాజెక్టులు",
 "g": "Everything else"
 },
 {
-"k": "n_home-loans",
-"en": "Home Loans",
-"te": "హోమ్ లోన్స్",
+"k": "n_services",
+"en": "Services",
+"te": "సర్వీసులు",
 "g": "Everything else"
 },
 {
-"k": "n_reviews",
-"en": "Reviews",
-"te": "రివ్యూలు",
+"k": "n_estimate",
+"en": "Free estimate",
+"te": "ఉచిత అంచనా",
+"g": "Everything else"
+},
+{
+"k": "n_ideas",
+"en": "Ideas and tips",
+"te": "ఐడియాలు, సూచనలు",
 "g": "Everything else"
 },
 {
@@ -1382,15 +1394,27 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
-"k": "n_track",
-"en": "Track my home",
-"te": "నా ఇంటి పని స్థితి",
+"k": "n_quote",
+"en": "Get a quote",
+"te": "కొటేషన్ పొందండి",
 "g": "Everything else"
 },
 {
-"k": "n_ideas",
-"en": "Ideas and tips",
-"te": "ఐడియాలు, సూచనలు",
+"k": "n_reviews",
+"en": "Reviews",
+"te": "రివ్యూలు",
+"g": "Everything else"
+},
+{
+"k": "n_home-loans",
+"en": "Home Loans",
+"te": "హోమ్ లోన్స్",
+"g": "Everything else"
+},
+{
+"k": "n_track",
+"en": "Track my home",
+"te": "నా ఇంటి పని స్థితి",
 "g": "Everything else"
 },
 {
@@ -1767,14 +1791,26 @@ window.MANA_ADMIN = {
 },
 {
 "k": "rv_also",
-"en": "Also review us on Google or Facebook",
-"te": "గూగుల్ లేదా ఫేస్‌బుక్‌లో కూడా రివ్యూ ఇవ్వండి",
+"en": "Review us on other sites too",
+"te": "ఇతర సైట్లలో కూడా రివ్యూ ఇవ్వండి",
 "g": "Everything else"
 },
 {
 "k": "rv_also_p",
-"en": "Your words there help other families in Hyderabad find us.",
-"te": "అక్కడ మీ మాటలు హైదరాబాద్‌లోని ఇతర కుటుంబాలు మమ్మల్ని కనుక్కోవడానికి సహాయపడతాయి.",
+"en": "Google, Facebook, Justdial and Sulekha: your words there help other families in Hyderabad find us.",
+"te": "గూగుల్, ఫేస్‌బుక్, జస్ట్‌డయల్, సులేఖ: అక్కడ మీ మాటలు హైదరాబాద్‌లోని ఇతర కుటుంబాలు మమ్మల్ని కనుక్కోవడానికి సహాయపడతాయి.",
+"g": "Everything else"
+},
+{
+"k": "rv_ig",
+"en": "Show your new home on Instagram",
+"te": "మీ కొత్త ఇంటిని ఇన్‌స్టాగ్రామ్‌లో చూపించండి",
+"g": "Everything else"
+},
+{
+"k": "rv_ig_p",
+"en": "Post a photo or reel of your finished home and tag us. Other families love to see real homes.",
+"te": "పూర్తయిన మీ ఇంటి ఫోటో లేదా రీల్ పోస్ట్ చేసి మమ్మల్ని ట్యాగ్ చేయండి. నిజమైన ఇళ్లను చూడటం ఇతర కుటుంబాలకు ఇష్టం.",
 "g": "Everything else"
 },
 {
@@ -2108,6 +2144,42 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "x_sample_link",
+"en": "Sample link",
+"te": "నమూనా లింక్",
+"g": "Everything else"
+},
+{
+"k": "x_rshare",
+"en": "Would you also post the same words on Google or another site? It takes a minute and helps other families find us.",
+"te": "అవే మాటలు గూగుల్ లేదా ఇంకో సైట్‌లో కూడా పెడతారా? ఒక నిమిషం పడుతుంది, ఇతర కుటుంబాలు మమ్మల్ని కనుక్కోవడానికి సహాయపడుతుంది.",
+"g": "Everything else"
+},
+{
+"k": "x_copy",
+"en": "Copy my review",
+"te": "నా రివ్యూ కాపీ చేయండి",
+"g": "Everything else"
+},
+{
+"k": "x_copied",
+"en": "Copied. Paste it in the review box there.",
+"te": "కాపీ అయింది. అక్కడ రివ్యూ బాక్స్‌లో పేస్ట్ చేయండి.",
+"g": "Everything else"
+},
+{
+"k": "x_copy_no",
+"en": "Copying did not work here. Select your words above and copy them.",
+"te": "ఇక్కడ కాపీ కాలేదు. పైన మీ మాటలను సెలెక్ట్ చేసి కాపీ చేయండి.",
+"g": "Everything else"
+},
+{
+"k": "x_ig_tag",
+"en": "Tag us: {x}",
+"te": "మమ్మల్ని ట్యాగ్ చేయండి: {x}",
+"g": "Everything else"
+},
+{
 "k": "x_sample_ans",
 "en": "Sample answer",
 "te": "నమూనా జవాబు",
@@ -2223,8 +2295,8 @@ window.MANA_ADMIN = {
 },
 {
 "k": "x_tr_e_new",
-"en": "We have your enquiry. We will call you soon to talk about your home.",
-"te": "మీ ఎంక్వైరీ అందింది. మీ ఇంటి గురించి మాట్లాడటానికి త్వరలో కాల్ చేస్తాం.",
+"en": "We have your enquiry. We will contact you soon, the way you chose, to talk about your home.",
+"te": "మీ ఎంక్వైరీ అందింది. మీ ఇంటి గురించి మాట్లాడటానికి మీరు ఎంచుకున్న విధంగా త్వరలో సంప్రదిస్తాం.",
 "g": "Everything else"
 },
 {
@@ -2265,8 +2337,56 @@ window.MANA_ADMIN = {
 },
 {
 "k": "x_no_rate",
-"en": "ask us",
-"te": "మమ్మల్ని అడగండి",
+"en": "price after a visit",
+"te": "విజిట్ తర్వాత ధర",
+"g": "Everything else"
+},
+{
+"k": "x_est_none",
+"en": "We do not have a ready price for this yet.",
+"te": "దీనికి ఇంకా సిద్ధంగా ఉన్న ధర లేదు.",
+"g": "Everything else"
+},
+{
+"k": "x_est_keep",
+"en": "Request an estimate: your answers go with it, and we give you an exact price after a free visit.",
+"te": "అంచనా అడగండి: మీ జవాబులు దానితో వస్తాయి. ఉచిత విజిట్ తర్వాత సరైన ధర చెబుతాం.",
+"g": "Everything else"
+},
+{
+"k": "x_req_est",
+"en": "Request an estimate",
+"te": "అంచనా అడగండి",
+"g": "Everything else"
+},
+{
+"k": "x_est_down",
+"en": "We could not reach the price list just now. Check your internet and try again, or send your answers on WhatsApp.",
+"te": "ఇప్పుడు ధరల జాబితా అందలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి, లేదా మీ జవాబులు వాట్సాప్‌లో పంపండి.",
+"g": "Everything else"
+},
+{
+"k": "x_alt_k4",
+"en": "A free estimate after a short visit",
+"te": "చిన్న విజిట్ తర్వాత ఉచిత అంచనా",
+"g": "Everything else"
+},
+{
+"k": "x_alt_plan_est_p",
+"en": "Tell us about one room or your whole home. We send an estimate after a free visit.",
+"te": "ఒక గది లేదా ఇల్లు మొత్తం గురించి చెప్పండి. ఉచిత విజిట్ తర్వాత అంచనా పంపుతాం.",
+"g": "Everything else"
+},
+{
+"k": "x_alt_es_h_p",
+"en": "Tell us about your home in Hyderabad. We will send you an estimate.",
+"te": "హైదరాబాద్‌లోని మీ ఇంటి గురించి చెప్పండి. మీకు అంచనా పంపుతాం.",
+"g": "Everything else"
+},
+{
+"k": "x_no_price_opt",
+"en": "price after visit",
+"te": "విజిట్ తర్వాత ధర",
 "g": "Everything else"
 },
 {
@@ -2367,8 +2487,8 @@ window.MANA_ADMIN = {
 },
 {
 "k": "x_thanks",
-"en": "Thank you. We have your message and will call you soon.",
-"te": "ధన్యవాదాలు. మీ మెసేజ్ అందింది. త్వరలో కాల్ చేస్తాం.",
+"en": "Thank you. We have your message and will reply soon.",
+"te": "ధన్యవాదాలు. మీ మెసేజ్ అందింది. త్వరలో జవాబు ఇస్తాం.",
 "g": "Everything else"
 },
 {

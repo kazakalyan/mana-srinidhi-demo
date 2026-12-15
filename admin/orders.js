@@ -3,9 +3,18 @@
 A.add('orders', 'Orders', async function (root) {
   var h = A.h, STAGES = ['Design approved', 'Materials ordered', 'Making', 'Fitting at home', 'Finishing', 'Handed over'];
   var CUSTOMER = { 'Design approved': 'Design approved', 'Materials ordered': 'Materials ordered', 'Making': 'Being made', 'Fitting at home': 'Fitting at your home', 'Finishing': 'Finishing touches', 'Handed over': 'Handed over' };
-  var list = [];
+  var list = [], links = {};
   function trackLink(o) { return new URL('../track/?ref=' + encodeURIComponent(o.ref), location.href).href; }
-  async function load() { list = await A.db(A.sb.rpc('owner_orders')); draw(); }
+  async function load() {
+    var r = await Promise.all([A.db(A.sb.rpc('owner_orders')), A.db(A.sb.from('site_settings').select('key,value').in('key', ['google_review', 'facebook', 'justdial', 'sulekha']))]);
+    list = r[0]; links = {}; r[1].forEach(function (x) { links[x.key] = x.value; }); draw();
+  }
+  // Asks every customer the same way, happy or not: review sites do not allow asking only happy customers
+  function reviewAsk(o) {
+    var where = [['Google', links.google_review], ['Facebook', links.facebook], ['Justdial', links.justdial], ['Sulekha', links.sulekha]].filter(function (x) { return x[1]; });
+    return 'Hello ' + (o.name || '') + ', thank you for choosing us for your ' + (o.service || 'home') + '. We would like to hear how it went. Please write a few words here: ' + new URL('../reviews/', location.href).href +
+      (where.length ? '\nOr on ' + where.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n') : '');
+  }
   function money(v) { var x = A.num(v); if (x === null || !(x >= 0 && x < 1e9)) throw new Error('Amounts must be numbers.'); return x; }
 
   function news(o) {
@@ -56,6 +65,7 @@ A.add('orders', 'Orders', async function (root) {
     var stage = A.pick(STAGES.map(function (s) { return [s, s + ' (customer sees: ' + CUSTOMER[s] + ')']; }), o.stage);
     var hello = 'Hello ' + (o.name || '') + ', you can follow the work on your home here: ' + trackLink(o) + ' Type your reference ' + o.ref + ' and the last 4 digits of your phone number.';
     var d = A.phone(o.phone_e164 || o.phone);
+    var late = o.stage === 'Finishing' || o.stage === 'Handed over';
     return h('article', { class: 'box' + (o.done ? '' : ' hot') },
       h('div', { class: 'row spread' }, h('h3', {}, o.name || 'Order ' + A.oref(o.id), ' ', h('span', { class: 'quiet ref-no' }, o.ref || '')), h('span', { class: 'pill' + (o.done ? '' : ' on') }, o.stage)),
       h('p', { class: 'quiet' }, ['Order ' + A.oref(o.id), A.rupees(o.value), o.service, o.property_city, 'since ' + A.day(o.accepted_at)].filter(Boolean).join(' · ')),
@@ -65,6 +75,8 @@ A.add('orders', 'Orders', async function (root) {
         o.ref && d && A.out('Send tracking link on WhatsApp', A.wa(o.phone_e164 || o.phone, hello)),
         o.ref && !d && o.email && A.out('Send tracking link by email', 'mailto:' + o.email + '?subject=' + encodeURIComponent('Your home ' + o.ref) + '&body=' + encodeURIComponent(hello)),
         o.ref && A.out('Open the customer page', trackLink(o), 'btn-plain')),
+      late && h('div', { class: 'row', style: 'margin-top:.6rem' },
+        d ? A.out('Ask for a review on WhatsApp', A.wa(o.phone_e164 || o.phone, reviewAsk(o))) : o.email && A.out('Ask for a review by email', 'mailto:' + o.email + '?subject=' + encodeURIComponent('How was your ' + (o.service || 'home') + '?') + '&body=' + encodeURIComponent(reviewAsk(o)))),
       !o.ref && h('p', { class: 'visit' }, 'This order was made without an enquiry, so it has no reference to track. Make quotations from an enquiry to use tracking.'),
       news(o), pays(o));
   }

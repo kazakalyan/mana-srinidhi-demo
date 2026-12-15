@@ -29,7 +29,9 @@ A.add('enquiries', 'Enquiries', async function (root) {
   }
 
   // The owner can correct the customer's details (a wrong digit, a new email, the right service)
+  // r without an id: a new enquiry the owner adds by hand (a phone call, a WhatsApp chat, a referral, a visit)
   function editDetails(r, box) {
+    var fresh = !r.id, how = A.pick([['', 'Choose'], 'Phone call', 'WhatsApp chat', 'Referral', 'Visited us', 'Other'], '');
     var svc = [['', 'Not chosen']].concat(MANA_ADMIN.services);
     if (r.service && !svc.some(function (s) { return (Array.isArray(s) ? s[0] : s) === r.service; })) svc.push(r.service);
     var nm = A.input(r.name, { maxlength: 80, required: true, autocomplete: 'off' }),
@@ -38,11 +40,12 @@ A.add('enquiries', 'Enquiries', async function (root) {
       rb = A.pick([['whatsapp', 'WhatsApp'], ['phone', 'Phone call'], ['email', 'Email']], r.reply_by || (r.phone_e164 || r.phone ? 'whatsapp' : 'email')),
       city = A.input(r.property_city || '', { maxlength: 80 }), sv = A.pick(svc, r.service || ''),
       msg = A.area(r.message, { maxlength: 800, rows: 3 });
-    box.replaceChildren(h('div', { class: 'box', style: 'margin-top:.8rem' }, h('h4', {}, 'Change customer details'),
-      h('div', { class: 'fields', style: 'margin:0' }, A.field('Name', nm), A.field('Phone with country code', ph, { hint: 'For example +91 98765 43210 or +65 9123 4567. Indian mobiles can be typed without +91.' }),
+    box.replaceChildren(h('div', { class: 'box', style: 'margin-top:.8rem' }, h('h4', {}, fresh ? 'Add an enquiry by hand' : 'Change customer details'),
+      h('div', { class: 'fields', style: 'margin:0' }, fresh && A.field('How did it come?', how), A.field('Name', nm), A.field('Phone with country code', ph, { hint: 'For example +91 98765 43210 or +65 9123 4567. Indian mobiles can be typed without +91.' }),
         A.field('Email', em), A.field('Reply by', rb), A.field('Home is in (city or area)', city), A.field('Service', sv), A.field('Message', msg, { wide: true })),
       h('div', { class: 'row', style: 'margin-top:.8rem' },
-        A.btn('Save details', async function () {
+        A.btn(fresh ? 'Add enquiry' : 'Save details', async function () {
+          if (fresh && !how.value) { how.focus(); throw new Error('Choose how the enquiry came.'); }
           var v = { name: nm.value.trim(), email: em.value.trim().toLowerCase() || null, reply_by: rb.value, property_city: city.value.trim() || null, service: sv.value || null, message: msg.value.trim() || null };
           if (!v.name) { nm.focus(); throw new Error('Please type the customer name.'); }
           var raw = ph.value.trim();
@@ -56,6 +59,11 @@ A.add('enquiries', 'Enquiries', async function (root) {
           if (!v.phone_e164 && !v.email) throw new Error('Keep a phone number or an email, so you can reach the customer.');
           if (v.reply_by === 'email' && !v.email) v.reply_by = 'whatsapp';
           if (v.reply_by !== 'email' && !v.phone_e164) v.reply_by = 'email';
+          if (fresh) {
+            v.source_page = 'Added by owner: ' + how.value; v.follow_up = A.today();
+            var made = await A.db(A.sb.from('enquiries').insert(v).select('ref').single());
+            box.replaceChildren(); A.say('Added as ' + made.ref + '. It is in Today.'); q = ''; view = 'today'; offset = 0; await load(); return;
+          }
           await A.db(A.sb.from('enquiries').update(v).eq('id', r.id));
           A.say('Saved'); await load();
         }, 'btn-berry'),
@@ -74,7 +82,7 @@ A.add('enquiries', 'Enquiries', async function (root) {
     var where = [r.property_city && 'Home in ' + r.property_city, r.residence && r.residence !== 'IN' && 'lives in ' + countryName(r.residence)].filter(Boolean).join(', ');
     return h('article', { class: 'box' + (late || (r.follow_up === today && r.status !== 'Won' && r.status !== 'Lost') ? ' hot' : '') },
       h('div', { class: 'row spread' }, h('h3', {}, r.name, ' ', h('span', { class: 'quiet ref-no' }, r.ref)), h('span', { class: 'pill' + (r.status === 'New' ? ' on' : '') }, r.status)),
-      h('p', { class: 'quiet' }, [A.day(r.created_at), r.service, r.source_page && 'page ' + r.source_page, r.lang === 'te' && 'Telugu'].filter(Boolean).join(' · ')),
+      h('p', { class: 'quiet' }, [A.day(r.created_at), r.service, r.source_page && (/^Added by owner/.test(r.source_page) ? r.source_page : 'page ' + r.source_page), r.lang === 'te' && 'Telugu'].filter(Boolean).join(' · ')),
       h('p', {}, contactLine(r)),
       r.phone_review && h('p', { class: 'visit' }, 'Please check this number: it is not in the usual form.'),
       where && h('p', {}, where), theirTime(r) && h('p', { class: 'quiet' }, theirTime(r)),
@@ -148,7 +156,8 @@ A.add('enquiries', 'Enquiries', async function (root) {
         A.btn(view === 'today' ? 'More' : 'Older', async function () { offset += PAGE; await load(); window.scrollTo(0, list.offsetTop); }, 'btn-plain' + (to < got.total ? '' : ' hide'))) : '');
   }
   await load();
-  root.append(h('h1', {}, 'Enquiries'), tiles,
+  var addBox = h('div');
+  root.append(h('div', { class: 'row spread' }, h('h1', {}, 'Enquiries'), A.btn('Add an enquiry by hand', function () { editDetails({}, addBox); }, 'btn-plain')), addBox, tiles,
     A.onSubmit(h('form', { class: 'row find', role: 'search' }, A.field('Find', search), A.field('Show', pick), A.submit('Search')), async function () { q = search.value.trim(); offset = 0; if (q && view === 'today') view = 'all'; await load(); }),   // a search looks through everything
     list,
     h('details', { class: 'box' }, h('summary', {}, 'Marketing: taps on Call and WhatsApp (not the same as enquiries)'),

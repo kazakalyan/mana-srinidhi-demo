@@ -21,27 +21,50 @@ A.add('quotes', 'Quotations', async function (root) {
   }
   function pill(q) { return h('span', { class: 'pill' + (q.status === 'Accepted' ? ' done' : q.status === 'Sent' ? ' sent' : q.status === 'Draft' ? ' on' : '') }, q.status); }
   function lineText(i) { return '• ' + i.name + ': ' + i.qty + ' ' + i.unit + ' × ' + A.rupees(i.rate) + ' = ' + A.rupees(i.qty * i.rate); }
-  function share(q) {
-    var t = ['Hello ' + q.customer + ',', 'Quotation ' + A.qref(q) + ' from ' + company(q).name + ', ' + A.day(q.quote_date) + ':', ''].concat(q.items.map(lineText),
-      ['', 'Total: ' + A.rupees(q.total)], q.valid_until ? ['Valid until ' + A.day(q.valid_until) + '.'] : [], q.notes ? ['', q.notes] : []);
-    return A.phone(q.phone) ? A.wa(q.phone, t.join('\n')) : 'https://wa.me/?text=' + encodeURIComponent(t.join('\n'));
+  function text(q) {
+    return ['Hello ' + q.customer + ',', 'Quotation ' + A.qref(q) + ' from ' + company(q).name + ', ' + A.day(q.quote_date) + ':', ''].concat(q.items.map(lineText),
+      ['', 'Total: ' + A.rupees(q.total)], q.valid_until ? ['Valid until ' + A.day(q.valid_until) + '.'] : [], q.notes ? ['', q.notes] : []).join('\n');
+  }
+  // WhatsApp only to the customer's own number; never a share without a recipient
+  function share(q) { return A.phone(q.phone) ? A.wa(q.phone, text(q)) : null; }
+  function mail(q) { return q.email ? 'mailto:' + q.email + '?subject=' + encodeURIComponent('Quotation ' + A.qref(q) + ' from ' + company(q).name) + '&body=' + encodeURIComponent(text(q) + '\n\nThe printed quotation (PDF) is attached.') : null; }
+  function copyBtn(q) {
+    return A.btn('Copy text', async function () {
+      try { await navigator.clipboard.writeText(text(q)); A.say('Copied. Paste it in WhatsApp or your email.'); }
+      catch (e) { throw new Error('Copying did not work on this phone. Use Print or save PDF instead.'); }
+    }, 'btn-plain');
+  }
+  function sendActs(q) {   // where it can go: WhatsApp to their number, an email draft, or copy the words
+    return [share(q) && A.out('WhatsApp ' + A.showPhone(q.phone), share(q), 'btn-plain'), mail(q) && A.out('Email ' + q.email, mail(q), 'btn-plain'), copyBtn(q)];
+  }
+  function sendTo(q, e) {
+    var ways = [A.phone(q.phone) && 'WhatsApp or call ' + A.showPhone(q.phone), q.email && 'email ' + q.email].filter(Boolean);
+    var pref = e && e.reply_by ? ' The customer asked for a reply by ' + (e.reply_by === 'email' ? 'email' : e.reply_by === 'phone' ? 'phone call' : 'WhatsApp') + '.' : '';
+    return h('p', { class: ways.length ? 'quiet' : 'visit' }, ways.length ? 'Send to: ' + ways.join(', or ') + '.' + pref : 'No phone number or email: add one with Edit, or print it and hand it over.');
   }
   function print(q) {
     var c = company(q), p = document.getElementById('print');
     p.replaceChildren(h('div', { class: 'q-head' }, h('div', {},
       h('img', { src: '../assets/img/logo-full.webp', alt: c.name, class: 'q-logo' }), c.owner, h('br'), c.phone, h('br'), c.email),
       h('div', {}, h('h1', {}, q.status === 'Draft' ? 'Quotation (draft)' : 'Quotation'), A.qref(q), h('br'), A.day(q.quote_date), q.valid_until ? h('div', {}, 'Valid until ' + A.day(q.valid_until)) : '')),
-      h('p', {}, 'For: ', h('strong', {}, q.customer), q.area ? ', ' + q.area : '', q.phone ? ', ' + A.showPhone(q.phone) : ''),
+      h('p', {}, 'For: ', h('strong', {}, q.customer), q.area ? ', ' + q.area : '', q.phone ? ', ' + A.showPhone(q.phone) : '', q.email ? ', ' + q.email : ''),
       h('table', { style: 'margin-top:5mm' }, h('thead', {}, h('tr', {}, h('th', {}, 'Item'), h('th', { class: 'n' }, 'Quantity'), h('th', { class: 'n' }, 'Rate'), h('th', { class: 'n' }, 'Amount'))),
         h('tbody', {}, q.items.map(function (i) { return h('tr', {}, h('td', {}, i.name), h('td', { class: 'n' }, i.qty + ' ' + i.unit), h('td', { class: 'n' }, A.rupees(i.rate)), h('td', { class: 'n' }, A.rupees(i.qty * i.rate))); }),
           h('tr', { class: 'q-total' }, h('td', { colspan: 3, class: 'n' }, 'Total'), h('td', { class: 'n' }, A.rupees(q.total))))), q.notes ? h('p', { class: 'words' }, q.notes) : '');
     var old = document.title; document.title = 'Quotation ' + A.qref(q) + ' ' + q.customer; window.print(); document.title = old;
   }
 
-  async function markSent(q) {
-    if (!confirm('Mark ' + A.qref(q) + ' as sent to ' + q.customer + '?\n\nDo this after you have sent it (WhatsApp, email or by hand). After this it cannot be changed. To change it later you make a new version.')) return;
-    await A.db(A.sb.rpc('mark_quote_sent', { p_id: q.id }));
-    A.say(A.qref(q) + ' is marked as sent'); await refresh(); list(q.grp);
+  // Only after the owner has really sent it: opening WhatsApp or email is not proof
+  function sentForm(q, place) {
+    var via = A.pick([['', 'Choose']].concat([A.phone(q.phone) && 'WhatsApp', q.email && 'Email', 'Printed or by hand'].filter(Boolean)), '');
+    place.replaceChildren(h('div', { class: 'note-box' }, h('p', {}, 'Mark ' + A.qref(q) + ' as sent to ' + q.customer + ' only after it has gone. After this it cannot be changed: to change it later you make a new version.'),
+      h('div', { class: 'fields' }, A.field('How did you send it?', via)),
+      h('div', { class: 'row', style: 'margin-top:.6rem' }, A.btn('It has been sent', async function () {
+        if (!via.value) { via.focus(); throw new Error('Choose how you sent it.'); }
+        await A.db(A.sb.rpc('mark_quote_sent', { p_id: q.id, p_via: via.value }));
+        A.say(A.qref(q) + ' is marked as sent by ' + via.value); await refresh(); list(q.grp);
+      }, 'btn-berry'), A.btn('Cancel', function () { place.replaceChildren(); }, 'btn-plain'))));
+    via.focus();
   }
   function acceptForm(q, place) {
     var how = A.pick([['', 'Choose']].concat(METHODS), ''), what = A.area('', { maxlength: 1000, rows: 3, placeholder: 'For example: "Yes, please start" on WhatsApp, 15 Dec 2026, 6:40 pm' });
@@ -59,11 +82,11 @@ A.add('quotes', 'Quotations', async function (root) {
   function version(q, latest) {
     var order = orders.find(function (o) { return o.quote_id === q.id; }), place = h('div'), e = q.enquiry_id && enq[q.enquiry_id];
     var acts = [A.btn(q.status === 'Draft' ? 'Print draft' : 'Print or save PDF', function () { print(q); }, 'btn-plain')];
-    if (q.status === 'Draft') acts.unshift(A.btn('Edit', function () { edit(q); }), A.out('WhatsApp', share(q), 'btn-plain'), A.btn('Mark as sent', function () { return markSent(q); }, 'btn-berry'));
-    if (q.status === 'Sent' || q.status === 'Revision requested') acts.push(A.out('WhatsApp', share(q), 'btn-plain'),
+    if (q.status === 'Draft') acts = [A.btn('Edit', function () { edit(q); })].concat(sendActs(q), [A.btn('Mark as sent', function () { sentForm(q, place); }, 'btn-berry')], acts);
+    if (q.status === 'Sent' || q.status === 'Revision requested') acts = acts.concat(sendActs(q), [
       A.btn('Customer accepted', function () { acceptForm(q, place); }, 'btn-berry'),
       A.btn('Make a revision', async function () { var n = await A.db(A.sb.rpc('revise_quote', { p_id: q.id })); await refresh(); edit(n); }),
-      A.btn('Declined', async function () { if (!confirm('Mark ' + A.qref(q) + ' as declined?')) return; await A.db(A.sb.rpc('set_quote_status', { p_id: q.id, p_status: 'Declined' })); await refresh(); list(q.grp); }, 'btn-plain'));
+      A.btn('Declined', async function () { if (!confirm('Mark ' + A.qref(q) + ' as declined?')) return; await A.db(A.sb.rpc('set_quote_status', { p_id: q.id, p_status: 'Declined' })); await refresh(); list(q.grp); }, 'btn-plain')]);
     if ((q.status === 'Declined' || q.status === 'Expired') && latest) acts.push(A.btn('Make a revision', async function () { var n = await A.db(A.sb.rpc('revise_quote', { p_id: q.id })); await refresh(); edit(n); }));
     if (q.status === 'Draft') acts.push(A.btn('Delete draft', async function () {
       if (!confirm('Delete the draft ' + A.qref(q) + '?')) return;
@@ -72,7 +95,8 @@ A.add('quotes', 'Quotations', async function (root) {
     var late = (q.status === 'Sent' || q.status === 'Revision requested') && q.valid_until && q.valid_until < A.today();
     return h('div', { class: latest ? '' : 'older' },
       h('div', { class: 'row spread' }, h('h3', {}, A.qref(q) + ' · ' + q.customer), h('div', { class: 'row' }, pill(q), h('strong', {}, A.rupees(q.total)))),
-      h('p', { class: 'quiet' }, [A.day(q.quote_date), q.area, q.items.length + (q.items.length === 1 ? ' item' : ' items'), q.valid_until && 'valid until ' + A.day(q.valid_until), q.sent_at && 'sent ' + A.day(q.sent_at)].filter(Boolean).join(' · ')),
+      h('p', { class: 'quiet' }, [A.day(q.quote_date), q.area, q.items.length + (q.items.length === 1 ? ' item' : ' items'), q.valid_until && 'valid until ' + A.day(q.valid_until), q.sent_at && 'sent ' + A.day(q.sent_at) + (q.sent_via ? ' by ' + q.sent_via : '')].filter(Boolean).join(' · ')),
+      q.status === 'Draft' && sendTo(q, e),
       e && h('p', {}, 'From enquiry ', h('a', { href: '#/enquiries?view=all&q=' + encodeURIComponent(e.ref) }, e.ref), ' (' + e.name + ')'),
       late && h('p', { class: 'visit' }, 'The validity date has passed. Make a revision with a new date before the customer accepts.'),
       order && h('p', { class: 'won' }, 'Order ' + A.oref(order.id) + ' · ' + order.method + ' · ' + A.day(order.accepted_at) + ' · "' + order.evidence + '"'),
@@ -93,9 +117,9 @@ A.add('quotes', 'Quotations', async function (root) {
   }
 
   function edit(q, from) {
-    var d = q || { quote_date: A.today(), items: [], customer: from && from.name, phone: from && (from.phone_e164 || from.phone), area: from && from.property_city, enquiry_id: from && from.id };
+    var d = q || { quote_date: A.today(), items: [], customer: from && from.name, phone: from && (from.phone_e164 || from.phone), email: from && from.email, area: from && from.property_city, enquiry_id: from && from.id };
     var items = d.items.map(function (i) { return Object.assign({}, i); });
-    var cu = A.input(d.customer, { maxlength: 80 }), ph = A.input(d.phone, { type: 'tel', maxlength: 20 }), ar = A.input(d.area, { maxlength: 120 }), da = A.input(d.quote_date, { type: 'date' });
+    var cu = A.input(d.customer, { maxlength: 80 }), ph = A.input(d.phone, { type: 'tel', maxlength: 20 }), em = A.input(d.email, { type: 'email', inputmode: 'email', maxlength: 120 }), ar = A.input(d.area, { maxlength: 120 }), da = A.input(d.quote_date, { type: 'date' });
     var va = A.input(d.valid_until, { type: 'date' }), no_ = A.area(d.notes, { maxlength: 2000, placeholder: 'For example: what is not included, payment stages, how long the work takes' });
     var grade = A.pick(GRADES, 'Medium'), pickRate = A.pick([['', 'Pick from my rates']].concat(rates.map(function (r, i) { return [String(i), (r.room ? r.room + ': ' : '') + r.service]; })), ''), table = h('div'), total = h('strong');
     function sum() { return items.reduce(function (s, i) { return s + Math.round(i.qty * i.rate * 100); }, 0) / 100; }
@@ -115,15 +139,16 @@ A.add('quotes', 'Quotations', async function (root) {
       if (!items.length) throw new Error('Please add at least one item.');
       if (items.some(function (i) { return !String(i.name).trim(); })) throw new Error('One item has no name.');
       if (sum() < 0) throw new Error('The total cannot be below zero.');
-      var v = { customer: cu.value.trim(), phone: ph.value.trim() || null, area: ar.value.trim() || null, quote_date: da.value || A.today(), valid_until: va.value || null,
+      if (em.value.trim() && !/^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$/i.test(em.value.trim())) { em.focus(); throw new Error('Please check the email.'); }
+      var v = { customer: cu.value.trim(), phone: ph.value.trim() || null, email: em.value.trim().toLowerCase() || null, area: ar.value.trim() || null, quote_date: da.value || A.today(), valid_until: va.value || null,
         notes: no_.value.trim() || null, enquiry_id: d.enquiry_id || null, items: items.map(function (i) { return { name: String(i.name).trim(), qty: Number(i.qty) || 0, unit: String(i.unit || 'each').trim(), rate: Number(i.rate) || 0 }; }) };
       if (q) q = await A.db(A.sb.from('quotations').update(v).eq('id', q.id).select().single());
       else q = await A.db(A.sb.from('quotations').insert(v).select().single());
       await refresh(); A.say('Saved as ' + A.qref(q) + ' (draft)'); return q;
     }
     root.replaceChildren(h('div', {}, h('h1', {}, q ? A.qref(q) + ' (draft)' : 'New quotation'), A.btn('Back to all quotations', function () { list(q && q.grp); }, 'btn-plain'),
-      from && h('p', { class: 'note-box' }, 'For enquiry ' + from.ref + (from.service ? ' · ' + from.service : '') + (from.message ? ' · "' + from.message + '"' : '')),
-      h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Customer name', cu), A.field('Phone', ph), A.field('Area', ar), A.field('Date', da),
+      from && h('p', { class: 'note-box' }, 'For enquiry ' + from.ref + (from.service ? ' · ' + from.service : '') + (from.project_ref ? ' · liked project ' + from.project_ref : '') + ' · reply by ' + (from.reply_by === 'email' ? 'email' : from.reply_by === 'phone' ? 'phone call' : 'WhatsApp') + (from.message ? ' · "' + from.message + '"' : '')),
+      h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Customer name', cu), A.field('Phone', ph), A.field('Email', em), A.field('Area', ar), A.field('Date', da),
         A.field('Valid until', va, { hint: 'Left empty: 30 days after the date, set when you mark it as sent.' }))),
       h('h2', {}, 'Items'), h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Grade', grade), A.field('Add from my rates', pickRate)),
         h('div', { class: 'row', style: 'margin-top:.8rem' }, A.btn('Add this item', function () {
@@ -133,7 +158,8 @@ A.add('quotes', 'Quotations', async function (root) {
         h('p', { class: 'small' }, 'For a discount, add an item called "Discount" and type the rate with a minus sign.')),
       table, h('div', { class: 'box' }, A.field('Notes for the customer', no_), h('p', { style: 'font-size:1.3rem;margin-top:.8rem' }, total),
         h('div', { class: 'row', style: 'margin-top:.8rem' }, A.btn('Save draft', async function () { await store(); list(q.grp); }, 'btn-berry'),
-          A.btn('Save and print', async function () { print(await store()); }), A.btn('Save and WhatsApp', async function () { var s = await store(); location.href = share(s); }))),
+          A.btn('Save and print', async function () { print(await store()); }),
+          A.btn('Save and send', async function () { var s = await store(); var go = share(s) || mail(s); if (go) location.href = go; else A.say('Saved. Add a phone number or email to send it, or print it.'); }))),
       h('p', { class: 'small' }, 'After sending it to the customer, come back and press "Mark as sent".')));
     draw(); window.scrollTo(0, 0);
   }

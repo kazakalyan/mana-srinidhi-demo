@@ -33,14 +33,17 @@ A.add('content', 'Content', async function (root) {
       await A.db(A.sb.from('site_settings').upsert([{ key: 'phone', value: nice(ph.value) }, { key: 'whatsapp', value: A.phone(wa.value) }, { key: 'email', value: em.value.trim() }, { key: 'estimate_range', value: String(r) }]));
       A.say('Saved. The website changes within a minute.');
     }, 'btn-berry'))), h('h2', {}, 'Your pages online'), (function () {
-      // Buttons on the website ("Review us on Google", Facebook, Instagram, YouTube) work once a link is saved here
+      // Buttons on the website ("Review us on Google", Facebook, Justdial, Sulekha, Instagram, YouTube) work once a link is saved here
       var L = [['google_review', 'Google review link', 'On Google, open your Business Profile, tap "Ask for reviews" and copy the link.'],
-        ['facebook', 'Facebook page', 'Open your Facebook page and copy the address, such as https://www.facebook.com/yourpage'],
-        ['instagram', 'Instagram page', 'Such as https://www.instagram.com/yourpage'],
+        ['facebook', 'Facebook page', 'Open your Facebook page and copy the address, such as https://www.facebook.com/yourpage. Turn on Reviews (Recommendations) in its settings.'],
+        ['justdial', 'Justdial page', 'Open your business on Justdial and copy the address from the top of the page (it starts with https://www.justdial.com/Hyderabad/).'],
+        ['sulekha', 'Sulekha page', 'Open your business profile on Sulekha and copy its address (it starts with https://www.sulekha.com/).'],
+        ['instagram', 'Instagram page', 'Such as https://www.instagram.com/yourpage. The Reviews page then asks customers to tag @yourpage in photos of their new home.'],
         ['youtube', 'YouTube channel', 'Such as https://www.youtube.com/@yourchannel']];
       var boxes = L.map(function (l) { return A.input(set[l[0]] || '', { type: 'url', inputmode: 'url', placeholder: 'https://', maxlength: 200 }); });
       return h('div', { class: 'box' }, h('p', { class: 'quiet', style: 'margin-bottom:.6rem' }, 'Paste a link and press Save. Leave a box empty to hide that button.'),
-        h('div', { class: 'fields', style: 'margin:0' }, A.field(L[0][1], boxes[0], { hint: L[0][2] }), A.field(L[1][1], boxes[1], { hint: L[1][2] }), A.field(L[2][1], boxes[2], { hint: L[2][2] }), A.field(L[3][1], boxes[3], { hint: L[3][2] })),
+        h('div', { class: 'fields', style: 'margin:0' }, A.field(L[0][1], boxes[0], { hint: L[0][2] }), A.field(L[1][1], boxes[1], { hint: L[1][2] }), A.field(L[2][1], boxes[2], { hint: L[2][2] }),
+          A.field(L[3][1], boxes[3], { hint: L[3][2] }), A.field(L[4][1], boxes[4], { hint: L[4][2] }), A.field(L[5][1], boxes[5], { hint: L[5][2] })),
         h('div', { class: 'row', style: 'margin-top:.8rem' }, A.btn('Save', async function () {
           var keep = [], drop = [];
           L.forEach(function (l, i) {

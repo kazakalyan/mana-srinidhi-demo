@@ -22,5 +22,5 @@
 
   /* Fonts. Telugu letters fall through to Noto Serif Telugu. */
   --font-head: "Cormorant Garamond", "Noto Serif Telugu", Georgia, serif;
-  --font-body: "Manrope", "Noto Serif Telugu", system-ui, sans-serif;
+  --font-body: "Manrope", "Manrope Fallback", "Noto Serif Telugu", system-ui, sans-serif;
 }

@@ -83,7 +83,7 @@
   function setLang(next) {
     lang = next;
     document.documentElement.lang = lang;
-    labels.forEach(function (l) { l.el.textContent = lang === 'te' ? (TEXT.te[l.key] || l.en) : l.en; });
+    labels.forEach(function (l) { l.el.textContent = (lang === 'te' ? (TEXT.te[l.key] || l.en) : l.en) + (l.after ? ' (' + msg(l.after) + ')' : ''); });
     var b = $('.lang');
     b.textContent = lang === 'te' ? 'English' : 'తెలుగు';
     b.lang = lang === 'te' ? 'en' : 'te';
@@ -142,7 +142,7 @@
   /* ---------- Count taps on Call and WhatsApp ---------- */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="tel:"],a[href*="wa.me/"]');
-    if (!a || !ready) return;
+    if (!a || !ready || a.hasAttribute('data-share')) return;   // sharing the website is not a customer contacting us
     call('POST', 'clicks', {
       kind: a.href.indexOf('tel:') === 0 ? 'call' : 'whatsapp',
       page: location.pathname.slice(0, 80), service: viewing()
@@ -175,7 +175,7 @@
   }
   function cleanPhone(v) { return v.replace(/[\s().-]/g, ''); }
   // Saves to the database when connected. If that is not possible, WhatsApp carries the message.
-  function send(form, table, row, text, thanks) {
+  function send(form, table, row, text, thanks, after) {
     if (!ready) { window.open(link(text), '_blank', 'noopener'); return; }
     var btn = form.querySelector('[type=submit]'), old = form.querySelector('.sent');
     if (old) old.remove();
@@ -185,6 +185,7 @@
     call('POST', table, row).then(function () {
       form.reset();
       note.replaceChildren(msg(thanks));
+      if (after) after(note);
     }, function () {
       note.replaceChildren(msg('x_sorry'), h('a', { class: 'btn', href: link(text), target: '_blank', rel: 'noopener' }, svg('i-wa'), 'WhatsApp'));
     }).then(function () { btn.disabled = false; btn.removeAttribute('aria-busy'); note.focus(); });
@@ -254,7 +255,7 @@
     var checkName = function () { return fail(name, 'e-name', name.value.trim() ? '' : msg('e_name')); };
     var checkCity = function () { return fail(city, 'e-city', city.value.trim() ? '' : msg('e_city')); };
     var checkEmail = function () {
-      if (replyBy() !== 'email' && !email.value.trim()) return fail(email, 'e-email', '');
+      if (replyBy() !== 'email') return fail(email, 'e-email', '');   // the email box is hidden: never block on it
       return fail(email, 'e-email', /^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$/i.test(email.value.trim()) ? '' : msg('e_email'));
     };
     var checkPhone = function () {
@@ -296,7 +297,7 @@
       save('sessionStorage', 'enq_key', key);   // the same key until it is saved: a retry or a double tap cannot save twice
       var row = {
         key: key, name: name.value.trim(), reply_by: by, phone: by === 'email' || !got ? null : got.e164, phone_country: by === 'email' || !got ? null : got.country,
-        email: email.value.trim() || null, city: city.value.trim(), service: $('#f-service').value || null, residence: $('#f-res').value || null,
+        email: by === 'email' ? email.value.trim() : null, city: city.value.trim(), service: $('#f-service').value || null, residence: $('#f-res').value || null,
         timezone: zone || null, project_ref: project, message: $('#f-msg').value.trim() || null, visit_on: $('#f-visit').value || null,
         lang: lang, source_page: location.pathname.slice(0, 80), notice_version: form.dataset.notice
       };
@@ -360,12 +361,15 @@
       var last = a.lastChild;
       if (last.nodeType === 3 && last.nodeValue.trim()) last.nodeValue = s.phone;
     });
-    // Google review, Facebook, Instagram, YouTube: a button works once the owner adds its link.
+    // Google review, Facebook, Justdial, Sulekha, Instagram, YouTube: a button works once the owner adds its link.
     // When at least one link is added, buttons without a link and the note for the owner are hidden.
-    var soc = ['google_review', 'facebook', 'instagram', 'youtube'], any = soc.some(function (k) { return s[k]; });
+    var soc = ['google_review', 'facebook', 'justdial', 'sulekha', 'instagram', 'youtube'], any = soc.some(function (k) { return s[k]; });
     // The footer icons wait in a <template> until the owner adds a Facebook, Instagram or YouTube link.
     var fs = $('.foot-social'), tpl = $('#foot-social');
-    if (fs && tpl && soc.slice(1).some(function (k) { return s[k]; })) { fs.append(tpl.content.cloneNode(true)); fs.hidden = false; }
+    if (fs && tpl && ['facebook', 'instagram', 'youtube'].some(function (k) { return s[k]; })) { fs.append(tpl.content.cloneNode(true)); fs.hidden = false; }
+    // Instagram: show "Tag us: @name" when the link is to a page (instagram.com/name)
+    var ig = /^https:\/\/(?:www\.)?instagram\.com\/([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/.exec(s.instagram || '');
+    if (ig && !/^(p|reel|reels|explore|stories|accounts)$/.test(ig[1])) all('[data-ig]').forEach(function (x) { x.dataset.handle = '@' + ig[1]; x.textContent = msg('x_ig_tag', '@' + ig[1]); x.hidden = false; });
     // A button without a link is a plain label, so search engines do not see a broken link. Give it one: it becomes a real link.
     all('[data-social]').forEach(function (b) {
       var url = s[b.dataset.social];
@@ -375,8 +379,14 @@
         if (b.getAttribute('aria-label')) a.setAttribute('aria-label', b.getAttribute('aria-label'));
         a.href = url; a.target = '_blank'; a.rel = 'noopener';
         while (b.firstChild) a.appendChild(b.firstChild);
+        // Demo only: a link to a site's front page (not the owner's own page) is marked as a sample
+        if (msg('x_sample_link') && b.classList.contains('btn') && /^https:\/\/[^\/]+\/?$/.test(url)) a.append(h('small', { class: 'sample-link' }, msg('x_sample_link')));
         b.replaceWith(a);
       } else if (any) b.hidden = true;
+    });
+    later.push(function () {
+      all('[data-ig]').forEach(function (x) { if (x.dataset.handle) x.textContent = msg('x_ig_tag', x.dataset.handle); });
+      all('.sample-link').forEach(function (x) { x.textContent = msg('x_sample_link'); });
     });
     if (any) all('.socials ~ .slot').forEach(function (x) { x.hidden = true; });
     // A block of links shows only when it has a working link (a release build hides it from the start)
@@ -400,6 +410,13 @@
           }
         }
       });
+    });
+    // Where the online estimate cannot price anything yet, the "range in a minute" promises change to "request an estimate";
+    // on the Estimate page, a room without a full price list says "price after visit"
+    if (Array.isArray(d.priced)) labels.forEach(function (l) {
+      var alt = 'x_alt_' + l.key.replace(/_live$/, '');
+      if (!d.priced.length && TEXT.en[alt]) { l.key = alt; l.en = TEXT.en[alt]; }
+      if (d.priced.length && l.el.tagName === 'OPTION' && l.el.closest('#s-room') && d.priced.indexOf(l.el.value) < 0) l.after = 'x_no_price_opt';
     });
     (d.blocks || []).forEach(function (b) { if (b.page === 'home' && b.block === 'hero') hero(b.data); });
     showProject(d);
