@@ -39,7 +39,11 @@
     return M.h('section', { class: 'card track-pay' }, M.h('h2', {}, M.msg('x_tr_pay')),
       M.h('dl', {}, o.payments.map(function (p) {
         var by = BY.indexOf(p.paid_by);
-        return M.h('div', { class: p.paid_on ? 'paid' : 'due' }, M.h('dt', {}, p.label, M.h('small', {}, p.paid_on ? M.msg('x_tr_paid', day(p.paid_on)) + (by >= 0 ? ' ' + M.msg('x_pb_' + by) : '') : p.due_on ? M.msg('x_tr_due', day(p.due_on)) : M.msg('x_tr_due0')),
+        // A stage paid in parts: each part is its own paid line; the stage shows what came in so far and the balance
+        var inParts = o.payments.reduce(function (s, x) { return s + (x.part_of === p.id ? Number(x.amount) : 0); }, 0);
+        var sofar = inParts && !p.paid_on ? M.msg('x_tr_ppaid', rupees.format(inParts)).split('{y}').join(rupees.format(inParts + Number(p.amount))) + ' · ' : '';
+        return M.h('div', { class: p.paid_on ? 'paid' : 'due' }, M.h('dt', {}, p.label, M.h('small', {}, (p.part_of ? M.msg('x_tr_part') + ' · ' : '') + sofar +
+            (p.paid_on ? M.msg('x_tr_paid', day(p.paid_on)) + (by >= 0 ? ' ' + M.msg('x_pb_' + by) : '') : p.due_on ? M.msg('x_tr_due', day(p.due_on)) : M.msg('x_tr_due0'))),
             p.paid_on ? M.h('button', { type: 'button', class: 'linkish', onclick: function () { receipt(o, p); } }, M.msg('x_tr_receipt')) : null),
           M.h('dd', {}, rupees.format(p.amount)));
       }), M.h('div', { class: 'sum' }, M.h('dt', {}, M.msg('x_tr_total')), M.h('dd', {}, rupees.format(o.value))),
@@ -85,7 +89,7 @@
         M.h('p', {}, 'MANA SRINIDHI INFRA INTERIORS, Hyderabad')), M.h('div', {}, M.h('h1', {}, 'Payment receipt'), M.h('p', {}, 'No. R-' + String(p.id).padStart(5, '0'), M.h('br'), en(p.paid_on)))),
       M.h('p', {}, 'Received from ', M.h('strong', {}, o.full_name || got.name), ', reference ' + got.ref + (got.service ? ', ' + got.service : '') + '.'),
       M.h('p', { class: 'rc-amount' }, money(p.amount)), M.h('p', {}, words(Number(p.amount))),
-      M.h('table', {}, M.h('tbody', {}, [['For', p.label], ['Paid by', (p.paid_by || 'Not recorded') + (p.paid_ref ? ', transaction ID ' + p.paid_ref : '')], ['Order value', money(o.value)],
+      M.h('table', {}, M.h('tbody', {}, [['For', p.label + (p.part_of ? ' (part payment)' : '')], ['Paid by', (p.paid_by || 'Not recorded') + (p.paid_ref ? ', transaction ID ' + p.paid_ref : '')], ['Order value', money(o.value)],
         ['Paid so far', money(paid)], ['Still to pay', money(Math.max(0, o.value - paid))]].map(function (x) { return M.h('tr', {}, M.h('th', {}, x[0]), M.h('td', {}, x[1])); }))),
       M.h('p', { class: 'small' }, 'This is a receipt for a payment received. It is not a tax invoice.'));
     document.documentElement.classList.add('printing');

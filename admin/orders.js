@@ -19,7 +19,7 @@ A.add('orders', 'Orders', async function (root) {
   function paidSoFar(o) { return o.payments.reduce(function (s, p) { return s + (p.paid_on ? Number(p.amount) : 0); }, 0); }
   function receiptText(o, p) {
     return ['Payment receipt ' + A.rno(p.id) + ' from MANA SRINIDHI INFRA INTERIORS', 'Date: ' + A.day(p.paid_on), 'Received from: ' + (o.name || '') + (o.ref ? ' (' + o.ref + ')' : ''),
-      'Amount: ' + A.rupees(p.amount) + ' (' + A.words(Number(p.amount)) + ')', 'For: ' + p.label + (o.service ? ', ' + o.service : ''),
+      'Amount: ' + A.rupees(p.amount) + ' (' + A.words(Number(p.amount)) + ')', 'For: ' + p.label + (p.part_of ? ' (part payment)' : '') + (o.service ? ', ' + o.service : ''),
       p.paid_by ? 'Paid by: ' + p.paid_by + (p.paid_ref ? ', transaction ID ' + p.paid_ref : '') : null,
       'Paid so far: ' + A.rupees(paidSoFar(o)) + ' of ' + A.rupees(o.value) + '. Still to pay: ' + A.rupees(Math.max(0, o.value - paidSoFar(o))) + '.', '', 'Thank you. ' + (links.owner_name || 'Vunnam Mahendra') + ', ' + (links.phone || '+91 83744 36496')].filter(function (x) { return x !== null; }).join('\n');
   }
@@ -30,7 +30,7 @@ A.add('orders', 'Orders', async function (root) {
         h('div', {}, h('h1', {}, 'Payment receipt'), 'No. ' + A.rno(p.id), h('br'), A.day(p.paid_on))),
       h('p', {}, 'Received from ', h('strong', {}, o.name || ''), o.ref ? ', reference ' + o.ref : '', o.service ? ', ' + o.service : '', '.'),
       h('p', { style: 'font-size:20pt;font-weight:800;margin:4mm 0 0' }, A.rupees(p.amount)), h('p', {}, A.words(Number(p.amount))),
-      h('table', { style: 'margin-top:5mm' }, h('tbody', {}, [['For', p.label], ['Paid by', (p.paid_by || 'Not recorded') + (p.paid_ref ? ', transaction ID ' + p.paid_ref : '')],
+      h('table', { style: 'margin-top:5mm' }, h('tbody', {}, [['For', p.label + (p.part_of ? ' (part payment)' : '')], ['Paid by', (p.paid_by || 'Not recorded') + (p.paid_ref ? ', transaction ID ' + p.paid_ref : '')],
         ['Order', A.oref(o.id) + ', value ' + A.rupees(o.value)], ['Paid so far', A.rupees(paid)], ['Still to pay', A.rupees(Math.max(0, o.value - paid))]].map(function (x) { return h('tr', {}, h('th', {}, x[0]), h('td', {}, x[1])); }))),
       h('p', { class: 'words' }, 'This is a receipt for a payment received. It is not a tax invoice.'));
     var old = document.title; document.title = 'Receipt ' + A.rno(p.id) + ' ' + (o.name || ''); window.print(); document.title = old;
@@ -129,6 +129,25 @@ A.add('orders', 'Orders', async function (root) {
       })));
   }
 
+  // The customer paid only part of a stage: the amount received becomes its own paid line with a receipt, and the stage keeps the balance
+  function partBox(o, p) {
+    var am = A.input('', { inputmode: 'decimal' }), pd = A.input(A.today(), { type: 'date', max: A.today() }),
+      by = A.pick([['', 'Choose'], 'UPI', 'Cash', 'Bank transfer', 'Cheque', 'Card'], ''), tx = A.input('', { maxlength: 60, autocomplete: 'off' });
+    return h('div', { class: 'part-pay', hidden: true }, h('h4', {}, 'Record a part payment for ' + p.label),
+      h('p', { class: 'hint' }, 'The customer paid only part of ' + A.rupees(p.amount) + '? Type what arrived. It gets its own receipt, and this stage keeps the balance still to pay.'),
+      h('div', { class: 'fields', style: 'margin:0' }, A.field('Amount received ₹', am), A.field('Day the money arrived', pd), A.field('How it was paid', by),
+        A.field('Payment reference (optional)', tx, { hint: 'For UPI, the 12-digit UTR from the payment message. For a cheque, its number.' })),
+      h('div', { class: 'row', style: 'margin-top:.6rem' }, A.btn('Save part payment', async function () {
+        var amt = A.checkNum(am, { label: 'amount', min: 1, max: 999999999, dp: 2, need: true, eg: '25,000' });
+        if (amt > Number(p.amount)) { am.focus(); throw new Error('That is more than this stage (' + A.rupees(p.amount) + '). Please check the amount.'); }
+        if (!pd.value) { pd.focus(); throw new Error('Please choose the day the money arrived.'); }
+        if (pd.value > A.today()) { pd.focus(); throw new Error('The paid date cannot be in the future.'); }
+        if (tx.value.trim() && !/^[A-Za-z0-9 \/-]{4,60}$/.test(tx.value.trim())) { tx.focus(); throw new Error('The transaction ID can have only letters, numbers and - or /.'); }
+        await A.db(A.sb.rpc('record_part_payment', { p_id: p.id, p_amount: amt, p_on: pd.value, p_by: by.value || null, p_ref: tx.value.trim() || null }));
+        A.say(amt === Number(p.amount) ? 'Saved: the whole stage is now paid' : 'Saved: ' + A.rupees(amt) + ' received, ' + A.rupees(Number(p.amount) - amt) + ' still to pay'); await load();
+      }, 'btn-berry')));
+  }
+
   function pays(o) {
     var paid = o.payments.reduce(function (s, p) { return s + (p.paid_on ? Number(p.amount) : 0); }, 0);
     function row(p) {
@@ -136,7 +155,12 @@ A.add('orders', 'Orders', async function (root) {
         du = A.input(p.due_on || '', { type: 'date' }), pd = A.input(p.paid_on || '', { type: 'date' }),
         by = A.pick([['', 'Choose'], 'UPI', 'Cash', 'Bank transfer', 'Cheque', 'Card'], p.paid_by || ''), tx = A.input(p.paid_ref || '', { maxlength: 60, autocomplete: 'off' });
       var d = A.phone(o.phone_e164 || o.phone);
-      return h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Stage', lb), A.field('Amount ₹', am), A.field('Due by', du), A.field('Paid on (leave empty if not paid)', pd),
+      // Paid in parts: what already came in for this stage (each part is its own paid line with a receipt)
+      var parts = p.id ? o.payments.filter(function (x) { return x.part_of === p.id; }) : [], inParts = parts.reduce(function (s, x) { return s + Number(x.amount); }, 0);
+      var part = p.id && !p.paid_on ? partBox(o, p) : null;
+      return h('div', { class: 'box' }, p.part_of ? h('p', { class: 'pill done' }, 'Part payment') : null,
+        parts.length && !p.paid_on ? h('p', { class: 'part-sum' }, 'Paid in parts: ' + A.rupees(inParts) + ' of ' + A.rupees(inParts + Number(p.amount)) + '. The amount below is the balance still due.') : null,
+        h('div', { class: 'fields', style: 'margin:0' }, A.field('Stage', lb), A.field('Amount ₹', am), A.field('Due by', du), A.field('Paid on (leave empty if not paid)', pd),
           A.field('Paid by', by), A.field('Transaction ID or cheque number (optional)', tx, { hint: 'For UPI, the 12-digit UTR from the payment message.' })),
         h('div', { class: 'row', style: 'margin-top:.6rem' }, A.btn(p.id ? 'Save' : 'Add', async function () {
           var amt = A.checkNum(am, { label: 'amount', min: 1, max: 999999999, dp: 2, need: true, eg: '24,560' });
@@ -149,7 +173,9 @@ A.add('orders', 'Orders', async function (root) {
           if (p.id) await A.db(A.sb.from('order_payments').update(v).eq('id', p.id));
           else await A.db(A.sb.from('order_payments').insert(Object.assign({ order_id: o.id, sort: o.payments.length }, v)));
           A.say('Saved'); await load();
-        }, 'btn-berry'), p.id && A.btn('Delete', async function () { if (!confirm('Delete this payment stage?')) return; await A.db(A.sb.from('order_payments').delete().eq('id', p.id)); A.say('Deleted'); await load(); }, 'btn-plain')),
+        }, 'btn-berry'), part && A.btn('Record a part payment', function () { part.hidden = !part.hidden; if (!part.hidden) part.querySelector('input').focus(); }, 'btn-plain'),
+          p.id && A.btn('Delete', async function () { if (!confirm('Delete this payment stage?')) return; await A.db(A.sb.from('order_payments').delete().eq('id', p.id)); A.say('Deleted'); await load(); }, 'btn-plain')),
+        part,
         p.id && p.paid_on ? h('div', { class: 'row', style: 'margin-top:.5rem' }, h('span', { class: 'pill done' }, 'Receipt ' + A.rno(p.id)),
           A.btn('Print or save receipt', function () { printReceipt(o, p); }, 'btn-plain'),
           d ? A.out('Send receipt on WhatsApp', A.wa(o.phone_e164 || o.phone, receiptText(o, p)), 'btn-plain')

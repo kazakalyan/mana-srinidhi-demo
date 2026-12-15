@@ -29,6 +29,7 @@
       M.h('div', { class: 'result-btns' },
         M.h('a', { class: 'btn btn-berry', href: visit }, M.msg('x_qs_quote')),
         M.h('a', { class: 'btn', href: M.link(M.msg('m_style', name)), target: '_blank', rel: 'noopener' }, M.svg('i-wa'), 'WhatsApp'),
+        M.h('a', { class: 'btn btn-plain', href: '#vote', onclick: function () { var s = style; setTimeout(function () { var r = document.querySelector('#vote-form input[value=' + s + ']'); if (r) r.checked = true; document.getElementById('v-name').focus(); }, 0); } }, M.msg('x_qs_ask')),
         M.h('button', { type: 'button', class: 'btn btn-plain', onclick: function () { style = null; form.reset(); out.replaceChildren(); form.querySelector('input').focus(); } }, M.msg('x_qs_again')))));
   }
   form.addEventListener('change', function () { document.getElementById('e-quiz').textContent = ''; if (style) { style = null; out.replaceChildren(); } });

@@ -599,3 +599,14 @@ fieldset:has(> .choices){container-type:inline-size}
 #slot-times{margin-top:.4rem}
 #slot-times.choices{grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr))}
 #slot-times .choice{white-space:nowrap}
+/* Planning from abroad: the two clocks */
+.clocks{display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin-bottom:1.6rem}
+.clocks p{margin:0}
+.tips-grid + .slot{margin-top:1.6rem}
+/* Family vote */
+.v-list{list-style:none;padding:0;margin:1rem 0;display:grid;gap:1rem}
+.v-row{display:flex;justify-content:space-between;gap:1rem}
+.v-bar{display:block;height:10px;margin:.35rem 0;border-radius:999px;background:var(--blush);overflow:hidden}
+.v-bar i{display:block;height:100%;background:var(--berry);border-radius:999px}
+#v-board{margin-top:1.2rem}
+.v-board .big{font-weight:700;font-size:1.15rem;color:var(--plum)}

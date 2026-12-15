@@ -53,12 +53,24 @@
       <div id="q-out" role="status"></div>
     </form>
   </div></section>
+  <section class="section alt" id="vote"><div class="wrap narrow">
+    <h2 data-t="vt_h">Family vote</h2>
+    <p data-t="vt_p">Not everyone at home likes the same style? Let each person vote. Pass this phone around, or share the link in your family WhatsApp group: each person adds a vote and shares the new link on.</p>
+    <form id="vote-form" class="card" novalidate>
+      <div><label for="v-name" data-t="vt_name">Your name</label>
+        <input id="v-name" maxlength="20" autocomplete="off" aria-describedby="e-vname"><p class="err" id="e-vname" role="alert"></p></div>
+      <fieldset><legend data-t="vt_pick">Your favourite style</legend><div class="choices two"><label class="choice qz"><input type="radio" name="v_style" value="minimal"><span class="sw-row" aria-hidden="true"><i class=sw-white></i><i class=sw-grey></i><i class=sw-charcoal></i></span><span data-t="x_qs_minimal">Modern and simple</span></label><label class="choice qz"><input type="radio" name="v_style" value="warm"><span class="sw-row" aria-hidden="true"><i class=sw-cream></i><i class=sw-oak></i><i class=sw-walnut></i></span><span data-t="x_qs_warm">Warm and natural</span></label><label class="choice qz"><input type="radio" name="v_style" value="classic"><span class="sw-row" aria-hidden="true"><i class=sw-maroon></i><i class=sw-bottle></i><i class=sw-gold></i></span><span data-t="x_qs_classic">Classic and traditional</span></label><label class="choice qz"><input type="radio" name="v_style" value="bold"><span class="sw-row" aria-hidden="true"><i class=sw-yellow></i><i class=sw-teal></i><i class=sw-coral></i></span><span data-t="x_qs_bold">Bright and playful</span></label></div><p class="err" id="e-vstyle" role="alert"></p></fieldset>
+      <button class="btn btn-berry" type="submit"><span data-t="vt_add">Add my vote</span></button>
+    </form>
+    <div id="v-board" aria-live="polite"></div>
+    <p class="small" data-t="vt_note">The votes are kept in the link and on this phone only. Nothing is sent to us unless you ask for a quote.</p>
+  </div></section>
 </main>
 
 <footer class="footer on-plum">
   <div class="wrap">
     <div><a class="badge" href="../"><img src="../assets/img/logo-full.webp" alt="MANA SRINIDHI INFRA INTERIORS, home" width="638" height="359" loading="lazy"></a>
-      <nav class="foot-nav" aria-label="Footer"><a href="../projects/" data-t="n_projects">Projects</a><a href="../services/" data-t="n_services">Services</a><a href="../estimate/" data-t="n_estimate">Free estimate</a><a href="../ideas/" data-t="n_ideas">Ideas and tips</a><a href="../about/" data-t="n_about">About and contact</a><a href="../reviews/" data-t="n_reviews">Reviews</a><a href="../style-quiz/" data-t="n_style-quiz">Style quiz</a><a href="../home-loans/" data-t="n_home-loans">Home Loans</a><a href="../track/" data-t="n_track">Track my home</a><a href="../areas/" data-t="n_areas">Areas we serve</a><a href="../privacy/" data-t="n_privacy">Privacy and terms</a></nav></div>
+      <nav class="foot-nav" aria-label="Footer"><a href="../projects/" data-t="n_projects">Projects</a><a href="../services/" data-t="n_services">Services</a><a href="../estimate/" data-t="n_estimate">Free estimate</a><a href="../ideas/" data-t="n_ideas">Ideas and tips</a><a href="../about/" data-t="n_about">About and contact</a><a href="../reviews/" data-t="n_reviews">Reviews</a><a href="../style-quiz/" data-t="n_style-quiz">Style quiz</a><a href="../home-loans/" data-t="n_home-loans">Home Loans</a><a href="../track/" data-t="n_track">Track my home</a><a href="../abroad/" data-t="n_abroad">Planning from abroad</a><a href="../materials/" data-t="n_materials">Materials guide</a><a href="../areas/" data-t="n_areas">Areas we serve</a><a href="../privacy/" data-t="n_privacy">Privacy and terms</a></nav></div>
     <div><h2 data-t="contact">Contact</h2>
           <a href="tel:+918374436496"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-call"/></svg>+91 83744 36496</a>
           <a data-wa href="https://wa.me/918374436496?text=Hello%20MANA%20SRINIDHI%20INFRA%20INTERIORS%2C%20I%20would%20like%20to%20know%20about%20home%20interiors." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
@@ -78,5 +90,6 @@
 <script src="../assets/js/lang.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
 <script src="../assets/js/quiz.js" defer></script>
+<script src="../assets/js/vote.js" defer></script>
 </body>
 </html>

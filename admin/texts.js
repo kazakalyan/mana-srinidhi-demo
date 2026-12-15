@@ -79,6 +79,13 @@ window.MANA_ADMIN = {
 "fill": 1
 },
 {
+"k": "nri_own",
+"en": "Do you do video calls to show the home, and how do you hand over keys or updates to a family member?",
+"te": "ఇంటిని చూపించడానికి వీడియో కాల్స్ చేస్తారా? తాళాలు, అప్‌డేట్స్ కుటుంబ సభ్యులకు ఎలా అందిస్తారు?",
+"g": "To fill in",
+"fill": 1
+},
+{
 "k": "pv_own",
 "en": "Please read this page and confirm that every sentence is true for your business.",
 "te": "దయచేసి ఈ పేజీ చదివి, ప్రతి మాట మీ వ్యాపారానికి సరిపోతుందో చెప్పండి.",
@@ -513,8 +520,8 @@ window.MANA_ADMIN = {
 },
 {
 "k": "pv_where_p",
-"en": "Your details are saved in our private list. Only the owner can open it, and it is kept on Supabase, an online storage service.",
-"te": "మీ వివరాలు మా ప్రైవేట్ లిస్ట్‌లో ఉంటాయి. ఓనర్ మాత్రమే చూడగలరు. అవి Supabase అనే ఆన్‌లైన్ సర్వీస్‌లో ఉంటాయి.",
+"en": "Your details are saved in our private list. Only the owner can open it, and it is kept on Supabase, an online storage service. The owner may also get an alert with your details by email or on Telegram.",
+"te": "మీ వివరాలు మా ప్రైవేట్ లిస్ట్‌లో ఉంటాయి. ఓనర్ మాత్రమే చూడగలరు. అవి Supabase అనే ఆన్‌లైన్ సర్వీస్‌లో ఉంటాయి. మీ వివరాలతో ఓనర్‌కు ఈమెయిల్ లేదా టెలిగ్రామ్‌లో అలర్ట్ కూడా రావచ్చు.",
 "g": "Privacy and terms"
 },
 {
@@ -1466,6 +1473,18 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "n_abroad",
+"en": "Planning from abroad",
+"te": "విదేశం నుంచి ప్లానింగ్",
+"g": "Everything else"
+},
+{
+"k": "n_materials",
+"en": "Materials guide",
+"te": "మెటీరియల్స్ గైడ్",
+"g": "Everything else"
+},
+{
 "k": "n_areas",
 "en": "Areas we serve",
 "te": "మేము వచ్చే ప్రాంతాలు",
@@ -2102,6 +2121,66 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "x_qs_minimal",
+"en": "Modern and simple",
+"te": "ఆధునికం, సింపుల్",
+"g": "Everything else"
+},
+{
+"k": "x_qs_warm",
+"en": "Warm and natural",
+"te": "వెచ్చగా, సహజంగా",
+"g": "Everything else"
+},
+{
+"k": "x_qs_classic",
+"en": "Classic and traditional",
+"te": "క్లాసిక్, సాంప్రదాయం",
+"g": "Everything else"
+},
+{
+"k": "x_qs_bold",
+"en": "Bright and playful",
+"te": "ప్రకాశవంతం, సరదాగా",
+"g": "Everything else"
+},
+{
+"k": "vt_h",
+"en": "Family vote",
+"te": "కుటుంబ ఓటింగ్",
+"g": "Everything else"
+},
+{
+"k": "vt_p",
+"en": "Not everyone at home likes the same style? Let each person vote. Pass this phone around, or share the link in your family WhatsApp group: each person adds a vote and shares the new link on.",
+"te": "ఇంట్లో అందరికీ ఒకే స్టైల్ నచ్చలేదా? ఒక్కొక్కరు ఓటు వేయండి. ఈ ఫోన్‌ను అందరికీ ఇవ్వండి, లేదా లింక్‌ను మీ కుటుంబ వాట్సాప్ గ్రూప్‌లో పంపండి: ఒక్కొక్కరు ఓటు వేసి కొత్త లింక్‌ను మళ్లీ పంపుతారు.",
+"g": "Everything else"
+},
+{
+"k": "vt_name",
+"en": "Your name",
+"te": "మీ పేరు",
+"g": "Everything else"
+},
+{
+"k": "vt_pick",
+"en": "Your favourite style",
+"te": "మీకు నచ్చిన స్టైల్",
+"g": "Everything else"
+},
+{
+"k": "vt_add",
+"en": "Add my vote",
+"te": "నా ఓటు వేయండి",
+"g": "Everything else"
+},
+{
+"k": "vt_note",
+"en": "The votes are kept in the link and on this phone only. Nothing is sent to us unless you ask for a quote.",
+"te": "ఓట్లు లింక్‌లో, ఈ ఫోన్‌లో మాత్రమే ఉంటాయి. మీరు కొటేషన్ అడిగితే తప్ప మాకు ఏదీ రాదు.",
+"g": "Everything else"
+},
+{
 "k": "qz_h",
 "en": "Find your home style",
 "te": "మీ ఇంటి స్టైల్ కనుక్కోండి",
@@ -2240,9 +2319,273 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "id_mat",
+"en": "Read the materials guide: plywood, finishes, hinges, counters and more",
+"te": "మెటీరియల్స్ గైడ్ చదవండి: ప్లైవుడ్, ఫినిష్‌లు, హింజ్‌లు, కౌంటర్లు ఇంకా మరెన్నో",
+"g": "Everything else"
+},
+{
 "k": "id_enq",
 "en": "Have a question? Ask us",
 "te": "ఏదైనా సందేహమా? మమ్మల్ని అడగండి",
+"g": "Everything else"
+},
+{
+"k": "abr_h",
+"en": "Planning your Hyderabad home from abroad",
+"te": "విదేశం నుంచే మీ హైదరాబాద్ ఇంటి పని ప్లాన్ చేయండి",
+"g": "Everything else"
+},
+{
+"k": "abr_h_p",
+"en": "Living in the Gulf, the US, the UK or anywhere else? Plan and follow the work on your home in Hyderabad from where you are.",
+"te": "గల్ఫ్, అమెరికా, యూకే లేదా ఎక్కడ ఉన్నా సరే, హైదరాబాద్‌లోని మీ ఇంటి పనిని మీరు ఉన్న చోటు నుంచే ప్లాన్ చేసి, చూసుకోండి.",
+"g": "Everything else"
+},
+{
+"k": "abr_hyd",
+"en": "Time in Hyderabad now",
+"te": "ఇప్పుడు హైదరాబాద్‌లో సమయం",
+"g": "Everything else"
+},
+{
+"k": "abr_you",
+"en": "Your time",
+"te": "మీ దగ్గర సమయం",
+"g": "Everything else"
+},
+{
+"k": "abr_form",
+"en": "Send your enquiry from any country",
+"te": "ఏ దేశం నుంచైనా ఎంక్వైరీ పంపండి",
+"g": "Everything else"
+},
+{
+"k": "abr_form_p",
+"en": "The form takes a phone number from any country, or just an email. Choose WhatsApp, a phone call or email for our reply.",
+"te": "ఫారం ఏ దేశపు ఫోన్ నంబర్‌నైనా తీసుకుంటుంది, లేదా ఈమెయిల్ మాత్రమే ఇవ్వవచ్చు. మా జవాబు వాట్సాప్, ఫోన్ కాల్ లేదా ఈమెయిల్‌లో ఎలా కావాలో ఎంచుకోండి.",
+"g": "Everything else"
+},
+{
+"k": "abr_talk",
+"en": "Tell us when to call",
+"te": "ఎప్పుడు కాల్ చేయాలో చెప్పండి",
+"g": "Everything else"
+},
+{
+"k": "abr_talk_p",
+"en": "Write the best time to talk in your message, in your own time. We see your local time before we call.",
+"te": "మాట్లాడటానికి ఏ సమయం బాగుంటుందో మీ సమయం ప్రకారం మెసేజ్‌లో రాయండి. కాల్ చేసే ముందు మీ దగ్గర సమయం ఎంతో మేము చూస్తాం.",
+"g": "Everything else"
+},
+{
+"k": "abr_visit",
+"en": "Someone opens the home for the visit",
+"te": "ఇంటికి వచ్చినప్పుడు ఎవరైనా తలుపు తీస్తే చాలు",
+"g": "Everything else"
+},
+{
+"k": "abr_visit_p",
+"en": "A family member or friend in Hyderabad can let us in to measure. You get the design and a written quotation by WhatsApp or email.",
+"te": "హైదరాబాద్‌లో ఉన్న మీ కుటుంబ సభ్యులు లేదా స్నేహితులు కొలతల కోసం ఇల్లు తీయవచ్చు. డిజైన్, రాతపూర్వక కొటేషన్ వాట్సాప్ లేదా ఈమెయిల్‌లో మీకు వస్తాయి.",
+"g": "Everything else"
+},
+{
+"k": "abr_accept",
+"en": "Accept the quotation online",
+"te": "కొటేషన్‌ను ఆన్‌లైన్‌లో ఒప్పుకోండి",
+"g": "Everything else"
+},
+{
+"k": "abr_accept_p",
+"en": "Open the link in the quotation message, check every item and accept it with your name. No printing or signing needed.",
+"te": "కొటేషన్ మెసేజ్‌లోని లింక్ తెరిచి, ప్రతి వస్తువు చూసుకుని, మీ పేరుతో ఒప్పుకోండి. ప్రింట్ చేయడం, సంతకం పెట్టడం అవసరం లేదు.",
+"g": "Everything else"
+},
+{
+"k": "abr_track",
+"en": "Follow the work with photos",
+"te": "ఫోటోలతో పని ఎలా జరుగుతోందో చూడండి",
+"g": "Everything else"
+},
+{
+"k": "abr_track_p",
+"en": "Track my home shows the stage of the work, news with photos and your payments, from any country, day or night.",
+"te": "నా ఇంటి పని స్థితి పేజీలో పని ఏ దశలో ఉందో, ఫోటోలతో వార్తలు, మీ చెల్లింపులు కనిపిస్తాయి, ఏ దేశం నుంచైనా, ఎప్పుడైనా.",
+"g": "Everything else"
+},
+{
+"k": "abr_pay",
+"en": "Pay in stages",
+"te": "దశలవారీగా చెల్లించండి",
+"g": "Everything else"
+},
+{
+"k": "abr_pay_p",
+"en": "Each payment stage shows on Track my home with the amount and the date it is due. Paying by UPI needs a UPI app linked to an Indian bank account; ask us about other ways to pay from abroad.",
+"te": "ప్రతి చెల్లింపు దశ, దాని మొత్తం, చెల్లించాల్సిన తేదీ నా ఇంటి పని స్థితి పేజీలో కనిపిస్తాయి. UPIతో చెల్లించాలంటే భారతీయ బ్యాంక్ ఖాతాతో లింక్ అయిన UPI యాప్ కావాలి; విదేశం నుంచి వేరే విధంగా చెల్లించాలంటే మమ్మల్ని అడగండి.",
+"g": "Everything else"
+},
+{
+"k": "abr_cust",
+"en": "Already a customer? Open Track my home",
+"te": "ఇప్పటికే మా కస్టమరా? నా ఇంటి పని స్థితి తెరవండి",
+"g": "Everything else"
+},
+{
+"k": "abr_enq",
+"en": "Tell us about your home in Hyderabad",
+"te": "హైదరాబాద్‌లోని మీ ఇంటి గురించి చెప్పండి",
+"g": "Everything else"
+},
+{
+"k": "mt_h",
+"en": "Materials guide",
+"te": "మెటీరియల్స్ గైడ్",
+"g": "Everything else"
+},
+{
+"k": "mt_h_p",
+"en": "What the words in an interior quotation mean, in plain language, so you can compare quotes fairly.",
+"te": "ఇంటీరియర్ కొటేషన్‌లోని మాటలకు అర్థం సులభంగా, కొటేషన్లను సరిగ్గా పోల్చుకోవడానికి.",
+"g": "Everything else"
+},
+{
+"k": "mt_note",
+"en": "General guidance only, not a list of what we use. Your written quote names the exact materials for your home.",
+"te": "ఇది సాధారణ అవగాహన కోసం మాత్రమే, మేము వాడే వాటి జాబితా కాదు. మీ ఇంటికి వాడే మెటీరియల్స్ మీ రాతపూర్వక కొటేషన్‌లో ఉంటాయి.",
+"g": "Everything else"
+},
+{
+"k": "mt_ply",
+"en": "Plywood grades",
+"te": "ప్లైవుడ్ గ్రేడ్లు",
+"g": "Everything else"
+},
+{
+"k": "mt_ply_p",
+"en": "MR (moisture resistant) plywood suits dry places such as wardrobes and TV units. BWR and BWP (boiling water resistant or proof) suit kitchens, and BWP is best under the sink and near bathrooms. Look for the IS mark: IS 303 covers general plywood grades and IS 710 covers marine plywood.",
+"te": "MR (మాయిశ్చర్ రెసిస్టెంట్) ప్లైవుడ్ వార్డ్‌రోబ్స్, టీవీ యూనిట్ లాంటి పొడి చోట్లకు సరిపోతుంది. BWR, BWP (బాయిలింగ్ వాటర్ రెసిస్టెంట్ లేదా ప్రూఫ్) కిచెన్‌కు సరిపోతాయి, సింక్ కింద, బాత్రూమ్ దగ్గర BWP ఉత్తమం. IS గుర్తు చూడండి: సాధారణ ప్లైవుడ్ గ్రేడ్లకు IS 303, మెరైన్ ప్లైవుడ్‌కు IS 710.",
+"g": "Everything else"
+},
+{
+"k": "mt_board",
+"en": "Other boards: HDHMR, MDF and particle board",
+"te": "ఇతర బోర్డులు: HDHMR, MDF, పార్టికల్ బోర్డ్",
+"g": "Everything else"
+},
+{
+"k": "mt_board_p",
+"en": "HDHMR (high density, high moisture resistance) board is smooth and stable, and is often used for shutters. MDF is smooth and easy to shape for painted or carved shutters, but swells if water stays on it. Particle board is the lowest-cost choice and suits only dry, light-load places. Ask which board each part of your quote uses.",
+"te": "HDHMR (హై డెన్సిటీ, హై మాయిశ్చర్ రెసిస్టెన్స్) బోర్డ్ నున్నగా, స్థిరంగా ఉంటుంది, తరచుగా షట్టర్లకు వాడతారు. MDF నున్నగా ఉంటుంది, పెయింట్ లేదా చెక్కిన డిజైన్ షట్టర్లకు సులభం, కానీ నీరు నిలిస్తే ఉబ్బుతుంది. పార్టికల్ బోర్డ్ తక్కువ ఖర్చు, పొడిగా, తక్కువ బరువు ఉండే చోట్లకే సరిపోతుంది. మీ కొటేషన్‌లో ఏ భాగానికి ఏ బోర్డ్ వాడుతున్నారో అడగండి.",
+"g": "Everything else"
+},
+{
+"k": "mt_finish",
+"en": "Shutter finishes",
+"te": "షట్టర్ ఫినిష్‌లు",
+"g": "Everything else"
+},
+{
+"k": "mt_finish_p",
+"en": "Laminate is tough, easy to clean and comes in many colours and wood looks. Acrylic gives a mirror-like gloss. PU paint gives a smooth, seamless finish in almost any colour. Veneer is a thin layer of real wood and needs polish. A thicker laminate outside and a thinner liner inside is common: ask for the thickness of each.",
+"te": "లామినేట్ గట్టిగా ఉంటుంది, శుభ్రం చేయడం సులభం, చాలా రంగులు, చెక్క డిజైన్లలో దొరుకుతుంది. అక్రిలిక్ అద్దంలా మెరుస్తుంది. PU పెయింట్ దాదాపు ఏ రంగులోనైనా నున్నగా, జాయింట్లు లేకుండా వస్తుంది. వెనీర్ అంటే అసలు చెక్క పలుచని పొర, దానికి పాలిష్ అవసరం. బయట మందమైన లామినేట్, లోపల పలుచని లైనర్ సాధారణం: ఒక్కోదాని మందం అడగండి.",
+"g": "Everything else"
+},
+{
+"k": "mt_edge",
+"en": "Edge banding",
+"te": "ఎడ్జ్ బ్యాండింగ్",
+"g": "Everything else"
+},
+{
+"k": "mt_edge_p",
+"en": "Every cut edge of a board should be sealed with edge band tape, fixed by machine with hot glue. It keeps water and insects out of the board. Thicker edge band on edges you touch lasts longer.",
+"te": "కోసిన ప్రతి బోర్డ్ అంచుకు ఎడ్జ్ బ్యాండ్ టేప్ వేయాలి, మెషిన్‌తో వేడి గ్లూతో అతికించాలి. దీంతో బోర్డ్‌లోకి నీరు, పురుగులు వెళ్లవు. చేతులు తగిలే అంచులకు మందమైన ఎడ్జ్ బ్యాండ్ ఎక్కువ కాలం ఉంటుంది.",
+"g": "Everything else"
+},
+{
+"k": "mt_hard",
+"en": "Hinges, channels and handles",
+"te": "హింజ్‌లు, ఛానల్స్, హ్యాండిల్స్",
+"g": "Everything else"
+},
+{
+"k": "mt_hard_p",
+"en": "Soft-close (hydraulic) hinges stop doors from banging. Drawers run on telescopic ball-bearing channels; heavy kitchen drawers do better on soft-close drawer systems. Hardware is small in price but used every day, so ask what is included and whether it is rust resistant.",
+"te": "సాఫ్ట్-క్లోజ్ (హైడ్రాలిక్) హింజ్‌లు తలుపులు దబ్బున పడకుండా ఆపుతాయి. డ్రాయర్లు టెలిస్కోపిక్ బాల్-బేరింగ్ ఛానల్స్ మీద నడుస్తాయి; బరువైన కిచెన్ డ్రాయర్లకు సాఫ్ట్-క్లోజ్ డ్రాయర్ సిస్టమ్స్ మేలు. హార్డ్‌వేర్ ధర తక్కువే కానీ రోజూ వాడతాం, కాబట్టి ఏమేమి ఉన్నాయో, తుప్పు పట్టకుండా ఉంటాయో అడగండి.",
+"g": "Everything else"
+},
+{
+"k": "mt_top",
+"en": "Kitchen counters",
+"te": "కిచెన్ కౌంటర్లు",
+"g": "Everything else"
+},
+{
+"k": "mt_top_p",
+"en": "Granite is natural stone, hard and heat resistant, and is the most common kitchen counter in Hyderabad. Quartz is made from stone and resin: it has an even colour and does not absorb stains, but very hot pans should go on a stand. Ask for the thickness and how the edges are finished.",
+"te": "గ్రానైట్ సహజమైన రాయి, గట్టిగా ఉంటుంది, వేడిని తట్టుకుంటుంది, హైదరాబాద్‌లో కిచెన్ కౌంటర్లకు ఎక్కువగా వాడేది ఇదే. క్వార్ట్జ్ రాయి, రెసిన్‌తో తయారవుతుంది: రంగు సమానంగా ఉంటుంది, మరకలు పీల్చుకోదు, కానీ చాలా వేడి గిన్నెలు స్టాండ్ మీద పెట్టాలి. మందం ఎంత, అంచులు ఎలా ఫినిష్ చేస్తారో అడగండి.",
+"g": "Everything else"
+},
+{
+"k": "mt_ceil",
+"en": "False ceiling materials",
+"te": "ఫాల్స్ సీలింగ్ మెటీరియల్స్",
+"g": "Everything else"
+},
+{
+"k": "mt_ceil_p",
+"en": "Gypsum board on a metal frame is quick, clean and the most common. POP is made on site and suits curved shapes, but needs skilled work and time to dry. PVC panels resist water, so they suit bathrooms and balconies. Plan fans, lights and AC pipes before the ceiling is closed.",
+"te": "మెటల్ ఫ్రేమ్ మీద జిప్సం బోర్డ్ త్వరగా, శుభ్రంగా అవుతుంది, ఎక్కువగా వాడేది ఇదే. POP సైట్‌లోనే తయారవుతుంది, వంపు డిజైన్లకు సరిపోతుంది, కానీ నైపుణ్యం, ఆరడానికి సమయం కావాలి. PVC ప్యానెల్స్ నీటిని తట్టుకుంటాయి, బాత్రూమ్, బాల్కనీలకు సరిపోతాయి. సీలింగ్ మూసే ముందే ఫ్యాన్లు, లైట్లు, AC పైపులు ప్లాన్ చేయండి.",
+"g": "Everything else"
+},
+{
+"k": "mt_tile",
+"en": "Tiles",
+"te": "టైల్స్",
+"g": "Everything else"
+},
+{
+"k": "mt_tile_p",
+"en": "Vitrified tiles absorb very little water and suit most floors. Ceramic tiles are lighter and common on walls. Use matt or anti-skid tiles in bathrooms, balconies and near the sink. Buy a few spare tiles from the same batch, because colours change a little from batch to batch.",
+"te": "విట్రిఫైడ్ టైల్స్ చాలా తక్కువ నీటిని పీల్చుకుంటాయి, చాలా నేలలకు సరిపోతాయి. సెరామిక్ టైల్స్ తేలికగా ఉంటాయి, గోడలకు ఎక్కువగా వాడతారు. బాత్రూమ్, బాల్కనీ, సింక్ దగ్గర మ్యాట్ లేదా యాంటీ-స్కిడ్ టైల్స్ వాడండి. ఒకే బ్యాచ్ నుంచి కొన్ని అదనపు టైల్స్ కొని ఉంచుకోండి, ఎందుకంటే బ్యాచ్‌కు బ్యాచ్‌కు రంగు కొద్దిగా మారుతుంది.",
+"g": "Everything else"
+},
+{
+"k": "mt_wire",
+"en": "Wiring and safety",
+"te": "వైరింగ్, భద్రత",
+"g": "Everything else"
+},
+{
+"k": "mt_wire_p",
+"en": "Ask for FRLS (fire retardant, low smoke) wires. Heavy items such as the AC, geyser and oven need thicker wires and their own circuit; your electrician works out the size from the load. An RCCB in the main board cuts the power if current leaks, which protects against shocks.",
+"te": "FRLS (ఫైర్ రిటార్డెంట్, లో స్మోక్) వైర్లు అడగండి. AC, గీజర్, ఓవెన్ లాంటి ఎక్కువ కరెంట్ వాడే వాటికి మందమైన వైర్లు, వాటికంటూ వేరే సర్క్యూట్ కావాలి; లోడ్‌ను బట్టి ఎలక్ట్రీషియన్ సైజు నిర్ణయిస్తారు. మెయిన్ బోర్డ్‌లో RCCB ఉంటే కరెంట్ లీక్ అయినప్పుడు పవర్ ఆపేస్తుంది, షాక్ నుంచి కాపాడుతుంది.",
+"g": "Everything else"
+},
+{
+"k": "mt_paint",
+"en": "Wall paint",
+"te": "గోడ పెయింట్",
+"g": "Everything else"
+},
+{
+"k": "mt_paint_p",
+"en": "Good painting starts with filling cracks, putty and a primer; the colour coats come last. Washable emulsion suits living rooms and kids rooms. Enamel paint suits metal grills and gates. Ask how many coats of each are in the quote.",
+"te": "మంచి పెయింటింగ్ పగుళ్లు పూడ్చడం, పుట్టీ, ప్రైమర్‌తో మొదలవుతుంది; రంగు కోట్లు చివరిలో. హాల్, పిల్లల గదికి వాష్ చేయగల ఎమల్షన్ బాగుంటుంది. ఇనుప గ్రిల్స్, గేట్లకు ఎనామెల్ పెయింట్ సరిపోతుంది. కొటేషన్‌లో ఒక్కోదానికి ఎన్ని కోట్లు ఉన్నాయో అడగండి.",
+"g": "Everything else"
+},
+{
+"k": "mt_ideas",
+"en": "More ideas and tips before you start",
+"te": "మొదలుపెట్టే ముందు మరిన్ని ఐడియాలు, సూచనలు",
+"g": "Everything else"
+},
+{
+"k": "mt_enq",
+"en": "Ask us about materials for your home",
+"te": "మీ ఇంటికి మెటీరియల్స్ గురించి అడగండి",
 "g": "Everything else"
 },
 {
@@ -2846,12 +3189,6 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
-"k": "x_qs_minimal",
-"en": "Modern and simple",
-"te": "ఆధునికం, సింపుల్",
-"g": "Everything else"
-},
-{
 "k": "x_qsd_minimal",
 "en": "Clean lines, plain doors and calm colours. Less clutter, more space.",
 "te": "నేరుగా ఉండే లైన్లు, సాదా తలుపులు, ప్రశాంతమైన రంగులు. తక్కువ గందరగోళం, ఎక్కువ స్థలం.",
@@ -2861,12 +3198,6 @@ window.MANA_ADMIN = {
 "k": "x_qsm_minimal",
 "en": "Matte laminate, handle-less doors, hidden strip lights",
 "te": "మ్యాట్ లామినేట్, హ్యాండిల్ లేని తలుపులు, దాగిన స్ట్రిప్ లైట్లు",
-"g": "Everything else"
-},
-{
-"k": "x_qs_warm",
-"en": "Warm and natural",
-"te": "వెచ్చగా, సహజంగా",
 "g": "Everything else"
 },
 {
@@ -2882,12 +3213,6 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
-"k": "x_qs_classic",
-"en": "Classic and traditional",
-"te": "క్లాసిక్, సాంప్రదాయం",
-"g": "Everything else"
-},
-{
 "k": "x_qsd_classic",
 "en": "Rich colours, carved details and brass touches. Grand for festivals and guests.",
 "te": "గాఢమైన రంగులు, చెక్కిన డిజైన్లు, ఇత్తడి మెరుపు. పండుగలకు, అతిథులకు ఘనంగా ఉంటుంది.",
@@ -2897,12 +3222,6 @@ window.MANA_ADMIN = {
 "k": "x_qsm_classic",
 "en": "PU paint or veneer, CNC jali panels, brass handles, a carved pooja unit",
 "te": "PU పెయింట్ లేదా వెనీర్, CNC జాలీ ప్యానెల్స్, ఇత్తడి హ్యాండిల్స్, చెక్కిన పూజ యూనిట్",
-"g": "Everything else"
-},
-{
-"k": "x_qs_bold",
-"en": "Bright and playful",
-"te": "ప్రకాశవంతం, సరదాగా",
 "g": "Everything else"
 },
 {
@@ -3035,6 +3354,18 @@ window.MANA_ADMIN = {
 "k": "x_tr_due0",
 "en": "To pay",
 "te": "చెల్లించాలి",
+"g": "Everything else"
+},
+{
+"k": "x_tr_part",
+"en": "Part payment",
+"te": "విడత చెల్లింపు",
+"g": "Everything else"
+},
+{
+"k": "x_tr_ppaid",
+"en": "{x} paid of {y}",
+"te": "{y} లో {x} చెల్లించారు",
 "g": "Everything else"
 },
 {
@@ -3203,6 +3534,102 @@ window.MANA_ADMIN = {
 "k": "x_next",
 "en": "Next",
 "te": "తర్వాతది",
+"g": "Everything else"
+},
+{
+"k": "x_v_none",
+"en": "No votes yet. Be the first.",
+"te": "ఇంకా ఓట్లు లేవు. మొదటి ఓటు మీదే.",
+"g": "Everything else"
+},
+{
+"k": "x_v_one",
+"en": "1 vote",
+"te": "1 ఓటు",
+"g": "Everything else"
+},
+{
+"k": "x_v_many",
+"en": "{x} votes",
+"te": "{x} ఓట్లు",
+"g": "Everything else"
+},
+{
+"k": "x_v_lead",
+"en": "In the lead: {x}",
+"te": "ముందంజలో: {x}",
+"g": "Everything else"
+},
+{
+"k": "x_v_tie",
+"en": "A tie: {x}",
+"te": "సమానంగా: {x}",
+"g": "Everything else"
+},
+{
+"k": "x_v_added",
+"en": "Thank you, {x}. Your vote is in. Now share the new link so the others can vote.",
+"te": "ధన్యవాదాలు {x}. మీ ఓటు పడింది. ఇప్పుడు కొత్త లింక్‌ను పంపండి, మిగతావాళ్లూ ఓటు వేస్తారు.",
+"g": "Everything else"
+},
+{
+"k": "x_v_share",
+"en": "Share the vote on WhatsApp",
+"te": "ఓటింగ్‌ను వాట్సాప్‌లో పంపండి",
+"g": "Everything else"
+},
+{
+"k": "x_v_copy",
+"en": "Copy the link",
+"te": "లింక్ కాపీ చేయండి",
+"g": "Everything else"
+},
+{
+"k": "x_v_copied",
+"en": "Link copied",
+"te": "లింక్ కాపీ అయింది",
+"g": "Everything else"
+},
+{
+"k": "x_v_quote",
+"en": "Get a quote in the winning style",
+"te": "గెలిచిన స్టైల్‌లో కొటేషన్ పొందండి",
+"g": "Everything else"
+},
+{
+"k": "x_v_new",
+"en": "Start a new vote",
+"te": "కొత్త ఓటింగ్ మొదలుపెట్టండి",
+"g": "Everything else"
+},
+{
+"k": "m_vote",
+"en": "Help us choose the style for our home. Add your vote here:",
+"te": "మన ఇంటికి స్టైల్ ఎంచుకోవడంలో సహాయం చేయండి. ఇక్కడ మీ ఓటు వేయండి:",
+"g": "Everything else"
+},
+{
+"k": "e_v_name",
+"en": "Please type your name, in letters, up to 20.",
+"te": "దయచేసి మీ పేరు అక్షరాల్లో రాయండి, 20 వరకు.",
+"g": "Everything else"
+},
+{
+"k": "e_v_style",
+"en": "Please pick a style.",
+"te": "దయచేసి ఒక స్టైల్ ఎంచుకోండి.",
+"g": "Everything else"
+},
+{
+"k": "x_v_family",
+"en": "family vote",
+"te": "కుటుంబ ఓటింగ్",
+"g": "Everything else"
+},
+{
+"k": "x_qs_ask",
+"en": "Ask my family to vote",
+"te": "నా కుటుంబాన్ని ఓటు వేయమనండి",
 "g": "Everything else"
 },
 {

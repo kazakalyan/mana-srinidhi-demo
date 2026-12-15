@@ -19,8 +19,9 @@ A.add('grow', 'Get more work', async function (root) {
   }
   function copy(label, text) {
     return A.btn(label, async function () {
-      try { await navigator.clipboard.writeText(text); A.say('Copied. Paste it on Google.'); }
-      catch (e) { window.prompt('Copy this:', text); }
+      var v = typeof text === 'function' ? text() : text;
+      try { await navigator.clipboard.writeText(v); A.say('Copied.'); }
+      catch (e) { window.prompt('Copy this:', v); }
     }, 'btn-plain');
   }
   A.growCopy = copy;
@@ -101,6 +102,63 @@ A.add('grow', 'Get more work', async function (root) {
       A.say(p.on ? 'Saved. Customers can now book these times.' : 'Saved. Booking is off: customers only suggest a day.');
     }, 'btn-berry'),
     h('h3', {}, 'Visits booked on the website'), booked)));
+
+  // ---------- 3. Monthly report: one month in numbers, sent to your own WhatsApp ----------
+  var months = [], now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+  for (var i = 1; i <= 12; i++) { var d0 = new Date(now.getFullYear(), now.getMonth() - i + 1, 1); months.push(d0.getFullYear() + '-' + String(d0.getMonth() + 1).padStart(2, '0')); }
+  function monthName(m) { return new Date(m + '-01T00:00').toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }); }
+  var mPick = A.pick(months.map(function (m, i) { return [m, monthName(m) + (i === 0 ? ' (so far)' : '')]; }), months[now.getDate() <= 7 ? 1 : 0]);
+  var rOut = h('div', { class: 'report', 'aria-live': 'polite' }), rText = '';
+  function rupees(n) { n = Number(n || 0); return (n < 0 ? '−₹' : '₹') + Math.abs(n).toLocaleString('en-IN', { maximumFractionDigits: 0 }); }
+  async function loadReport() {
+    rOut.replaceChildren(h('p', { class: 'small' }, 'Loading…'));
+    var r = await A.db(A.sb.rpc('owner_month_report', { p_month: mPick.value }));
+    var rows = [
+      ['New enquiries', r.enquiries + ' (website ' + r.website + ', added by you ' + r.by_hand + ', service requests ' + r.service_requests + ')'],
+      ['Site visits booked on the website', r.visits_booked], ['Sent by a customer (Refer a friend)', r.referred],
+      ['Quotations sent', r.quotes_sent + (r.quotes_sent ? ', worth ' + rupees(r.quotes_value) : '')],
+      ['Orders won', r.won + (r.won ? ', worth ' + rupees(r.won_value) : '')],
+      ['Money received', rupees(r.money_in)], ['Spent on homes (expenses)', rupees(r.spent)], ['Money in minus spent', rupees(r.money_in - r.spent)],
+      ['Reviews approved', r.reviews], ['Taps on Call', r.calls], ['Taps on WhatsApp', r.whatsapp]];
+    var top = (r.services || []).map(function (s) { return s.service + ' ' + s.n; }).join(', ');
+    rOut.replaceChildren(h('table', { class: 'report-table' }, h('caption', {}, monthName(r.month)), h('tbody', {}, rows.map(function (x) { return h('tr', {}, h('th', { scope: 'row' }, x[0]), h('td', {}, String(x[1]))); }))),
+      top ? h('p', {}, h('strong', {}, 'Most asked for: '), top) : null,
+      h('p', { class: 'small' }, 'Junk and test records are left out. Money received counts payments marked paid in this month.'));
+    rText = 'My month: ' + monthName(r.month) + '\n' + rows.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n') + (top ? '\nMost asked for: ' + top : '');
+  }
+  mPick.addEventListener('change', function () { loadReport().catch(function (e) { rOut.replaceChildren(h('p', {}, A.explain(e))); }); });
+  loadReport().catch(function (e) { rOut.replaceChildren(h('p', {}, A.explain(e))); });
+  parts.push(box('Monthly report', false, h('div', {},
+    h('p', {}, 'How the month went, in one place. Open it at the start of each month and send it to your own WhatsApp to keep.'),
+    A.field('Month', mPick), rOut,
+    h('div', { class: 'row' },
+      A.btn('Send me this report on WhatsApp', async function () { if (!rText) return A.say('The report has not loaded yet.', true); window.open(A.wa(set.whatsapp || '918374436496', rText), '_blank', 'noopener'); }, 'btn-berry'),
+      copy('Copy the report', function () { return rText; })))));
+
+  // ---------- 4. Free alerts on your phone through Telegram ----------
+  var tStat = h('p', { class: 'small', role: 'status' }, 'Checking…');
+  A.sb.rpc('alerts_status').then(function (r) {
+    if (r.error) { tStat.textContent = 'Not available on the demo: the demo never sends messages.'; return; }
+    tStat.textContent = 'Email alerts: ' + (r.data.email ? 'on' : 'off') + '. Telegram alerts: ' + (r.data.telegram ? 'on' : 'off') + '.';
+  });
+  parts.push(box('Free alerts on your phone (Telegram)', false, h('div', {},
+    h('p', {}, 'Get a Telegram message the moment a new enquiry, a service request or an online acceptance arrives. Free, with no limit that matters. (WhatsApp alerts cost money, so this uses Telegram.)'),
+    tStat,
+    ticks('tg', [
+      ['app', 'Install Telegram on your phone and sign up with your number.', ''],
+      ['bot', 'In Telegram, search for BotFather (it has a blue tick) and send /newbot.', 'Give a name such as Mana Srinidhi alerts, and a username ending in bot. BotFather replies with a long token.'],
+      ['secret', 'Keep the token secret.', 'Never send it in WhatsApp, email or this page. Anyone with it can send messages as your bot.'],
+      ['start', 'Open your new bot (the link BotFather gives) and tap Start.', 'The bot can only write to people who have pressed Start.'],
+      ['id', 'Find your chat number: search for userinfobot in Telegram, open it and tap Start. It replies with your Id (a number).', ''],
+      ['save', 'Save both in Supabase: SQL Editor > New query, paste supabase/5-telegram-alerts.sql, put your token and number in place of the two CHANGE values, and press Run.', 'Type them in Supabase only, never in the file. Then delete that query from the list.'],
+      ['test', 'Come back here and tap Send a test alert.', 'A message arrives in Telegram within a few seconds.']
+    ]),
+    h('div', { class: 'row' }, A.btn('Send a test alert', async function () {
+      var r = await A.sb.rpc('telegram_test');
+      if (r.error) return A.say('Not available on the demo: the demo never sends messages.', true);
+      A.say(r.data ? 'Sent. Check Telegram on your phone.' : 'Telegram is not set up yet. Do the steps above first.', !r.data);
+    }, 'btn-plain')),
+    h('p', { class: 'small' }, 'The message has the customer\'s name, number and what they asked for, so keep your phone locked. Email alerts keep working as before.'))));
 
   (A.growParts || []).forEach(function (f) { parts.push(f(set)); });
   root.append(h('div', {}, h('h1', {}, 'Get more work'), h('p', {}, 'Free ways to bring in more customers. Open one box at a time.'), parts));

@@ -128,3 +128,12 @@ details .d-tile b{font-size:1.25rem}
 .grow-steps li::marker{font-weight:700;color:var(--deep-berry)}
 details.box h3{margin-top:1.6rem}
 details.box .grow-set + div,details.box .btn-berry{margin-top:.8rem}
+.report-table{border-collapse:collapse;width:100%;margin:.6rem 0}
+.report-table caption{text-align:left;font-weight:700;margin-bottom:.3rem}
+.report-table th,.report-table td{padding:.45rem .3rem;border-bottom:1px solid var(--field-line, #e6d0d2);text-align:left;vertical-align:top}
+.report-table th{font-weight:600;width:55%}
+
+/* Part payments (Orders > Payments) */
+.part-pay{margin-top:.8rem;padding:.8rem;border:1px dashed var(--rose-gold, #D9A09A);border-radius:.6rem;background:var(--blush, #F8EFF1)}
+.part-pay h4{margin:0 0 .3rem}
+.part-sum{margin:0 0 .6rem;font-weight:600}
