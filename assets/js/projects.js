@@ -62,6 +62,12 @@
     $('p-box-meta').textContent = meta(p);
     $('p-box-text').textContent = p.drawing ? M.msg('x_text') : M.pick(p, 'description');
     $('p-box-ask').href = M.link(M.msg('m_project', title(p)));
+    // The home page form opens with this project and its first service filled in
+    var to = new URL('../', location.href);
+    if (!p.drawing) to.searchParams.set('project', p.id);
+    if ((p.services || [])[0]) to.searchParams.set('service', p.services[0]);
+    to.hash = 'enquiry';
+    $('p-box-quote').href = to.href;
     var bits = [];
     if (p.drawing) bits.push(p.before ? compare(p, p.before, p.drawing) : picture(p, null, false, M.msg('x_sample')));
     else {

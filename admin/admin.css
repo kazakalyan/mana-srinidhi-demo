@@ -65,3 +65,17 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
   #print .words{margin-top:6mm}
 }
 .visit{margin:.5rem 0 0;font-weight:700;color:var(--deep-berry)}
+/* 15 Dec 2026: enquiry list, quotation versions, website versions */
+button.tile{font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:44px}
+button.tile.on{border:2px solid var(--berry);background:var(--white)}
+.hide{visibility:hidden}
+.find{align-items:end;margin:1rem 0}.find>div{flex:1 1 12rem}
+.ref-no{font-size:.9rem;font-weight:600;letter-spacing:.04em}
+.won{font-weight:700;color:var(--plum)}
+.history{margin:.8rem 0 0;padding-left:1.2rem;display:grid;gap:.35rem}
+.pager{margin:1rem 0}
+.pill.sent{background:var(--plum);color:var(--white)}
+.pill.done{background:#1d5c43;color:#fff}
+.versions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.note-box{border-left:4px solid var(--berry);padding:.6rem .9rem;background:var(--white);border-radius:6px;margin:.6rem 0}
+.thumb{max-width:220px;border-radius:8px;display:block;margin:.5rem 0}

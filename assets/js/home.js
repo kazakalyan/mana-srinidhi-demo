@@ -37,7 +37,9 @@
     var grid = document.getElementById('home-projects');
     grid.hidden = !best.length;
     grid.classList.remove('home-sample');
-    grid.parentNode.querySelector('.lede').hidden = best.length > 0;
+    var lede = grid.parentNode.querySelector('.lede');
+    if (lede) lede.hidden = best.length > 0;
+    if (best.length) grid.closest('section').hidden = false;   // a release build hides it until there is a real project
     grid.replaceChildren.apply(grid, best.map(function (p) {
       var c = p.photos.find(function (x) { return x.is_cover; }) || p.photos[0], when = p.month ? new Date(p.month + 'T00:00').toLocaleDateString(M.lang() === 'te' ? 'te-IN' : 'en-IN', { month: 'long', year: 'numeric' }) : '';
       return h('a', { class: 'project', href: 'projects/#' + p.id }, c && h('div', { class: 'pic' }, h('img', { src: M.photo(c.path, true), alt: c.alt || M.pick(p, 'title'), loading: 'lazy', width: c.width, height: c.height })),

@@ -23,7 +23,7 @@ A.add('sales', 'Sales', async function (root) {
       h('h2', {}, 'Add a job'), h('div', { class: 'box' }, editor({})),
       h('h2', {}, 'Month by month'), rows.length ? h('div', { class: 'scroll box' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Month'), h('th', { class: 'n' }, 'Sales'), h('th', { class: 'n' }, 'Cost'), h('th', { class: 'n' }, 'Profit'))),
         h('tbody', {}, Object.keys(months).sort().reverse().map(function (m) { return h('tr', {}, h('td', {}, A.month(m)), h('td', { class: 'n' }, A.rupees(months[m][0])), h('td', { class: 'n' }, A.rupees(months[m][1])), h('td', { class: 'n' }, A.rupees(months[m][0] - months[m][1]))); })))) : h('p', { class: 'box' }, 'No jobs yet.'),
-      h('h2', {}, 'Jobs (' + rows.length + ')'), h('div', {}, rows.map(function (j) { return h('details', { class: 'box' }, h('summary', {}, A.day(j.job_date) + ' · ' + j.customer + ' · profit ' + A.rupees(j.sale - cost(j))), editor(j)); })));
+      h('h2', {}, 'Jobs (' + rows.length + ')'), h('div', {}, rows.map(function (j) { return h('details', { class: 'box' }, h('summary', {}, A.day(j.job_date) + ' · ' + j.customer + (j.order_id ? ' · order ' + A.oref(j.order_id) : '') + ' · profit ' + A.rupees(j.sale - cost(j))), editor(j)); })));
   }
   draw();
 });

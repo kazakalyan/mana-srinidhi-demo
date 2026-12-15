@@ -93,7 +93,25 @@ window.A = (function () {
   var inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2, minimumFractionDigits: 0 });
   A.rupees = function (x) { return inr.format(Number(x) || 0); };
   A.num = function (v) { v = String(v).replace(/[,\s₹]/g, ''); return v === '' ? null : Number(v); };
-  A.phone = function (p) { var d = String(p || '').replace(/\D/g, ''); return d.length >= 10 ? '91' + d.slice(-10) : ''; };
+  // Phone numbers, in one place for every screen. New enquiries keep the country code (+65…).
+  // Older ones were Indian mobiles typed as 10 digits; only those get 91 in front. Nothing else is guessed.
+  A.phone = function (p) {
+    var s = String(p || '').trim(), plus = s.replace(/[\s().-]/g, '');
+    if (/^\+[1-9]\d{6,14}$/.test(plus)) return plus.slice(1);
+    var m = s.replace(/\D/g, '').match(/^(?:91|0)?([6-9]\d{9})$/);
+    return m ? '91' + m[1] : '';
+  };
+  A.showPhone = function (p) {   // +65 9123 4567, when the checker is loaded
+    var d = A.phone(p);
+    if (!d) return String(p || '');
+    try { var x = window.libphonenumber && libphonenumber.parsePhoneNumberFromString('+' + d); if (x) return x.formatInternational(); } catch (e) {}
+    return '+' + d;
+  };
+  // Links between screens, such as #/quotes?from=12
+  A.param = function (k) { var m = location.hash.match(/\?(.*)$/); return m ? new URLSearchParams(m[1]).get(k) : null; };
+  A.go = function (tab, params) { location.hash = '#/' + tab + (params ? '?' + new URLSearchParams(params) : ''); };
+  A.qref = function (q) { return 'Q-' + String(q.grp || q.id).padStart(4, '0') + (q.revision > 1 ? '-R' + q.revision : ''); };
+  A.oref = function (id) { return 'O-' + String(id).padStart(4, '0'); };
   A.wa = function (p, text) { return 'https://wa.me/' + A.phone(p) + '?text=' + encodeURIComponent(text); };
   A.out = function (text, href, cls) { return h('a', { class: 'btn ' + (cls || ''), href: href, target: /^http/.test(href) ? '_blank' : null, rel: 'noopener' }, text); };
 

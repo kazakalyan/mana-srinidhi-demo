@@ -2,7 +2,7 @@
    enquiry form, and the connection to the database. */
 (function () {
   'use strict';
-  var CFG = window.MANA_CONFIG || {}, TEXT = window.MANA_TEXT;
+  var CFG = window.MANA_CONFIG || {}, TEXT = window.MANA_TEXT, HERE = (document.currentScript || {}).src || '';
   var ready = /^https?:\/\//.test(CFG.url || '') && !!CFG.key;
   var contact = { whatsapp: '918374436496', phone: '+91 83744 36496' };
   var $ = function (s) { return document.querySelector(s); };
@@ -36,16 +36,19 @@
   }
 
   /* ---------- Database (plain web requests, no library) ---------- */
-  function call(method, path, body, keep) {
+  function call(method, path, body, keep, extra) {
     var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 10000);
-    var head = { apikey: CFG.key };
+    var head = Object.assign({ apikey: CFG.key }, extra || {});
     if (CFG.schema) head[method === 'GET' ? 'Accept-Profile' : 'Content-Profile'] = CFG.schema;   // tables kept in their own schema
-    if (body) { head['Content-Type'] = 'application/json'; head.Prefer = 'return=minimal'; }
+    if (body) { head['Content-Type'] = 'application/json'; if (path.indexOf('rpc/') !== 0) head.Prefer = 'return=minimal'; }
     return fetch(CFG.url.replace(/\/$/, '') + '/rest/v1/' + path, {
       method: method, headers: head, body: body ? JSON.stringify(body) : undefined, keepalive: !!keep, signal: stop.signal
     }).then(function (r) {
-      if (!r.ok) throw new Error('database said ' + r.status);
-      return r.text().then(function (t) { return t ? JSON.parse(t) : null; });
+      return r.text().then(function (t) {
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!r.ok) { var err = new Error('database said ' + r.status); err.status = r.status; err.detail = (j && j.message) || ''; throw err; }
+        return j;
+      });
     }).finally(function () { clearTimeout(timer); });
   }
   function photo(path, small) {
@@ -73,7 +76,7 @@
     if (ready && TEXT.en[live]) return { el: el, key: live, en: TEXT.en[live] };
     return { el: el, key: key, en: el.textContent };
   });
-  function msg(key, x) { return (TEXT[lang][key] || TEXT.en[key]).split('{x}').join(x || ''); }
+  function msg(key, x) { return (TEXT[lang][key] || TEXT.en[key] || '').split('{x}').join(x || ''); }
   function nameOf(en) { var k = TEXT.names[en]; return lang === 'te' && k ? TEXT.te[k] : (k && TEXT.en[k]) || en; }
   function pick(row, field) { return (lang === 'te' && row[field + '_te']) || row[field + '_en'] || row[field + '_te'] || ''; }
 
@@ -192,27 +195,156 @@
     var now = new Date(), two = function (n) { return (n < 10 ? '0' : '') + n; };
     $('#f-visit').min = now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' + two(now.getDate());
   }
+  // The phone checker covers every country. It loads only when someone starts the form.
+  var lib = null;
+  function phoneLib() {
+    if (window.libphonenumber) return Promise.resolve(window.libphonenumber);
+    if (!lib) lib = new Promise(function (done) {
+      var sc = document.createElement('script');
+      sc.src = HERE.replace(/main\.js(\?.*)?$/, 'vendor/libphonenumber-min.js');
+      sc.onload = function () { done(window.libphonenumber || null); };
+      sc.onerror = function () { done(null); };   // the simple check below still works
+      document.head.append(sc);
+    });
+    return lib;
+  }
+  // A first guess for the country code from the phone's time zone. The visitor can change it.
+  var ZONES = { 'Asia/Dubai': 'AE', 'Asia/Riyadh': 'SA', 'Asia/Qatar': 'QA', 'Asia/Kuwait': 'KW', 'Asia/Muscat': 'OM', 'Asia/Bahrain': 'BH',
+    'Asia/Singapore': 'SG', 'Asia/Kuala_Lumpur': 'MY', 'Europe/London': 'GB', 'Europe/Dublin': 'IE', 'Europe/Berlin': 'DE', 'Europe/Amsterdam': 'NL',
+    'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Australia/Perth': 'AU', 'Australia/Brisbane': 'AU', 'Pacific/Auckland': 'NZ', 'America/Toronto': 'CA', 'America/Vancouver': 'CA',
+    'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US', 'America/Phoenix': 'US', 'America/Los_Angeles': 'US', 'America/Anchorage': 'US',
+    'America/Detroit': 'US', 'America/Indiana/Indianapolis': 'US', 'America/Boise': 'US', 'Pacific/Honolulu': 'US', 'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN' };
+  var zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  // Returns { e164, country } or null. Never guesses a country from the digits alone.
+  function readPhone(raw, cc, L) {
+    raw = raw.trim(); if (!raw) return null;
+    if (L) {
+      var p = L.parsePhoneNumberFromString(raw, cc === 'ZZ' ? undefined : cc);
+      if (!p || !p.isValid()) return null;
+      return { e164: p.number, country: p.country || (cc === 'ZZ' ? 'ZZ' : cc) };
+    }
+    var d = raw.replace(/[^\d+]/g, '');
+    if (cc === 'IN') { var m = d.match(/^(?:\+?91|0)?([2-9]\d{9})$/); return m ? { e164: '+91' + m[1], country: 'IN' } : null; }
+    if (d[0] === '+') return /^\+[1-9]\d{6,14}$/.test(d) ? { e164: d, country: cc } : null;
+    if (cc === 'ZZ') return null;
+    var code = ($('#f-cc').selectedOptions[0] || {}).dataset.code, n = code + d.replace(/^0+/, '');
+    return /^[1-9]\d{6,14}$/.test(n) ? { e164: '+' + n, country: cc } : null;
+  }
+  function newKey() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); });
+  }
+  var showProject = function () {};
   if (form) {
-    var name = $('#f-name'), phone = $('#f-phone');
+    var name = $('#f-name'), phone = $('#f-phone'), cc = $('#f-cc'), email = $('#f-email'), city = $('#f-city');
+    var replyBy = function () { var r = form.querySelector('[name=reply]:checked'); return r ? r.value : 'whatsapp'; };
+    // The country code follows the visitor's time zone. Outside India with no match, ask for the +code rather than assume +91.
+    if (ZONES[zone]) cc.value = ZONES[zone]; else if (zone && zone !== 'UTC' && !/^Etc\//.test(zone)) cc.value = 'ZZ';
+    function showReply() {
+      var byEmail = replyBy() === 'email';
+      $('#g-email').hidden = !byEmail; email.required = byEmail;
+      $('#g-phone').hidden = byEmail; phone.required = !byEmail;
+      fail(phone, 'e-phone', ''); fail(email, 'e-email', '');
+    }
+    all('[name=reply]').forEach(function (r) { r.addEventListener('change', showReply); });
+    showReply();
+    cc.addEventListener('change', function () { phone.placeholder = cc.value === 'ZZ' ? '+65 9123 4567' : ''; if ($('#e-phone').textContent) checkPhone(); });
+    form.addEventListener('focusin', function () { phoneLib(); }, { once: true });
+    var got = null;
     var checkName = function () { return fail(name, 'e-name', name.value.trim() ? '' : msg('e_name')); };
-    var checkPhone = function () { return fail(phone, 'e-phone', /^(\+?91|0)?[6-9]\d{9}$/.test(cleanPhone(phone.value)) ? '' : msg('e_phone')); };
-    name.addEventListener('input', function () { if ($('#e-name').textContent) checkName(); });
-    phone.addEventListener('input', function () { if ($('#e-phone').textContent) checkPhone(); });
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var okName = checkName(), okPhone = checkPhone();
-      if (!okName) return name.focus();
-      if (!okPhone) return phone.focus();
-      var service = $('#f-service').value, note = $('#f-msg').value.trim(), visit = $('#f-visit') ? $('#f-visit').value : '';
-      var lines = [service ? msg('m_service', service) : msg('m_general'), '', 'Name: ' + name.value.trim(), 'Phone: ' + phone.value.trim()];
+    var checkCity = function () { return fail(city, 'e-city', city.value.trim() ? '' : msg('e_city')); };
+    var checkEmail = function () {
+      if (replyBy() !== 'email' && !email.value.trim()) return fail(email, 'e-email', '');
+      return fail(email, 'e-email', /^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$/i.test(email.value.trim()) ? '' : msg('e_email'));
+    };
+    var checkPhone = function () {
+      if (replyBy() === 'email') { got = null; return fail(phone, 'e-phone', ''); }
+      got = readPhone(phone.value, cc.value, window.libphonenumber);
+      return fail(phone, 'e-phone', got ? '' : msg(cc.value === 'ZZ' ? 'e_phone_zz' : 'e_phone'));
+    };
+    [[name, 'e-name', checkName], [phone, 'e-phone', checkPhone], [email, 'e-email', checkEmail], [city, 'e-city', checkCity]].forEach(function (x) {
+      x[0].addEventListener('input', function () { if ($('#' + x[1]).textContent) x[2](); });
+    });
+
+    // "Get a quote for something similar" on a project brings its reference here
+    var q = new URLSearchParams(location.search), project = /^p\d{1,10}$/.test(q.get('project') || '') ? q.get('project') : null;
+    if (q.get('service')) preset(q.get('service'));
+    showProject = function (d) {
+      var chip = $('#f-project'), p = project && d && (d.projects || []).find(function (x) { return x.id === project; });
+      if (!p) { project = null; chip.hidden = true; return; }
+      chip.firstChild.textContent = msg('x_project', pick(p, 'title'));
+      chip.hidden = false;
+    };
+    $('#f-project button').addEventListener('click', function () { project = null; $('#f-project').hidden = true; name.focus(); });
+
+    function whatsappText() {
+      var service = $('#f-service').value, note = $('#f-msg').value.trim(), visit = $('#f-visit').value;
+      var lines = [service ? msg('m_service', service) : msg('m_general'), '', 'Name: ' + name.value.trim(), 'Home in: ' + city.value.trim()];
+      if (replyBy() === 'email') lines.push('Email: ' + email.value.trim()); else lines.push('Phone: ' + (got ? got.e164 : phone.value.trim()));
       if (visit) lines.push(msg('x_visit') + ': ' + new Date(visit + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }));
       if (note) lines.push('Message: ' + note);
-      send(form, 'enquiries', {
-        name: name.value.trim(), phone: cleanPhone(phone.value), service: service || null, message: note || null,
-        source_page: location.pathname.slice(0, 80), lang: lang, visit_on: visit || null
-      }, lines.join('\n'), 'x_thanks');
+      return lines.join('\n');
+    }
+    function submit() {
+      var btn = form.querySelector('[type=submit]'), old = form.querySelector('.sent');
+      if (old) old.remove();
+      var by = replyBy(), key = load('sessionStorage', 'enq_key') || newKey();
+      save('sessionStorage', 'enq_key', key);   // the same key until it is saved: a retry or a double tap cannot save twice
+      var row = {
+        key: key, name: name.value.trim(), reply_by: by, phone: by === 'email' || !got ? null : got.e164, phone_country: by === 'email' || !got ? null : got.country,
+        email: email.value.trim() || null, city: city.value.trim(), service: $('#f-service').value || null, residence: $('#f-res').value || null,
+        timezone: zone || null, project_ref: project, message: $('#f-msg').value.trim() || null, visit_on: $('#f-visit').value || null,
+        lang: lang, source_page: location.pathname.slice(0, 80), notice_version: form.dataset.notice
+      };
+      btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+      var note = h('div', { class: 'sent', role: 'status', tabindex: '-1' }, msg('x_busy'));
+      btn.before(note);
+      call('POST', 'rpc/submit_enquiry', { p: row }).then(function (r) {
+        if (!r || !r.ref) throw new Error('no reference');
+        try { sessionStorage.removeItem('enq_key'); } catch (e) {}
+        form.reset(); showReply(); project = null; $('#f-project').hidden = true;
+        var parts = (TEXT[lang].x_ref || TEXT.en.x_ref).split('{x}');
+        note.replaceChildren(h('p', {}, parts[0], h('strong', { class: 'ref' }, r.ref), parts[1] || ''), h('p', {}, msg('x_by_' + by)));
+      }, function (e) {
+        var bad = /bad: (\w+)/.exec(e.detail || '');
+        if (bad && /^(phone|phone_country|contact)$/.test(bad[1]) && by !== 'email') { note.remove(); fail(phone, 'e-phone', msg('e_phone')); return phone.focus(); }
+        if (bad && /^(email|contact)$/.test(bad[1])) { note.remove(); fail(email, 'e-email', msg('e_email')); return email.focus(); }
+        if (bad && bad[1] === 'city') { note.remove(); fail(city, 'e-city', msg('e_city')); return city.focus(); }
+        if (bad && bad[1] === 'name') { note.remove(); fail(name, 'e-name', msg('e_name')); return name.focus(); }
+        var wa = h('a', { class: 'btn', href: link(whatsappText()), target: '_blank', rel: 'noopener' }, svg('i-wa'), 'WhatsApp');
+        if (/Too many/.test(e.detail || '')) return note.replaceChildren(h('p', {}, msg('e_many')), wa);
+        note.replaceChildren(h('p', {}, msg('x_retry')), h('div', { class: 'row' },
+          h('button', { type: 'button', class: 'btn btn-berry', onclick: function () { form.requestSubmit(); } }, msg('x_try')), wa));
+      }).then(function () { btn.disabled = false; btn.removeAttribute('aria-busy'); if (note.isConnected) note.focus(); });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.querySelector('[aria-busy]')) return;   // already sending
+      function go() {
+        var okName = checkName(), okCity = checkCity(), okPhone = checkPhone(), okEmail = checkEmail();
+        if (!okName) return name.focus();
+        if (!okCity) return city.focus();
+        if (!okPhone) return phone.focus();
+        if (!okEmail) return email.focus();
+        if (!ready) return window.open(link(whatsappText()), '_blank', 'noopener');
+        submit();
+      }
+      // Without the database, WhatsApp must open straight from the tap (phones block it later), so use the simple check
+      if (window.libphonenumber || !ready) go(); else phoneLib().then(go);
     });
   }
+  // Privacy link works from every page, wherever the website is hosted
+  all('[data-priv]').forEach(function (a) { a.href = $('.brand').href.replace(/index\.html$/, '') + 'privacy/'; });
+  // The bottom bar steps aside while typing
+  // (it comes back a moment later, so a tap on Send is never caught by the bar sliding back under the finger)
+  var typing = 'input:not([type=radio]):not([type=checkbox]):not([type=range]),textarea,select', back;
+  document.addEventListener('focusin', function (e) { if (e.target.matches(typing)) { clearTimeout(back); document.documentElement.classList.add('typing'); } });
+  document.addEventListener('focusout', function () {
+    clearTimeout(back);
+    back = setTimeout(function () { if (!document.activeElement || !document.activeElement.matches(typing)) document.documentElement.classList.remove('typing'); }, 600);
+  });
+  // Demo copy: say so on every page
+  if (CFG.env === 'demo' && msg('x_demo')) document.body.prepend(h('p', { class: 'ribbon', 'data-t': 'x_demo' }, msg('x_demo')));
 
   /* ---------- What the owner typed in admin replaces the built-in words ---------- */
   var data = getData().then(function (d) {
@@ -243,6 +375,8 @@
       } else if (any) b.hidden = true;
     });
     if (any) all('.socials ~ .slot').forEach(function (x) { x.hidden = true; });
+    // A block of links shows only when it has a working link (a release build hides it from the start)
+    if (any) all('[data-social-box]').forEach(function (x) { x.hidden = !x.querySelector('a[data-social]'); });
     if (s.email) all('a[href^="mailto:"]').forEach(function (a) { a.href = 'mailto:' + s.email; a.lastChild.nodeValue = s.email; });
     (d.text || []).forEach(function (t) {
       if (t.te) TEXT.te[t.key] = t.te;
@@ -253,17 +387,55 @@
         if (t.te) TEXT.te[l.key] = t.te;
         var slot = l.el.closest('.slot');
         if (slot && l.el.tagName === 'P' && t.en) {
-          slot.hidden = t.en.trim() === '-';   // the owner chose to remove this box
+          slot.hidden = t.en.trim() === '-';   // the owner chose to remove this box (a release build hides unanswered boxes from the start)
           slot.classList.add('filled');
           if (!t.te) TEXT.te[l.key] = t.en;
         }
       });
     });
+    (d.blocks || []).forEach(function (b) { if (b.page === 'home' && b.block === 'hero') hero(b.data); });
+    showProject(d);
     // A question whose answer box the owner removed ("-") is hidden too
     all('details.faq').forEach(function (q) { var box = q.querySelector('.slot'); if (box) q.hidden = box.hidden; });
+    all('[data-slots]').forEach(function (s) { s.hidden = !s.querySelector('.slot:not([hidden])'); });   // a part with no answers left is hidden
     setLang(lang);
     return d;
   });
+
+  // The home page banner: the owner's published version replaces the built-in one
+  function hero(v) {
+    if (!$('#hero') || !v) return;
+    labels.forEach(function (l) {
+      var k = l.key.replace(/_live$/, '');
+      if (k === 'h1') { l.en = v.title_en; TEXT.te[l.key] = v.title_te || v.title_en; }
+      if (k === 'sub') { l.en = v.lede_en || ''; TEXT.te[l.key] = v.lede_te || v.lede_en || ''; l.el.hidden = !v.lede_en; }
+      if (k === 'x_idea' && l.el.closest('.hero-pic')) l.el.hidden = String(v.illustrative) === 'false';
+    });
+    if (v.photo) {
+      var img = $('.hero-pic img'), src = $('.hero-pic source');
+      if (src) src.remove();
+      img.src = photo(v.photo); img.srcset = photo(v.photo, true) + ' 640w, ' + photo(v.photo) + ' 1600w';
+      img.sizes = '(min-width: 960px) 56vw, 100vw';
+      if (v.width && v.height) { img.width = v.width; img.height = v.height; }
+      var alt = function () { img.alt = (lang === 'te' && v.alt_te) || v.alt_en || ''; };
+      alt(); later.push(alt);
+    }
+  }
+  var preview = new URLSearchParams(location.search).get('preview');
+  if (preview && ready) {
+    document.head.append(h('meta', { name: 'robots', content: 'noindex' }));
+    var token = null;
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (/^sb-.+-auth-token$/.test(k)) { var j = JSON.parse(localStorage.getItem(k)); token = (j && (j.access_token || (j.currentSession || {}).access_token)) || token; }
+      });
+    } catch (e) {}
+    var ribbon = function (key) { document.body.prepend(h('p', { class: 'ribbon preview', role: 'status', 'data-t': key }, msg(key))); };
+    if (!token || !/^\d+$/.test(preview)) ribbon('x_preview_no');
+    else data.then(function () {
+      return call('POST', 'rpc/preview_revision', { p_id: Number(preview) }, false, { Authorization: 'Bearer ' + token });
+    }).then(function (r) { if (!r) throw 0; if (r.block === 'hero') hero(r.data); ribbon('x_preview'); setLang(lang); }, function () { ribbon('x_preview_no'); });
+  }
 
   // Approved reviews, newest first
   function drawReviews(max) {

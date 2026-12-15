@@ -73,15 +73,15 @@ window.MANA_ADMIN = {
 },
 {
 "k": "h1",
-"en": "Your home interiors, from ceiling to floor.",
-"te": "మీ ఇంటి ఇంటీరియర్స్, సీలింగ్ నుంచి ఫ్లోర్ వరకు.",
-"g": "Home banner"
+"en": "Interiors for your Hyderabad home.",
+"te": "మీ హైదరాబాద్ ఇంటికి ఇంటీరియర్స్.",
+"g": "Home banner (the Website tab is better: it keeps versions)"
 },
 {
 "k": "sub",
-"en": "Kitchens, wardrobes, ceilings, painting and more for homes in Hyderabad.",
-"te": "హైదరాబాద్ ఇళ్లకు కిచెన్, వార్డ్‌రోబ్స్, సీలింగ్, పెయింటింగ్ ఇంకా ఎన్నో.",
-"g": "Home banner"
+"en": "Plan your kitchen, wardrobes or a complete home directly with the owner.",
+"te": "కిచెన్, వార్డ్‌రోబ్స్ లేదా ఇల్లు మొత్తం, ఓనర్‌తో నేరుగా మాట్లాడి ప్లాన్ చేసుకోండి.",
+"g": "Home banner (the Website tab is better: it keeps versions)"
 },
 {
 "k": "s_ceiling",
@@ -475,8 +475,8 @@ window.MANA_ADMIN = {
 },
 {
 "k": "pv_collect_p",
-"en": "When you send a form, you give us your name, phone number and message. A review also has your star rating.",
-"te": "మీరు ఫారం పంపినప్పుడు మీ పేరు, ఫోన్ నంబర్, మెసేజ్ మాకు వస్తాయి. రివ్యూలో మీ స్టార్ రేటింగ్ కూడా ఉంటుంది.",
+"en": "When you send the enquiry form, you give us your name, the area of your home, how you want us to reply, and a phone number or email. You can also add the country you live in, a day for a visit and a message. We also note the page you sent it from and which version of this notice you saw. A review has your name, star rating and words.",
+"te": "మీరు ఎంక్వయిరీ ఫారం పంపినప్పుడు మీ పేరు, మీ ఇల్లు ఉన్న ప్రాంతం, మేము ఎలా జవాబు ఇవ్వాలి, ఫోన్ నంబర్ లేదా ఈమెయిల్ మాకు వస్తాయి. మీరు ఉంటున్న దేశం, ఇంటికి రావలసిన రోజు, మెసేజ్ కూడా రాయవచ్చు. ఫారం ఏ పేజీ నుంచి పంపారో, ఈ నోటీసు ఏ వెర్షన్ చూశారో కూడా నోట్ చేస్తాం. రివ్యూలో మీ పేరు, స్టార్ రేటింగ్, మీ మాటలు ఉంటాయి.",
 "g": "Privacy and terms"
 },
 {
@@ -574,6 +574,12 @@ window.MANA_ADMIN = {
 "en": "The design idea photos come from Wikimedia Commons and Openverse under open licences. We cropped and resized them. Each one keeps its own licence.",
 "te": "డిజైన్ ఐడియా ఫోటోలు వికీమీడియా కామన్స్, ఓపెన్‌వర్స్ నుంచి ఓపెన్ లైసెన్స్‌తో తీసుకున్నాం. వాటిని కత్తిరించి, సైజు మార్చాం. ప్రతి ఫోటోకు దాని సొంత లైసెన్స్ ఉంటుంది.",
 "g": "Privacy and terms"
+},
+{
+"k": "opt_help",
+"en": "Help me decide",
+"te": "నాకు సలహా కావాలి",
+"g": "Everything else"
 },
 {
 "k": "enquire",
@@ -684,15 +690,21 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
-"k": "estimate",
-"en": "Estimate",
-"te": "అంచనా",
+"k": "quote",
+"en": "Request a quote",
+"te": "ధర అడగండి",
 "g": "Everything else"
 },
 {
-"k": "call",
-"en": "Call",
-"te": "కాల్",
+"k": "explore",
+"en": "Explore design ideas",
+"te": "డిజైన్ ఐడియాలు చూడండి",
+"g": "Everything else"
+},
+{
+"k": "x_idea",
+"en": "Design idea",
+"te": "డిజైన్ ఐడియా",
 "g": "Everything else"
 },
 {
@@ -978,6 +990,24 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "rb_whatsapp",
+"en": "WhatsApp",
+"te": "వాట్సాప్",
+"g": "Everything else"
+},
+{
+"k": "rb_phone",
+"en": "Phone call",
+"te": "ఫోన్ కాల్",
+"g": "Everything else"
+},
+{
+"k": "rb_email",
+"en": "Email",
+"te": "ఈమెయిల్",
+"g": "Everything else"
+},
+{
 "k": "enq",
 "en": "Tell us about your home",
 "te": "మీ ఇంటి గురించి చెప్పండి",
@@ -990,15 +1020,15 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
-"k": "f_name",
-"en": "Your name",
-"te": "మీ పేరు",
+"k": "f_proj_x",
+"en": "Remove",
+"te": "తీసివేయండి",
 "g": "Everything else"
 },
 {
-"k": "f_phone",
-"en": "Mobile number",
-"te": "మొబైల్ నంబర్",
+"k": "f_name",
+"en": "Your name",
+"te": "మీ పేరు",
 "g": "Everything else"
 },
 {
@@ -1008,9 +1038,273 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "f_city",
+"en": "Where is the home? (area and city)",
+"te": "ఇల్లు ఎక్కడ ఉంది? (ప్రాంతం, నగరం)",
+"g": "Everything else"
+},
+{
+"k": "f_reply",
+"en": "How should we reply?",
+"te": "మేము ఎలా జవాబు ఇవ్వాలి?",
+"g": "Everything else"
+},
+{
+"k": "f_phone",
+"en": "Mobile number",
+"te": "మొబైల్ నంబర్",
+"g": "Everything else"
+},
+{
+"k": "f_cc",
+"en": "Country code",
+"te": "దేశం కోడ్",
+"g": "Everything else"
+},
+{
+"k": "cc_IN",
+"en": "India +91",
+"te": "భారత్ +91",
+"g": "Everything else"
+},
+{
+"k": "cc_AE",
+"en": "UAE +971",
+"te": "యూఏఈ +971",
+"g": "Everything else"
+},
+{
+"k": "cc_SA",
+"en": "Saudi Arabia +966",
+"te": "సౌదీ అరేబియా +966",
+"g": "Everything else"
+},
+{
+"k": "cc_QA",
+"en": "Qatar +974",
+"te": "ఖతార్ +974",
+"g": "Everything else"
+},
+{
+"k": "cc_KW",
+"en": "Kuwait +965",
+"te": "కువైట్ +965",
+"g": "Everything else"
+},
+{
+"k": "cc_OM",
+"en": "Oman +968",
+"te": "ఒమన్ +968",
+"g": "Everything else"
+},
+{
+"k": "cc_BH",
+"en": "Bahrain +973",
+"te": "బహ్రెయిన్ +973",
+"g": "Everything else"
+},
+{
+"k": "cc_SG",
+"en": "Singapore +65",
+"te": "సింగపూర్ +65",
+"g": "Everything else"
+},
+{
+"k": "cc_MY",
+"en": "Malaysia +60",
+"te": "మలేషియా +60",
+"g": "Everything else"
+},
+{
+"k": "cc_GB",
+"en": "UK +44",
+"te": "యూకే +44",
+"g": "Everything else"
+},
+{
+"k": "cc_IE",
+"en": "Ireland +353",
+"te": "ఐర్లాండ్ +353",
+"g": "Everything else"
+},
+{
+"k": "cc_DE",
+"en": "Germany +49",
+"te": "జర్మనీ +49",
+"g": "Everything else"
+},
+{
+"k": "cc_NL",
+"en": "Netherlands +31",
+"te": "నెదర్లాండ్స్ +31",
+"g": "Everything else"
+},
+{
+"k": "cc_US",
+"en": "USA +1",
+"te": "అమెరికా +1",
+"g": "Everything else"
+},
+{
+"k": "cc_CA",
+"en": "Canada +1",
+"te": "కెనడా +1",
+"g": "Everything else"
+},
+{
+"k": "cc_AU",
+"en": "Australia +61",
+"te": "ఆస్ట్రేలియా +61",
+"g": "Everything else"
+},
+{
+"k": "cc_NZ",
+"en": "New Zealand +64",
+"te": "న్యూజిలాండ్ +64",
+"g": "Everything else"
+},
+{
+"k": "cc_ZZ",
+"en": "Other country (type + and the code)",
+"te": "ఇతర దేశం (+ కోడ్‌తో రాయండి)",
+"g": "Everything else"
+},
+{
+"k": "f_email",
+"en": "Email",
+"te": "ఈమెయిల్",
+"g": "Everything else"
+},
+{
+"k": "f_more",
+"en": "More details (you can skip this)",
+"te": "ఇంకా వివరాలు (వదిలేయవచ్చు)",
+"g": "Everything else"
+},
+{
+"k": "f_res",
+"en": "Which country do you live in?",
+"te": "మీరు ఏ దేశంలో ఉంటున్నారు?",
+"g": "Everything else"
+},
+{
+"k": "co_IN",
+"en": "India",
+"te": "భారత్",
+"g": "Everything else"
+},
+{
+"k": "co_AE",
+"en": "UAE",
+"te": "యూఏఈ",
+"g": "Everything else"
+},
+{
+"k": "co_SA",
+"en": "Saudi Arabia",
+"te": "సౌదీ అరేబియా",
+"g": "Everything else"
+},
+{
+"k": "co_QA",
+"en": "Qatar",
+"te": "ఖతార్",
+"g": "Everything else"
+},
+{
+"k": "co_KW",
+"en": "Kuwait",
+"te": "కువైట్",
+"g": "Everything else"
+},
+{
+"k": "co_OM",
+"en": "Oman",
+"te": "ఒమన్",
+"g": "Everything else"
+},
+{
+"k": "co_BH",
+"en": "Bahrain",
+"te": "బహ్రెయిన్",
+"g": "Everything else"
+},
+{
+"k": "co_SG",
+"en": "Singapore",
+"te": "సింగపూర్",
+"g": "Everything else"
+},
+{
+"k": "co_MY",
+"en": "Malaysia",
+"te": "మలేషియా",
+"g": "Everything else"
+},
+{
+"k": "co_GB",
+"en": "UK",
+"te": "యూకే",
+"g": "Everything else"
+},
+{
+"k": "co_IE",
+"en": "Ireland",
+"te": "ఐర్లాండ్",
+"g": "Everything else"
+},
+{
+"k": "co_DE",
+"en": "Germany",
+"te": "జర్మనీ",
+"g": "Everything else"
+},
+{
+"k": "co_NL",
+"en": "Netherlands",
+"te": "నెదర్లాండ్స్",
+"g": "Everything else"
+},
+{
+"k": "co_US",
+"en": "USA",
+"te": "అమెరికా",
+"g": "Everything else"
+},
+{
+"k": "co_CA",
+"en": "Canada",
+"te": "కెనడా",
+"g": "Everything else"
+},
+{
+"k": "co_AU",
+"en": "Australia",
+"te": "ఆస్ట్రేలియా",
+"g": "Everything else"
+},
+{
+"k": "co_NZ",
+"en": "New Zealand",
+"te": "న్యూజిలాండ్",
+"g": "Everything else"
+},
+{
+"k": "co_0",
+"en": "Choose (you can skip this)",
+"te": "ఎంచుకోండి (వదిలేయవచ్చు)",
+"g": "Everything else"
+},
+{
+"k": "co_ZZ",
+"en": "Another country",
+"te": "మరో దేశం",
+"g": "Everything else"
+},
+{
 "k": "f_visit",
-"en": "Best day for a site visit (you can leave this empty)",
-"te": "ఇంటికి రావడానికి మీకు అనుకూలమైన రోజు (ఖాళీగా వదిలేయవచ్చు)",
+"en": "A day that suits you for a site visit (we will confirm it with you)",
+"te": "ఇంటికి రావడానికి మీకు అనుకూలమైన రోజు (మేము మీతో మాట్లాడి ఖరారు చేస్తాం)",
 "g": "Everything else"
 },
 {
@@ -1027,8 +1321,14 @@ window.MANA_ADMIN = {
 },
 {
 "k": "privacy",
-"en": "We use your name and number only to reply to you.",
-"te": "మీ పేరు, నంబర్ మీకు జవాబు ఇవ్వడానికి మాత్రమే వాడతాం.",
+"en": "We use your details only to reply about your home.",
+"te": "మీ వివరాలను మీ ఇంటి గురించి జవాబు ఇవ్వడానికి మాత్రమే వాడతాం.",
+"g": "Everything else"
+},
+{
+"k": "f_priv",
+"en": "Privacy notice",
+"te": "ప్రైవసీ నోటీసు",
 "g": "Everything else"
 },
 {
@@ -1110,6 +1410,18 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "estimate",
+"en": "Estimate",
+"te": "అంచనా",
+"g": "Everything else"
+},
+{
+"k": "call",
+"en": "Call",
+"te": "కాల్",
+"g": "Everything else"
+},
+{
 "k": "tell_us",
 "en": "Good to tell us",
 "te": "మాకు ముందే చెప్పండి",
@@ -1155,6 +1467,12 @@ window.MANA_ADMIN = {
 "k": "p_none",
 "en": "We have no photos of this yet. Ask us about it on WhatsApp.",
 "te": "దీని ఫోటోలు ఇంకా లేవు. వాట్సాప్‌లో మమ్మల్ని అడగండి.",
+"g": "Everything else"
+},
+{
+"k": "similar",
+"en": "Get a quote for something similar",
+"te": "ఇలాంటి పనికి ధర అడగండి",
 "g": "Everything else"
 },
 {
@@ -1477,8 +1795,98 @@ window.MANA_ADMIN = {
 },
 {
 "k": "e_phone",
-"en": "Please type a 10-digit mobile number.",
-"te": "దయచేసి 10 అంకెల మొబైల్ నంబర్ రాయండి.",
+"en": "Please check the number. In India it has 10 digits. From another country, choose the country first.",
+"te": "దయచేసి నంబర్ సరిచూడండి. భారత్‌లో 10 అంకెలు ఉంటాయి. వేరే దేశం నంబర్ అయితే ముందు ఆ దేశాన్ని ఎంచుకోండి.",
+"g": "Everything else"
+},
+{
+"k": "e_phone_zz",
+"en": "Please type the whole number starting with + and the country code, such as +65 9123 4567.",
+"te": "దయచేసి + దేశం కోడ్‌తో పూర్తి నంబర్ రాయండి, ఉదాహరణకు +65 9123 4567.",
+"g": "Everything else"
+},
+{
+"k": "e_city",
+"en": "Please type the area or city of the home, such as Kondapur, Hyderabad.",
+"te": "దయచేసి ఇల్లు ఉన్న ప్రాంతం లేదా నగరం రాయండి, ఉదాహరణకు కొండాపూర్, హైదరాబాద్.",
+"g": "Everything else"
+},
+{
+"k": "e_email",
+"en": "Please type an email address such as name@example.com.",
+"te": "దయచేసి name@example.com లాంటి ఈమెయిల్ చిరునామా రాయండి.",
+"g": "Everything else"
+},
+{
+"k": "e_many",
+"en": "Too many messages from this number in the last hour. Please call or WhatsApp us.",
+"te": "గత గంటలో ఈ నంబర్ నుంచి చాలా మెసేజ్‌లు వచ్చాయి. దయచేసి కాల్ లేదా వాట్సాప్ చేయండి.",
+"g": "Everything else"
+},
+{
+"k": "x_ref",
+"en": "Thank you. We have your enquiry. Your reference is {x}. Keep it if you call us.",
+"te": "ధన్యవాదాలు. మీ ఎంక్వయిరీ అందింది. మీ రిఫరెన్స్ నంబర్ {x}. మాకు కాల్ చేసినప్పుడు చెప్పండి.",
+"g": "Everything else"
+},
+{
+"k": "x_by_whatsapp",
+"en": "We will reply on WhatsApp.",
+"te": "మేము వాట్సాప్‌లో జవాబు ఇస్తాం.",
+"g": "Everything else"
+},
+{
+"k": "x_by_phone",
+"en": "We will call you.",
+"te": "మేము మీకు కాల్ చేస్తాం.",
+"g": "Everything else"
+},
+{
+"k": "x_by_email",
+"en": "We will reply by email.",
+"te": "మేము ఈమెయిల్‌లో జవాబు ఇస్తాం.",
+"g": "Everything else"
+},
+{
+"k": "x_project",
+"en": "About the project: {x}",
+"te": "ఈ ప్రాజెక్ట్ గురించి: {x}",
+"g": "Everything else"
+},
+{
+"k": "x_similar",
+"en": "Get a quote for something similar",
+"te": "ఇలాంటి పనికి ధర అడగండి",
+"g": "Everything else"
+},
+{
+"k": "x_retry",
+"en": "Sorry, that did not go through. Your details are still in the form. Please try again, or send them on WhatsApp.",
+"te": "క్షమించండి, అది అందలేదు. మీ వివరాలు ఫారంలోనే ఉన్నాయి. మళ్లీ ప్రయత్నించండి, లేదా వాట్సాప్‌లో పంపండి.",
+"g": "Everything else"
+},
+{
+"k": "x_try",
+"en": "Try again",
+"te": "మళ్లీ ప్రయత్నించండి",
+"g": "Everything else"
+},
+{
+"k": "x_demo",
+"en": "Demo website with sample content. Please do not type real personal details.",
+"te": "నమూనా వివరాలతో ఉన్న డెమో వెబ్‌సైట్. దయచేసి నిజమైన వ్యక్తిగత వివరాలు రాయకండి.",
+"g": "Everything else"
+},
+{
+"k": "x_preview",
+"en": "Preview of a draft. Visitors do not see this yet.",
+"te": "డ్రాఫ్ట్ ప్రివ్యూ. సందర్శకులకు ఇది ఇంకా కనిపించదు.",
+"g": "Everything else"
+},
+{
+"k": "x_preview_no",
+"en": "This preview needs the owner to be logged in on this browser.",
+"te": "ఈ ప్రివ్యూ చూడటానికి ఈ బ్రౌజర్‌లో ఓనర్ లాగిన్ అయి ఉండాలి.",
 "g": "Everything else"
 },
 {

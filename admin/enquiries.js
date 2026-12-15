@@ -1,36 +1,89 @@
-/* Enquiries, follow-ups and the Call / WhatsApp counter */
+/* Enquiries: today's work first, every enquiry findable, one record from first message to order */
 A.add('enquiries', 'Enquiries', async function (root) {
-  var h = A.h, STATUS = ['New', 'Called', 'Quote sent', 'Won', 'Lost'];
-  var rows = await A.all('enquiries', 'created_at'), taps = await A.db(A.sb.rpc('click_totals'));
-  var today = A.today(), filter = 'Open';
-  function isOpen(r) { return r.status !== 'Won' && r.status !== 'Lost'; }
-  function due(r) { return isOpen(r) && r.follow_up && r.follow_up <= today; }
+  var h = A.h, PAGE = 25;
+  var STAGES = ['New', 'Contacted', 'Qualified', 'Appointment requested', 'Appointment confirmed', 'Measured', 'Quote sent', 'Negotiating', 'Won', 'Lost'];
+  var VIEWS = [['today', 'Today: new and due'], ['overdue', 'Overdue follow-ups'], ['due', 'Follow-ups due today'], ['open', 'All open'], ['all', 'Everything']].concat(STAGES.map(function (s) { return [s, 'Stage: ' + s]; }));
+  var REPLY = { whatsapp: 'WhatsApp', phone: 'a phone call', email: 'email' };
+  var view = A.param('view') || 'today', q = A.param('q') || '', offset = 0, got = null;
+  var taps = await A.db(A.sb.rpc('click_totals'));
+  var countryName = function (c) { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(c); } catch (e) { return c; } };
+
+  async function load() {
+    got = await A.db(A.sb.rpc('owner_enquiries', { p_view: view, p_q: q || null, p_limit: PAGE, p_offset: offset }));
+    draw();
+  }
+
+  function contactLine(r) {
+    var bits = [];
+    if (r.phone_e164 || r.phone) bits.push(A.showPhone(r.phone_e164 || r.phone));
+    if (r.email) bits.push(r.email);
+    if (r.reply_by) bits.push('wants ' + REPLY[r.reply_by]);
+    return bits.join(' · ');
+  }
+  function theirTime(r) {
+    if (!r.timezone || r.timezone === 'Asia/Kolkata' || r.timezone === 'Asia/Calcutta') return null;
+    try {
+      var t = new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: r.timezone });
+      return 'Their time now: ' + t + ' (' + r.timezone.replace(/_/g, ' ') + ')';
+    } catch (e) { return null; }
+  }
 
   function card(r) {
-    var status = A.pick(STATUS, r.status), date = A.input(r.follow_up, { type: 'date' }), notes = A.area(r.notes, { maxlength: 4000, rows: 2 });
-    var hello = 'Hello ' + r.name + ', this is MANA SRINIDHI INFRA INTERIORS. Thank you for your enquiry' + (r.service ? ' about ' + r.service : '') + '.';
-    return h('article', { class: 'box' + (due(r) ? ' hot' : '') },
-      h('div', { class: 'row spread' }, h('h3', {}, r.name), h('span', { class: 'pill' + (r.status === 'New' ? ' on' : '') }, r.status)),
-      h('p', { class: 'quiet' }, A.day(r.created_at) + ' · ' + r.phone + (r.service ? ' · ' + r.service : '') + (r.source_page ? ' · page ' + r.source_page : '') + (r.lang === 'te' ? ' · Telugu' : '')),
-      r.visit_on && h('p', { class: 'visit' }, 'Wants a site visit on ' + A.day(r.visit_on)),
+    var stage = A.pick(STAGES, r.status), date = A.input(r.follow_up, { type: 'date' }), notes = A.area(r.notes, { maxlength: 4000, rows: 2 });
+    var lost = A.input(r.lost_reason, { maxlength: 200, placeholder: 'For example: went with another firm, budget, timing' });
+    var lostBox = A.field('Why was it lost?', lost, { wide: true }); lostBox.hidden = r.status !== 'Lost';
+    stage.addEventListener('change', function () { lostBox.hidden = stage.value !== 'Lost'; });
+    var today = A.today(), late = r.follow_up && r.follow_up < today && r.status !== 'Won' && r.status !== 'Lost';
+    var hello = 'Hello ' + r.name + ', this is MANA SRINIDHI INFRA INTERIORS. Thank you for your enquiry ' + r.ref + (r.service && r.service !== 'Help me decide' ? ' about ' + r.service : '') + '.';
+    var d = A.phone(r.phone_e164 || r.phone), history = h('div');
+    var where = [r.property_city && 'Home in ' + r.property_city, r.residence && r.residence !== 'IN' && 'lives in ' + countryName(r.residence)].filter(Boolean).join(', ');
+    return h('article', { class: 'box' + (late || (r.follow_up === today && r.status !== 'Won' && r.status !== 'Lost') ? ' hot' : '') },
+      h('div', { class: 'row spread' }, h('h3', {}, r.name, ' ', h('span', { class: 'quiet ref-no' }, r.ref)), h('span', { class: 'pill' + (r.status === 'New' ? ' on' : '') }, r.status)),
+      h('p', { class: 'quiet' }, [A.day(r.created_at), r.service, r.source_page && 'page ' + r.source_page, r.lang === 'te' && 'Telugu'].filter(Boolean).join(' · ')),
+      h('p', {}, contactLine(r)),
+      r.phone_review && h('p', { class: 'visit' }, 'Please check this number: it is not in the usual form.'),
+      where && h('p', {}, where), theirTime(r) && h('p', { class: 'quiet' }, theirTime(r)),
+      r.project_ref && h('p', {}, 'Looked at ', h('a', { href: '../projects/#' + r.project_ref, target: '_blank', rel: 'noopener' }, 'project ' + r.project_ref)),
+      r.visit_on && h('p', { class: 'visit' }, 'Asked for a site visit on ' + A.day(r.visit_on) + '. Not confirmed yet: call to agree a time.'),
+      late && h('p', { class: 'visit' }, 'Follow-up was due on ' + A.day(r.follow_up) + '.'),
       r.message && h('p', { class: 'words' }, r.message),
-      h('div', { class: 'row', style: 'margin-top:.6rem' }, A.out('Call', 'tel:+' + A.phone(r.phone)), A.out('WhatsApp', A.wa(r.phone, hello))),
-      h('div', { class: 'fields' }, A.field('Status', status), A.field('Follow up on', date), A.field('Notes', notes, { wide: true })),
+      r.quote && h('p', {}, 'Quotation ' + A.qref(r.quote) + ': ' + r.quote.status + ', ' + A.rupees(r.quote.total)),
+      r.order_info && h('p', { class: 'won' }, 'Order ' + A.oref(r.order_info.id) + ': ' + A.rupees(r.order_info.value)),
+      h('div', { class: 'row', style: 'margin-top:.6rem' },
+        d && A.out('Call', 'tel:+' + d), d && A.out('WhatsApp', A.wa(r.phone_e164 || r.phone, hello)),
+        r.email && A.out('Email', 'mailto:' + r.email + '?subject=' + encodeURIComponent('Your enquiry ' + r.ref) + '&body=' + encodeURIComponent(hello))),
+      h('div', { class: 'fields' }, A.field('Stage', stage), A.field('Follow up on', date), lostBox, A.field('Notes', notes, { wide: true })),
       h('div', { class: 'row', style: 'margin-top:.8rem' },
         A.btn('Save', async function () {
-          var v = { status: status.value, follow_up: date.value || null, notes: notes.value.trim() || null };
+          if (stage.value === 'Lost' && !lost.value.trim()) { lost.focus(); throw new Error('Please write why it was lost. It helps you later.'); }
+          var v = { status: stage.value, follow_up: date.value || null, notes: notes.value.trim() || null, lost_reason: stage.value === 'Lost' ? lost.value.trim() : null };
           await A.db(A.sb.from('enquiries').update(v).eq('id', r.id));
-          Object.assign(r, v); A.say('Saved'); draw();
+          A.say('Saved'); await load();
         }, 'btn-berry'),
+        r.quote ? A.btn('Open quotation', function () { A.go('quotes', { open: r.quote.grp }); })
+          : A.btn('Make a quotation', function () { A.go('quotes', { from: r.id }); }),
+        A.btn('History', async function () {
+          if (history.childNodes.length) return history.replaceChildren();
+          var ev = await A.db(A.sb.from('enquiry_events').select('*').eq('enquiry_id', r.id).order('at'));
+          history.replaceChildren(h('ol', { class: 'history' }, ev.map(function (e) {
+            var x = e.detail || {}, what = e.kind === 'created' ? 'Enquiry received' + (x.source && x.source !== 'admin' ? ' from page ' + x.source : '')
+              : e.kind === 'stage' ? 'Stage: ' + x.from + ' → ' + x.to + (x.reason ? ' (' + x.reason + ')' : '')
+              : e.kind === 'follow_up' ? (x.on ? 'Follow-up set for ' + A.day(x.on) : 'Follow-up removed')
+              : e.kind === 'quote' ? 'Quotation ' + A.qref({ grp: x.grp, revision: x.revision }) + ' marked as sent, ' + A.rupees(x.total)
+              : e.kind === 'order' ? 'Order ' + A.oref(x.order) + ' from ' + A.qref({ grp: x.grp, revision: x.revision }) + ' (' + x.method + '), ' + A.rupees(x.value) : e.kind;
+            return h('li', {}, h('span', { class: 'quiet' }, new Date(e.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' '), what);
+          })));
+        }, 'btn-plain'),
         A.btn('Delete', async function () {
-          if (!confirm('Delete the enquiry from ' + r.name + '? This cannot be undone.')) return;
+          if (r.order_info) throw new Error('This enquiry has an order, so it is kept.');
+          if (!confirm('Delete the enquiry from ' + r.name + ' (' + r.ref + ')? This cannot be undone.')) return;
           await A.db(A.sb.from('enquiries').delete().eq('id', r.id));
-          rows.splice(rows.indexOf(r), 1); A.say('Deleted'); draw();
-        }, 'btn-plain')));
+          A.say('Deleted'); await load();
+        }, 'btn-plain')),
+      history);
   }
 
   function count(kind, from) { return taps.filter(function (t) { return t.kind === kind && t.day >= from; }).reduce(function (s, t) { return s + Number(t.taps); }, 0); }
-  function tile(label, v) { return h('div', { class: 'tile' }, h('b', {}, v), label); }
   function tapTable(len, head, max) {
     var sums = {};
     taps.forEach(function (t) { var k = t.day.slice(0, len); sums[k] = sums[k] || { call: 0, whatsapp: 0 }; sums[k][t.kind] += Number(t.taps); });
@@ -38,21 +91,31 @@ A.add('enquiries', 'Enquiries', async function (root) {
     return keys.length ? h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, head), h('th', { class: 'n' }, 'Call'), h('th', { class: 'n' }, 'WhatsApp'))),
       h('tbody', {}, keys.map(function (k) { return h('tr', {}, h('td', {}, len === 7 ? A.month(k) : A.day(k)), h('td', { class: 'n' }, sums[k].call), h('td', { class: 'n' }, sums[k].whatsapp)); })))) : h('p', {}, 'No taps yet.');
   }
-
-  var list = h('div');
-  function draw() {
-    var hot = rows.filter(due).sort(function (a, b) { return a.follow_up < b.follow_up ? -1 : 1; });
-    var rest = rows.filter(function (r) { return hot.indexOf(r) < 0 && (filter === 'All' || (filter === 'Open' ? isOpen(r) : r.status === filter)); });
-    list.replaceChildren.apply(list, [].concat(
-      hot.length ? [h('h2', {}, 'Follow up today (' + hot.length + ')')].concat(hot.map(card)) : [],
-      [h('h2', {}, 'Enquiries (' + rest.length + ')'),
-        A.field('Show', A.pick(['Open', 'All'].concat(STATUS), filter, { onchange: function () { filter = this.value; draw(); } }))],
-      rest.length ? rest.slice(0, 200).map(card) : [h('p', { class: 'box' }, 'Nothing here.')],
-      rest.length > 200 ? [h('p', {}, 'Showing the newest 200. Use Backup to see them all.')] : []));
+  // Each number opens exactly the list it counts
+  function tile(label, v, to) {
+    return h('button', { type: 'button', class: 'tile' + (view === to ? ' on' : ''), onclick: function () { view = to; q = ''; offset = 0; A.busy(this, load); } }, h('b', {}, v), label);
   }
-  draw();
-  root.append(h('h1', {}, 'Enquiries'),
-    h('div', { class: 'tiles' }, tile('Calls today', count('call', today)), tile('WhatsApp today', count('whatsapp', today)), tile('Calls this month', count('call', today.slice(0, 7))), tile('WhatsApp this month', count('whatsapp', today.slice(0, 7)))),
-    h('details', {}, h('summary', {}, 'Taps on Call and WhatsApp, day by day'), tapTable(10, 'Day', 14), h('h2', {}, 'By month'), tapTable(7, 'Month', 12)),
-    list);
+
+  var search = A.input(q, { type: 'search', placeholder: 'Name, reference, phone or email', maxlength: 80 });
+  var pick = A.pick(VIEWS, view, { onchange: function () { view = this.value; offset = 0; A.busy(this, load); } });
+  var list = h('div'), tiles = h('div', { class: 'tiles' });
+  function draw() {
+    var c = got.counts, from = got.total ? offset + 1 : 0, to = Math.min(offset + PAGE, got.total);
+    tiles.replaceChildren(tile('Overdue', c.overdue, 'overdue'), tile('Due today', c.due_today, 'due'), tile('New', c.new, 'New'), tile('Open', c.open, 'open'));
+    pick.value = view;
+    list.replaceChildren(
+      h('h2', {}, (q ? 'Found' : VIEWS.find(function (v) { return v[0] === view; })[1]) + ' (' + got.total + ')'),
+      got.rows.length ? h('div', {}, got.rows.map(card)) : h('p', { class: 'box' }, q ? 'Nothing found. Try part of the name, or the last 4 digits of the number.' : 'Nothing here.'),
+      got.total > PAGE ? h('nav', { class: 'row spread pager', 'aria-label': 'Pages' },
+        A.btn('Newer', async function () { offset = Math.max(0, offset - PAGE); await load(); window.scrollTo(0, list.offsetTop); }, 'btn-plain' + (offset ? '' : ' hide')),
+        h('span', { class: 'quiet' }, from + '–' + to + ' of ' + got.total),
+        A.btn(view === 'today' ? 'More' : 'Older', async function () { offset += PAGE; await load(); window.scrollTo(0, list.offsetTop); }, 'btn-plain' + (to < got.total ? '' : ' hide'))) : '');
+  }
+  await load();
+  root.append(h('h1', {}, 'Enquiries'), tiles,
+    A.onSubmit(h('form', { class: 'row find', role: 'search' }, A.field('Find', search), A.field('Show', pick), A.submit('Search')), async function () { q = search.value.trim(); offset = 0; if (q && view === 'today') view = 'all'; await load(); }),   // a search looks through everything
+    list,
+    h('details', { class: 'box' }, h('summary', {}, 'Marketing: taps on Call and WhatsApp (not the same as enquiries)'),
+      h('p', { class: 'small' }, 'Today: ' + count('call', A.today()) + ' calls, ' + count('whatsapp', A.today()) + ' WhatsApp. This month: ' + count('call', A.today().slice(0, 7)) + ' calls, ' + count('whatsapp', A.today().slice(0, 7)) + ' WhatsApp.'),
+      tapTable(10, 'Day', 14), h('h2', {}, 'By month'), tapTable(7, 'Month', 12)));
 });
