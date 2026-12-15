@@ -77,6 +77,9 @@ A.add('today', 'Today', async function (root) {
   root.append(
     h('h1', { id: 'today-h' }, hello + ', ' + name),
     h('p', { class: 'quiet' }, new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })),
+    A.onSubmit(h('form', { class: 'row d-find', role: 'search' }, 
+      h('input', { id: 'find-c', type: 'search', 'aria-label': 'Find a customer by name or mobile number', maxlength: 80, placeholder: 'Find a customer: name or mobile number', autocomplete: 'off' }), A.submit('Find', 'btn-plain')),
+      async function () { var v = document.getElementById('find-c').value.trim(); A.go('customers', v ? { q: v } : null); }),
     h('h2', {}, 'To do today'),
     h('div', { class: 'd-tiles' },
       tile(c.new || 0, 'New enquiries', '#/enquiries?view=New', c.new > 0),

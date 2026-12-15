@@ -102,3 +102,12 @@ button.tile.on{border:2px solid var(--berry);background:var(--white)}
 .d-table{width:100%;border-collapse:collapse;margin-top:.6rem}
 .d-table th,.d-table td{padding:.45rem .4rem;border-bottom:1px solid rgb(138 58 76/.15);text-align:left}
 .d-table .n{text-align:right;font-variant-numeric:tabular-nums}
+/* Customers: search, list and one customer's summary */
+.d-find{flex-wrap:nowrap;margin:.2rem 0 .4rem}
+.d-find input{flex:1;min-width:0}
+.c-list,.c-rows{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.c-card{display:grid;gap:.2rem;padding:.85rem 1rem;border-radius:12px;background:var(--soft-white);border:1.5px solid rgb(138 58 76/.18);color:var(--plum);text-decoration:none}
+.c-card:hover,.c-card:focus-visible{border-color:var(--berry)}
+.c-card strong{font-size:1.1rem}
+.c-rows li{padding:.55rem 0;border-bottom:1px solid rgb(138 58 76/.15);line-height:1.6}
+.c-rows a{font-weight:700}

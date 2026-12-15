@@ -105,6 +105,7 @@ A.add('enquiries', 'Enquiries', async function (root) {
         }, 'btn-berry'),
         r.quote ? A.btn('Open quotation', function () { A.go('quotes', { open: r.quote.grp }); })
           : A.btn('Make a quotation', function () { A.go('quotes', { from: r.id }); }),
+        A.out('All work for this customer', '#/customers?' + new URLSearchParams({ q: r.ref }), 'btn-plain'),
         A.btn('Change details', function () { if (details.childNodes.length) details.replaceChildren(); else editDetails(r, details); }, 'btn-plain'),
         A.btn('History', async function () {
           if (history.childNodes.length) return history.replaceChildren();
