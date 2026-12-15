@@ -537,8 +537,8 @@ window.MANA_ADMIN = {
 },
 {
 "k": "pv_cookies_p",
-"en": "We do not use tracking cookies. Your own phone remembers your language and the service you picked. If you tap Show map, Google Maps loads and Google may use its own cookies.",
-"te": "మేము ట్రాకింగ్ కుకీలు వాడం. మీరు ఎంచుకున్న భాష, సర్వీస్ మీ ఫోన్‌లోనే గుర్తుంటాయి. మ్యాప్ చూపించు నొక్కితే గూగుల్ మ్యాప్స్ తెరుచుకుంటుంది, గూగుల్ తన కుకీలు వాడవచ్చు.",
+"en": "We do not use tracking cookies. Your own phone remembers your language, the service you picked and, if you came through a customer's \"Refer a friend\" link, its code (for 60 days, so we know who recommended us). If you tap Show map, Google Maps loads and Google may use its own cookies.",
+"te": "మేము ట్రాకింగ్ కుకీలు వాడం. మీరు ఎంచుకున్న భాష, సర్వీస్, ఒక కస్టమర్ \"ఫ్రెండ్‌కి చెప్పండి\" లింక్ ద్వారా వచ్చి ఉంటే దాని కోడ్ (60 రోజులు, మమ్మల్ని ఎవరు సిఫార్సు చేశారో తెలియడానికి) మీ ఫోన్‌లోనే గుర్తుంటాయి. మ్యాప్ చూపించు నొక్కితే గూగుల్ మ్యాప్స్ తెరుచుకుంటుంది, గూగుల్ తన కుకీలు వాడవచ్చు.",
 "g": "Privacy and terms"
 },
 {
@@ -2417,6 +2417,114 @@ window.MANA_ADMIN = {
 "k": "x_tr_upi_big",
 "en": "Most banks allow up to ₹1,00,000 by UPI at a time. Type the amount yourself and pay in parts, or ask us for bank details.",
 "te": "చాలా బ్యాంకులు ఒకసారికి యూపీఐ ద్వారా ₹1,00,000 వరకే అనుమతిస్తాయి. మొత్తాన్ని మీరే రాసి విడతలుగా చెల్లించండి, లేదా బ్యాంక్ వివరాలు అడగండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_a_h",
+"en": "After handover",
+"te": "అప్పగించిన తర్వాత",
+"g": "Everything else"
+},
+{
+"k": "x_tr_w_h",
+"en": "Your warranty",
+"te": "మీ వారంటీ",
+"g": "Everything else"
+},
+{
+"k": "x_tr_w_len",
+"en": "{x} months of warranty.",
+"te": "{x} నెలల వారంటీ.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_w_until",
+"en": "Valid until {x}.",
+"te": "{x} వరకు చెల్లుతుంది.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_w_print",
+"en": "Print warranty card",
+"te": "వారంటీ కార్డు ప్రింట్ చేయండి",
+"g": "Everything else"
+},
+{
+"k": "x_tr_s_h",
+"en": "Ask for a service visit",
+"te": "సర్వీస్ విజిట్ అడగండి",
+"g": "Everything else"
+},
+{
+"k": "x_tr_s_p",
+"en": "Something loose, stuck or not working? Tell us here and we will call you to fix a time.",
+"te": "ఏదైనా వదులైందా, ఇరుక్కుపోయిందా, పనిచేయడం లేదా? ఇక్కడ చెప్పండి, సమయం నిర్ణయించడానికి మేము ఫోన్ చేస్తాం.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_s_what",
+"en": "What needs looking at?",
+"te": "ఏది చూడాలి?",
+"g": "Everything else"
+},
+{
+"k": "x_tr_s_day",
+"en": "Preferred day (optional)",
+"te": "మీకు అనుకూలమైన రోజు (ఐచ్ఛికం)",
+"g": "Everything else"
+},
+{
+"k": "x_tr_s_btn",
+"en": "Send service request",
+"te": "సర్వీస్ అభ్యర్థన పంపండి",
+"g": "Everything else"
+},
+{
+"k": "x_tr_s_e",
+"en": "Please write what needs looking at.",
+"te": "ఏది చూడాలో రాయండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_s_done",
+"en": "Thank you. Your service request is {x}. We will call you soon.",
+"te": "ధన్యవాదాలు. మీ సర్వీస్ అభ్యర్థన నంబర్ {x}. త్వరలో ఫోన్ చేస్తాం.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_s_many",
+"en": "You have sent several requests today. Please call or WhatsApp us.",
+"te": "ఈ రోజు ఇప్పటికే చాలా అభ్యర్థనలు పంపారు. దయచేసి ఫోన్ లేదా వాట్సాప్ చేయండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_r_h",
+"en": "Refer a friend",
+"te": "ఫ్రెండ్‌కి చెప్పండి",
+"g": "Everything else"
+},
+{
+"k": "x_tr_r_p",
+"en": "Happy with our work? Send this link to friends and family. When they ask us for a quote through it, we will know you sent them.",
+"te": "మా పని నచ్చిందా? ఈ లింక్‌ను స్నేహితులకు, బంధువులకు పంపండి. వారు దీని ద్వారా కొటేషన్ అడిగితే, మిమ్మల్ని పంపింది మీరేనని మాకు తెలుస్తుంది.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_r_wa",
+"en": "Share on WhatsApp",
+"te": "వాట్సాప్‌లో షేర్ చేయండి",
+"g": "Everything else"
+},
+{
+"k": "x_tr_r_copy",
+"en": "Copy link",
+"te": "లింక్ కాపీ",
+"g": "Everything else"
+},
+{
+"k": "m_refer",
+"en": "We got our home interiors done by MANA SRINIDHI INFRA INTERIORS, Hyderabad. Have a look and ask them for a free quote: {x}",
+"te": "మేము మా ఇంటి ఇంటీరియర్స్ MANA SRINIDHI INFRA INTERIORS, హైదరాబాద్ వారితో చేయించుకున్నాం. చూసి ఉచిత కొటేషన్ అడగండి: {x}",
 "g": "Everything else"
 },
 {

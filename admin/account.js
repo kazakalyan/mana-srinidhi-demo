@@ -18,12 +18,12 @@ A.zip = function (files) {
 };
 A.add('account', 'Backup and login', async function (root) {
   var h = A.h, me = (await A.db(A.sb.auth.getUser())).user;
-  var TABLES = [['enquiries'], ['projects'], ['project_photos'], ['rates'], ['reviews'], ['updates'], ['jobs'], ['quotations'], ['site_text', 'key'], ['site_settings', 'key'], ['enquiry_events'], ['orders'], ['order_updates'], ['order_payments'], ['content_revisions'], ['clicks']];
+  var TABLES = [['enquiries'], ['projects'], ['project_photos'], ['rates'], ['reviews'], ['updates'], ['jobs'], ['quotations'], ['site_text', 'key'], ['site_settings', 'key'], ['enquiry_events'], ['orders'], ['order_updates'], ['order_payments'], ['order_expenses'], ['content_revisions'], ['clicks']];
   async function backup(photos) {
     var files = [], lists = {};
     for (var t of TABLES) { lists[t[0]] = await A.all(t[0], t[1] || 'id', true); files.push({ name: t[0] + '.csv', text: A.csv(lists[t[0]]) }); }
     if (photos) {
-      var paths = lists.project_photos.map(function (p) { return p.path; }).concat(lists.updates.map(function (u) { return u.photo; }), lists.content_revisions.map(function (r) { return r.data && r.data.photo; }), lists.order_updates.map(function (u) { return u.photo; })).filter(Boolean);
+      var paths = lists.project_photos.map(function (p) { return p.path; }).concat(lists.updates.map(function (u) { return u.photo; }), lists.content_revisions.map(function (r) { return r.data && r.data.photo; }), lists.order_updates.map(function (u) { return u.photo; }), lists.order_expenses.map(function (x) { return x.photo; })).filter(Boolean);
       var missing = 0;
       for (var p of Array.from(new Set(paths))) for (var small of [false, true]) {
         var name = small ? p.replace(/\.(\w+)$/, '-s.$1') : p, r = await fetch(A.photo(p, small)).catch(function () { return null; });
@@ -35,7 +35,7 @@ A.add('account', 'Backup and login', async function (root) {
   }
   var em = A.input(me.email, { type: 'email', autocomplete: 'email' }), p1 = A.input('', { type: 'password', autocomplete: 'new-password', minlength: 8 }), p2 = A.input('', { type: 'password', autocomplete: 'new-password' });
   root.append(h('h1', {}, 'Backup and login'),
-    h('div', { class: 'box' }, h('h3', {}, 'Backup'), h('p', { style: 'margin:.4rem 0 .8rem' }, 'Downloads every list (enquiries, projects, rates, quotations, orders, sales, website text and versions) in one ZIP. "With photos" also puts every photo in it: bigger, but enough to rebuild the website after a loss. Do one with photos once a month and keep it safe: it has customer phone numbers.'),
+    h('div', { class: 'box' }, h('h3', {}, 'Backup'), h('p', { style: 'margin:.4rem 0 .8rem' }, 'Downloads every list (enquiries, projects, rates, quotations, orders, payments, expenses, sales, website text and versions) in one ZIP. "With photos" also puts every photo in it: bigger, but enough to rebuild the website after a loss. Do one with photos once a month and keep it safe: it has customer phone numbers.'),
       h('div', { class: 'row' }, A.btn('Download backup', function () { return backup(false); }, 'btn-berry'), A.btn('Download backup with photos', function () { return backup(true); }))),
     A.onSubmit(h('form', { class: 'box' }, h('h3', {}, 'Change password'), h('div', { class: 'fields' }, A.field('New password', p1, { hint: 'At least 8 letters or numbers.' }), A.field('Type it again', p2)), h('div', { class: 'row', style: 'margin-top:.8rem' }, A.submit('Change password'))), async function () {
       if (p1.value.length < 8) throw new Error('Please use at least 8 letters or numbers.');

@@ -554,3 +554,12 @@ html.typing .bar{transform:translateY(110%)}
 .sw-row i.sw-gloss{width:96px;background:linear-gradient(135deg,var(--sw-white) 0 18%,var(--sw-teal) 40% 100%)}
 .qz-result .big-sw{margin:.2rem 0 .4rem}
 @media(max-width:359px){.choices.quiz{grid-template-columns:1fr}}
+/* Track my home: after handover and Refer a friend */
+.track-after{display:grid;gap:1rem}
+.track-warranty,.track-service{padding:1rem;border-radius:12px;background:var(--blush);border:1.5px solid var(--light-rose);display:grid;gap:.6rem}
+.track-warranty h3,.track-service h3{margin:0}
+.track-warranty .btn,.track-service .btn{justify-self:start}
+.track-service textarea{width:100%}
+.track-refer{display:grid;gap:.6rem;justify-items:start}
+.track-refer .upi-id{font-weight:600;color:var(--plum);overflow-wrap:anywhere}
+.track-refer .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}

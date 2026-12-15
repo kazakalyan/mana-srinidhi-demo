@@ -120,6 +120,13 @@ A.add('customers', 'Customers', async function (root) {
         h('tbody', {}, sales.map(function (j) { return h('tr', {}, h('td', {}, A.day(j.job_date)), h('td', {}, j.service || ''), h('td', { class: 'n' }, A.rupees(j.sale)), h('td', { class: 'n' }, A.rupees(j.sale - j.material - j.labour))); })))),
         h('p', { class: 'small' }, 'From the Sales tab. These are matched by the name only, so check they are the same person.')) : null,
       !orders.length && !sales.length ? h('p', { class: 'box' }, 'No work yet. When this customer accepts a quotation, the home appears here.') : null,
+      c.referred_by ? h('p', { class: 'box' }, 'Came through the "Refer a friend" link of ', h('a', { href: '#/customers?' + new URLSearchParams({ q: c.referred_by.ref }) }, c.referred_by.name + ' (' + c.referred_by.ref + ')'), '.') : null,
+      c.referred.length ? h('div', { class: 'box' }, h('h3', {}, 'Sent you ' + c.referred.length + (c.referred.length === 1 ? ' new customer' : ' new customers')),
+        h('ul', { class: 'c-rows' }, c.referred.map(function (r) {
+          return h('li', {}, h('a', { href: '#/customers?' + new URLSearchParams({ q: r.ref }) }, r.name), ' · ' + [r.ref, A.day(r.at), r.service, r.status].filter(Boolean).join(' · '));
+        })),
+        wa ? h('div', { class: 'row', style: 'margin-top:.6rem' }, A.out('Say thank you on WhatsApp', A.wa(c.phone, 'Hello ' + name + ', thank you for recommending ' + COMPANY.name + ' to ' +
+          c.referred.map(function (r) { return r.name; }).join(', ') + '. It means a lot to us. ' + COMPANY.owner), 'btn-plain')) : null) : null,
       h('h2', {}, 'Quotations (' + c.quotations.length + ')'),
       c.quotations.length ? h('ul', { class: 'c-rows' }, c.quotations.map(function (x) {
         return h('li', {}, h('a', { href: '#/quotes?open=' + x.grp }, A.qref(x)), ' · ', h('span', { class: 'pill' + (x.status === 'Accepted' ? ' done' : x.status === 'Sent' ? ' sent' : '') }, x.status), ' · ' + A.rupees(x.total) + ' · ' + A.day(x.quote_date));

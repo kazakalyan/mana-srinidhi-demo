@@ -82,7 +82,8 @@ A.add('enquiries', 'Enquiries', async function (root) {
     var where = [r.property_city && 'Home in ' + r.property_city, r.residence && r.residence !== 'IN' && 'lives in ' + countryName(r.residence)].filter(Boolean).join(', ');
     return h('article', { class: 'box' + (late || (r.follow_up === today && r.status !== 'Won' && r.status !== 'Lost') ? ' hot' : '') },
       h('div', { class: 'row spread' }, h('h3', {}, r.name, ' ', h('span', { class: 'quiet ref-no' }, r.ref)), h('span', { class: 'pill' + (r.status === 'New' ? ' on' : '') }, r.status)),
-      h('p', { class: 'quiet' }, [A.day(r.created_at), r.service, r.source_page && (/^Added by owner/.test(r.source_page) ? r.source_page : 'page ' + r.source_page), r.lang === 'te' && 'Telugu'].filter(Boolean).join(' · ')),
+      r.referrer ? h('p', { class: 'won' }, 'Referred by ', h('a', { href: '#/customers?' + new URLSearchParams({ q: r.referrer.ref }) }, r.referrer.name + ' (' + r.referrer.ref + ')')) : null,
+      h('p', { class: 'quiet' }, [A.day(r.created_at), r.service, r.source_page && (/^(Added by owner|Service request)/.test(r.source_page) ? r.source_page : 'page ' + r.source_page), r.lang === 'te' && 'Telugu'].filter(Boolean).join(' · ')),
       h('p', {}, contactLine(r)),
       r.phone_review && h('p', { class: 'visit' }, 'Please check this number: it is not in the usual form.'),
       where && h('p', {}, where), theirTime(r) && h('p', { class: 'quiet' }, theirTime(r)),

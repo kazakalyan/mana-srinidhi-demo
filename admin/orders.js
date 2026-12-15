@@ -35,6 +35,77 @@ A.add('orders', 'Orders', async function (root) {
       h('p', { class: 'words' }, 'This is a receipt for a payment received. It is not a tax invoice.'));
     var old = document.title; document.title = 'Receipt ' + A.rno(p.id) + ' ' + (o.name || ''); window.print(); document.title = old;
   }
+  // ---- Site expenses: what each home cost, with a photo of each bill, and the real profit
+  var KINDS = ['Material', 'Labour', 'Transport', 'Other'];
+  function expenses(o) {
+    var spent = o.expenses.reduce(function (s, x) { return s + Number(x.amount); }, 0), profit = Number(o.value) - spent;
+    function by(k) { return o.expenses.filter(function (x) { return x.kind === k; }).reduce(function (s, x) { return s + Number(x.amount); }, 0); }
+    var dt = A.input(A.today(), { type: 'date' }), kd = A.pick(KINDS, 'Material'), wh = A.input('', { maxlength: 120, placeholder: 'For example: Plywood 18 mm, 10 sheets' }),
+      am = A.input('', { inputmode: 'decimal' }), to = A.input('', { maxlength: 80, placeholder: 'Shop or person' }), file = h('input', { type: 'file', accept: 'image/*' });
+    function tile(n, label, hot) { return h('div', { class: 'd-tile' + (hot ? ' hot' : '') }, h('b', {}, n), h('span', {}, label)); }
+    return h('details', { class: 'box' }, h('summary', {}, 'Expenses and profit: spent ' + A.rupees(spent) + ', profit ' + A.rupees(profit)),
+      h('div', { class: 'd-tiles' }, tile(A.rupees(by('Material')), 'Material'), tile(A.rupees(by('Labour')), 'Labour'), tile(A.rupees(by('Transport') + by('Other')), 'Transport and other'),
+        tile(A.rupees(spent), 'Spent so far'), tile(A.rupees(profit), 'Profit' + (Number(o.value) ? ' (' + Math.round(profit * 100 / Number(o.value)) + '%)' : ''), profit < 0)),
+      h('p', { class: 'small' }, 'Only you see this. The job in Sales takes these costs, so your monthly profit there is the real one.'),
+      A.onSubmit(h('form', { class: 'box' }, h('h4', {}, 'Add an expense'), h('div', { class: 'fields', style: 'margin:0' }, A.field('Date', dt), A.field('Kind', kd), A.field('What', wh, { wide: true }),
+          A.field('Amount ₹', am), A.field('Paid to (optional)', to), A.field('Photo of the bill (optional)', file, { wide: true, hint: 'Take a photo with the camera or pick one. Bills are shown only in this app, never on the website.' })),
+        h('div', { class: 'row', style: 'margin-top:.6rem' }, A.submit('Add expense', 'btn-berry'))), async function () {
+        if (!wh.value.trim()) { wh.focus(); throw new Error('Please write what it was for.'); }
+        var v = money(am.value); if (v === null) { am.focus(); throw new Error('Please type the amount.'); }
+        var ph = file.files[0] ? await A.upload(file.files[0], 'bills/' + o.id + '/' + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2))) : null;
+        await A.db(A.sb.from('order_expenses').insert({ order_id: o.id, spent_on: dt.value || A.today(), kind: kd.value, what: wh.value.trim(), amount: v, paid_to: to.value.trim() || null,
+          photo: ph && ph.path, width: ph && ph.width, height: ph && ph.height }));
+        A.say('Expense added'); await load();
+      }),
+      o.expenses.length ? h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Date'), h('th', {}, 'What'), h('th', { class: 'n' }, 'Amount'), h('th', {}, 'Bill'), h('th', {}))),
+        h('tbody', {}, o.expenses.map(function (x) {
+          return h('tr', {}, h('td', {}, A.day(x.spent_on)), h('td', {}, h('strong', {}, x.what), h('div', { class: 'small' }, [x.kind, x.paid_to].filter(Boolean).join(' · '))),
+            h('td', { class: 'n' }, A.rupees(x.amount)),
+            h('td', {}, x.photo ? h('a', { href: A.photo(x.photo), target: '_blank', rel: 'noopener' }, h('img', { class: 'thumb', src: A.photo(x.photo, true), alt: 'Bill: ' + x.what })) : '-'),
+            h('td', {}, A.btn('Delete', async function () {
+              if (!confirm('Delete this expense' + (x.photo ? ' and its bill photo' : '') + '?')) return;
+              await A.db(A.sb.from('order_expenses').delete().eq('id', x.id)); if (x.photo) await A.removePhotos([x.photo]); A.say('Deleted'); await load();
+            }, 'btn-plain')));
+        })))) : h('p', { class: 'quiet' }, 'No expenses yet.'));
+  }
+
+  // ---- Warranty card at handover: the owner's own months and words, printed or sent
+  function warrantyEnd(o) {
+    if (!o.warranty_months || !o.stage_at) return null;
+    var d = new Date(new Date(o.stage_at).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }) + 'T00:00:00+05:30'); d.setMonth(d.getMonth() + o.warranty_months);
+    return d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  }
+  function warrantyText(o) {
+    return ['Warranty card from MANA SRINIDHI INFRA INTERIORS', 'For: ' + (o.name || '') + (o.ref ? ' (' + o.ref + ')' : ''), 'Work: ' + (o.service || 'Interiors') + (o.property_city ? ', ' + o.property_city : ''),
+      'Handed over: ' + A.day(o.stage_at), 'Warranty: ' + o.warranty_months + ' months, until ' + A.day(warrantyEnd(o)), o.warranty_note ? 'Covers: ' + o.warranty_note : null,
+      o.ref ? 'To ask for a service visit: ' + trackLink(o) : null, '', (links.owner_name || 'Vunnam Mahendra') + ', ' + (links.phone || '+91 83744 36496')].filter(function (x) { return x !== null; }).join('\n');
+  }
+  function printWarranty(o) {
+    var pr = document.getElementById('print');
+    pr.replaceChildren(h('div', { class: 'q-head' }, h('div', {}, h('img', { src: '../assets/img/logo-full.webp', alt: 'MANA SRINIDHI INFRA INTERIORS', class: 'q-logo' }),
+        links.owner_name || 'Vunnam Mahendra', h('br'), links.phone || '+91 83744 36496', h('br'), links.email || 'umahendra1993@gmail.com'),
+        h('div', {}, h('h1', {}, 'Warranty card'), o.ref || A.oref(o.id), h('br'), 'Handed over ' + A.day(o.stage_at))),
+      h('p', {}, 'For ', h('strong', {}, o.name || ''), o.property_city ? ', ' + o.property_city : '', '.'),
+      h('table', { style: 'margin-top:5mm' }, h('tbody', {}, [['Work', o.service || 'Interiors'], ['Warranty', o.warranty_months + ' months, until ' + A.day(warrantyEnd(o))], ['Covers', o.warranty_note || '']]
+        .map(function (x) { return h('tr', {}, h('th', {}, x[0]), h('td', {}, x[1])); }))),
+      o.items && o.items.length ? h('div', {}, h('h3', {}, 'What was done'), h('ul', {}, o.items.map(function (i) { return h('li', {}, i.name + ' · ' + i.qty + ' ' + i.unit); }))) : null,
+      h('p', { class: 'words' }, 'For a service visit, call ' + (links.phone || '+91 83744 36496') + (o.ref ? ', or open Track my home on our website with your reference ' + o.ref + '.' : '.')));
+    var old = document.title; document.title = 'Warranty card ' + (o.ref || A.oref(o.id)) + ' ' + (o.name || ''); window.print(); document.title = old;
+  }
+  function warranty(o) {
+    var mo = A.input(o.warranty_months || '', { inputmode: 'numeric', maxlength: 3 }), nt = A.area(o.warranty_note || '', { maxlength: 600, rows: 2, placeholder: 'In your own words, for example what parts and what kind of faults' });
+    var d = A.phone(o.phone_e164 || o.phone), set = o.warranty_months && o.stage_at;
+    return h('details', { class: 'box', open: !set }, h('summary', {}, set ? 'Warranty: ' + o.warranty_months + ' months, until ' + A.day(warrantyEnd(o)) : 'Warranty card (not set yet)'),
+      h('div', { class: 'fields', style: 'margin:0' }, A.field('Warranty in months', mo, { hint: 'Your own warranty. The card shows the end date from the handover date.' }), A.field('What it covers', nt, { wide: true })),
+      h('div', { class: 'row', style: 'margin-top:.6rem' }, A.btn('Save warranty', async function () {
+        var m = parseInt(mo.value, 10); if (!(m >= 1 && m <= 240)) { mo.focus(); throw new Error('Please type the months, 1 to 240.'); }
+        if (!nt.value.trim()) { nt.focus(); throw new Error('Please write what the warranty covers.'); }
+        await A.db(A.sb.rpc('set_warranty', { p_order: o.id, p_months: m, p_note: nt.value.trim() })); A.say('Warranty saved. The customer sees it on Track my home.'); await load();
+      }, 'btn-berry'),
+        set ? A.btn('Print warranty card', function () { printWarranty(o); }, 'btn-plain') : null,
+        set && d ? A.out('Send warranty on WhatsApp', A.wa(o.phone_e164 || o.phone, warrantyText(o)), 'btn-plain') : null,
+        set && !d && o.email ? A.out('Send warranty by email', 'mailto:' + o.email + '?subject=' + encodeURIComponent('Your warranty card') + '&body=' + encodeURIComponent(warrantyText(o)), 'btn-plain') : null));
+  }
   function money(v) { var x = A.num(v); if (x === null || !(x >= 0 && x < 1e9)) throw new Error('Amounts must be numbers.'); return x; }
 
   function news(o) {
@@ -106,7 +177,7 @@ A.add('orders', 'Orders', async function (root) {
       late && h('div', { class: 'row', style: 'margin-top:.6rem' },
         d ? A.out('Ask for a review on WhatsApp', A.wa(o.phone_e164 || o.phone, reviewAsk(o))) : o.email && A.out('Ask for a review by email', 'mailto:' + o.email + '?subject=' + encodeURIComponent('How was your ' + (o.service || 'home') + '?') + '&body=' + encodeURIComponent(reviewAsk(o)))),
       !o.ref && h('p', { class: 'visit' }, 'This order was made without an enquiry, so it has no reference to track. Make quotations from an enquiry to use tracking.'),
-      news(o), pays(o));
+      news(o), pays(o), expenses(o), o.done ? warranty(o) : null);
   }
 
   function draw() {

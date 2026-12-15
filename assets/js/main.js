@@ -70,6 +70,10 @@
 
   /* ---------- English / Telugu ---------- */
   var lang = load('localStorage', 'lang') === 'te' ? 'te' : 'en';
+  // A customer's "Refer a friend" link ends in ?by=R-XXXXXX. This phone remembers it for 60 days and sends it with the enquiry.
+  var byCode = (new URLSearchParams(location.search).get('by') || '').toUpperCase();
+  if (/^R-[2-9A-HJ-NP-Z]{6}$/.test(byCode)) save('localStorage', 'ref_by', byCode + '|' + Date.now());
+  function referredBy() { var v = String(load('localStorage', 'ref_by') || '').split('|'); return /^R-/.test(v[0]) && Date.now() - Number(v[1]) < 60 * 864e5 ? v[0] : null; }
   var later = [];
   var labels = all('[data-t]').map(function (el) {
     var key = el.dataset.t, live = key + '_live';
@@ -303,7 +307,7 @@
         key: key, name: name.value.trim(), reply_by: by, phone: by === 'email' || !got ? null : got.e164, phone_country: by === 'email' || !got ? null : got.country,
         email: by === 'email' ? email.value.trim() : null, city: city.value.trim(), service: $('#f-service').value || null, residence: $('#f-res').value || null,
         timezone: zone || null, project_ref: project, message: $('#f-msg').value.trim() || null, visit_on: $('#f-visit').value || null,
-        lang: lang, source_page: location.pathname.slice(0, 80), notice_version: form.dataset.notice
+        lang: lang, source_page: location.pathname.slice(0, 80), notice_version: form.dataset.notice, referred_by: referredBy()
       };
       btn.disabled = true; btn.setAttribute('aria-busy', 'true');
       var note = h('div', { class: 'sent', role: 'status', tabindex: '-1' }, msg('x_busy'));

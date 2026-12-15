@@ -1,6 +1,7 @@
 /* Track my home: with the reference and the last 4 digits of the phone (or the email),
    the customer sees the stage of the work, the owner's photos and news, and the payments.
-   Before the work starts they see their quotation and can accept it here. They can pay by UPI and print a receipt for each payment. */
+   Before the work starts they see their quotation and can accept it here. They can pay by UPI and print a receipt for each payment.
+   After handover: warranty card and service requests. Every customer gets a "Refer a friend" link. */
 (function () {
   'use strict';
   var M = window.MANA, $ = function (s) { return document.querySelector(s); };
@@ -122,6 +123,56 @@
       q.late ? M.h('p', { class: 'wait' }, M.msg('x_tr_q_late', day(q.valid_until))) : form,
       M.h('a', { class: 'btn', href: M.link(M.msg('m_q_change', label)), target: '_blank', rel: 'noopener' }, M.svg('i-wa'), M.h('span', {}, M.msg('x_tr_q_change'))));
   }
+  // After handover: the warranty, a printable card, and a "something needs looking at" form
+  function until(o) { var d = new Date(o.stage_at || o.since); d.setMonth(d.getMonth() + Number(o.warranty_months)); return d.toISOString(); }
+  function card(o) {
+    var en = function (d) { return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }); };
+    var r = document.getElementById('receipt') || document.body.appendChild(M.h('div', { id: 'receipt' }));
+    r.replaceChildren(M.h('div', { class: 'rc-head' }, M.h('div', {}, M.h('img', { src: '../assets/img/logo-full.webp', alt: 'MANA SRINIDHI INFRA INTERIORS', width: 220, height: 77 }),
+        M.h('p', {}, 'MANA SRINIDHI INFRA INTERIORS, Hyderabad')), M.h('div', {}, M.h('h1', {}, 'Warranty card'), M.h('p', {}, 'Reference ' + got.ref))),
+      M.h('p', {}, 'For ', M.h('strong', {}, o.full_name || got.name), got.service ? ', ' + got.service : '', '.'),
+      M.h('table', {}, M.h('tbody', {}, [['Handed over', en(o.stage_at || o.since)], ['Warranty', o.warranty_months + ' months'], ['Valid until', en(until(o))],
+        ['Covers', o.warranty_note || 'As agreed in your quotation.']].map(function (x) { return M.h('tr', {}, M.h('th', {}, x[0]), M.h('td', {}, x[1])); }))),
+      o.items.length ? M.h('h2', {}, 'Work done') : null,
+      o.items.length ? M.h('ul', {}, o.items.map(function (i) { return M.h('li', {}, i.name + (i.qty ? ' (' + i.qty + ' ' + (i.unit || '') + ')' : '')); })) : null,
+      M.h('p', { class: 'small' }, 'For service, open Track my home with your reference and tap "Ask for a service visit", or call or WhatsApp us. Keep this card with your home papers.'));
+    document.documentElement.classList.add('printing');
+    var old = document.title; document.title = 'Warranty card ' + got.ref;
+    window.print(); document.title = old;
+    setTimeout(function () { document.documentElement.classList.remove('printing'); }, 500);
+  }
+  function after(o) {
+    var w = o.warranty_months ? M.h('div', { class: 'track-warranty' }, M.h('h3', {}, M.msg('x_tr_w_h')),
+      M.h('p', {}, M.msg('x_tr_w_len', String(o.warranty_months)), ' ', M.msg('x_tr_w_until', day(until(o)))), o.warranty_note ? M.h('p', {}, o.warranty_note) : null,
+      M.h('button', { type: 'button', class: 'btn', onclick: function () { card(o); } }, M.msg('x_tr_w_print'))) : null;
+    var msg = M.h('textarea', { id: 't-smsg', rows: 3, maxlength: 800, 'aria-describedby': 'e-service' }), when = M.h('input', { id: 't-sday', type: 'date' }),
+      err = M.h('p', { class: 'err', id: 'e-service', role: 'alert' });
+    var f = M.h('form', { class: 'track-service', novalidate: true }, M.h('h3', {}, M.msg('x_tr_s_h')), M.h('p', {}, M.msg('x_tr_s_p')),
+      M.h('div', { class: 'field' }, M.h('label', { for: 't-smsg' }, M.msg('x_tr_s_what')), msg),
+      M.h('div', { class: 'field' }, M.h('label', { for: 't-sday' }, M.msg('x_tr_s_day')), when), err,
+      M.h('button', { type: 'submit', class: 'btn btn-berry' }, M.msg('x_tr_s_btn')));
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); err.textContent = '';
+      if (msg.value.trim().length < 3) { err.textContent = M.msg('x_tr_s_e'); msg.focus(); return; }
+      var b = f.querySelector('[type=submit]'); b.disabled = true;
+      M.call('POST', 'rpc/customer_service_request', { p_ref: got.ref, p_check: lastCheck, p_message: msg.value.trim(), p_day: when.value || null }).then(function (res) {
+        if (!res || !res.ref) { err.textContent = M.msg('x_tr_q_err'); return; }
+        f.replaceChildren(M.h('h3', {}, M.msg('x_tr_s_h')), M.h('p', { class: 'wait', role: 'status' }, M.msg('x_tr_s_done', res.ref)));
+      }, function (x) { err.textContent = /Too many/.test(x.detail || x.message || '') ? M.msg('x_tr_s_many') : M.msg('x_tr_q_err'); }).then(function () { b.disabled = false; });
+    });
+    return M.h('section', { class: 'card track-after' }, M.h('h2', {}, M.msg('x_tr_a_h')), w, f);
+  }
+  // "Refer a friend": the customer's own link; a new enquiry through it shows the owner who sent them. No reward is promised.
+  function refer(o) {
+    if (!o.share_code) return null;
+    var url = new URL('../?by=' + o.share_code, location.href).href, said = M.h('span', { class: 'small', role: 'status' });
+    return M.h('section', { class: 'card track-refer' }, M.h('h2', {}, M.msg('x_tr_r_h')), M.h('p', {}, M.msg('x_tr_r_p')),
+      M.h('p', { class: 'upi-id' }, url),
+      M.h('div', { class: 'row' }, M.h('a', { class: 'btn', href: 'https://wa.me/?text=' + encodeURIComponent(M.msg('m_refer', url)), target: '_blank', rel: 'noopener' }, M.svg('i-wa'), M.h('span', {}, M.msg('x_tr_r_wa'))),
+        M.h('button', { type: 'button', class: 'linkish', onclick: function () {
+          (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { said.textContent = M.msg('x_tr_upi_copied'); }, function () { said.textContent = ''; });
+        } }, M.msg('x_tr_r_copy')), said));
+  }
   function news(o) {
     return M.h('section', { class: 'card track-news' }, M.h('h2', {}, M.msg('x_tr_news')),
       o.updates.length ? M.h('ol', {}, o.updates.map(function (u) {
@@ -139,7 +190,8 @@
       done && o ? M.h('p', { class: 'wait', role: 'status' }, M.msg('x_tr_q_done', done)) : null,
       o ? M.h('p', {}, M.msg('x_tr_since', day(o.since))) : got.quote ? null : M.h('p', { class: 'wait' }, waitText(got.enquiry_stage)),
       o ? stages(o) : null, ask()),
-      !o && got.quote ? quote(got.quote) : null, o ? news(o) : null, o ? payments(o) : null].filter(Boolean));   // empty parts left out, never printed as "null"
+      !o && got.quote ? quote(got.quote) : null, o ? news(o) : null, o ? payments(o) : null,
+      o && (o.stage === 'Handed over' || o.stage === 'Finishing') ? after(o) : null, o ? refer(o) : null].filter(Boolean));   // empty parts left out, never printed as "null"
     out.querySelector('h2').setAttribute('tabindex', '-1');
   }
   function say(text) { $('#e-track').textContent = text; }
