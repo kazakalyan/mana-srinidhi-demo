@@ -98,7 +98,7 @@ A.add('enquiries', 'Enquiries', async function (root) {
       r.phone_review && h('p', { class: 'visit' }, 'Please check this number: it is not in the usual form.'),
       where && h('p', {}, where), theirTime(r) && h('p', { class: 'quiet' }, theirTime(r)),
       r.project_ref && h('p', {}, 'Looked at ', h('a', { href: '../projects/#' + r.project_ref, target: '_blank', rel: 'noopener' }, 'project ' + r.project_ref)),
-      r.visit_on && h('p', { class: 'visit' }, 'Asked for a site visit on ' + A.day(r.visit_on) + '. Not confirmed yet: call to agree a time.'),
+      r.visit_on && h('p', { class: 'visit' }, r.visit_time ? 'Booked a site visit on the website: ' + A.day(r.visit_on) + ' at ' + r.visit_time + '. Call to confirm it.' : 'Asked for a site visit on ' + A.day(r.visit_on) + '. Not confirmed yet: call to agree a time.'),
       late && h('p', { class: 'visit' }, 'Follow-up was due on ' + A.day(r.follow_up) + '.'),
       r.message && h('p', { class: 'words' }, r.message),
       r.quote && h('p', {}, 'Quotation ' + A.qref(r.quote) + ': ' + r.quote.status + ', ' + A.rupees(r.quote.total)),

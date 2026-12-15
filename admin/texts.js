@@ -489,8 +489,8 @@ window.MANA_ADMIN = {
 },
 {
 "k": "pv_collect_p",
-"en": "When you send the enquiry form, you give us your name, the area of your home, how you want us to reply, and a phone number or email. You can also add the country you live in, a day for a visit and a message. We also note the page you sent it from and which version of this notice you saw. A review has your name, star rating and words.",
-"te": "మీరు ఎంక్వయిరీ ఫారం పంపినప్పుడు మీ పేరు, మీ ఇల్లు ఉన్న ప్రాంతం, మేము ఎలా జవాబు ఇవ్వాలి, ఫోన్ నంబర్ లేదా ఈమెయిల్ మాకు వస్తాయి. మీరు ఉంటున్న దేశం, ఇంటికి రావలసిన రోజు, మెసేజ్ కూడా రాయవచ్చు. ఫారం ఏ పేజీ నుంచి పంపారో, ఈ నోటీసు ఏ వెర్షన్ చూశారో కూడా నోట్ చేస్తాం. రివ్యూలో మీ పేరు, స్టార్ రేటింగ్, మీ మాటలు ఉంటాయి.",
+"en": "When you send the enquiry form, you give us your name, the area of your home, how you want us to reply, and a phone number or email. You can also add the country you live in, a day and time for a visit and a message. We also note the page you sent it from and which version of this notice you saw. A review has your name, star rating and words.",
+"te": "మీరు ఎంక్వయిరీ ఫారం పంపినప్పుడు మీ పేరు, మీ ఇల్లు ఉన్న ప్రాంతం, మేము ఎలా జవాబు ఇవ్వాలి, ఫోన్ నంబర్ లేదా ఈమెయిల్ మాకు వస్తాయి. మీరు ఉంటున్న దేశం, ఇంటికి రావలసిన రోజు, సమయం, మెసేజ్ కూడా రాయవచ్చు. ఫారం ఏ పేజీ నుంచి పంపారో, ఈ నోటీసు ఏ వెర్షన్ చూశారో కూడా నోట్ చేస్తాం. రివ్యూలో మీ పేరు, స్టార్ రేటింగ్, మీ మాటలు ఉంటాయి.",
 "g": "Privacy and terms"
 },
 {
@@ -1226,6 +1226,24 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "f_slot",
+"en": "Book a time for a free site visit (you can skip this)",
+"te": "ఉచితంగా ఇంటికి రావడానికి సమయం బుక్ చేయండి (వదిలేయవచ్చు)",
+"g": "Everything else"
+},
+{
+"k": "f_slot_h",
+"en": "We will call you to confirm before we come.",
+"te": "వచ్చే ముందు మీకు ఫోన్ చేసి ఖరారు చేస్తాం.",
+"g": "Everything else"
+},
+{
+"k": "f_slot_clear",
+"en": "Clear my choice",
+"te": "నా ఎంపిక తీసివేయి",
+"g": "Everything else"
+},
+{
 "k": "f_more",
 "en": "More details (you can skip this)",
 "te": "ఇంకా వివరాలు (వదిలేయవచ్చు)",
@@ -1445,6 +1463,12 @@ window.MANA_ADMIN = {
 "k": "n_track",
 "en": "Track my home",
 "te": "నా ఇంటి పని స్థితి",
+"g": "Everything else"
+},
+{
+"k": "n_areas",
+"en": "Areas we serve",
+"te": "మేము వచ్చే ప్రాంతాలు",
 "g": "Everything else"
 },
 {
@@ -2219,6 +2243,150 @@ window.MANA_ADMIN = {
 "k": "id_enq",
 "en": "Have a question? Ask us",
 "te": "ఏదైనా సందేహమా? మమ్మల్ని అడగండి",
+"g": "Everything else"
+},
+{
+"k": "ar_emi",
+"en": "EMI calculator",
+"te": "EMI కాలిక్యులేటర్",
+"g": "Everything else"
+},
+{
+"k": "ar_kukatpally",
+"en": "Kukatpally",
+"te": "కూకట్‌పల్లి",
+"g": "Everything else"
+},
+{
+"k": "ar_h",
+"en": "Home interiors in",
+"te": "ఇంటీరియర్స్:",
+"g": "Everything else"
+},
+{
+"k": "ar_hyd",
+"en": ", Hyderabad",
+"te": ", హైదరాబాద్",
+"g": "Everything else"
+},
+{
+"k": "ar_p",
+"en": "False ceilings, modular kitchens, wardrobes and more. We visit your home, measure, and give you a written quote before work starts.",
+"te": "ఫాల్స్ సీలింగ్, మాడ్యులర్ కిచెన్, వార్డ్‌రోబ్స్ ఇంకా మరెన్నో. మీ ఇంటికి వచ్చి కొలతలు తీసుకుని, పని మొదలయ్యే ముందే రాతపూర్వక కొటేషన్ ఇస్తాం.",
+"g": "Everything else"
+},
+{
+"k": "ar_sample",
+"en": "These areas are a sample list. The owner confirms the areas he works in before the website goes live.",
+"te": "ఈ ప్రాంతాలు నమూనా జాబితా మాత్రమే. వెబ్‌సైట్ లైవ్ అయ్యే ముందు ఓనర్ తను పని చేసే ప్రాంతాలను నిర్ధారిస్తారు.",
+"g": "Everything else"
+},
+{
+"k": "ar_work",
+"en": "Our work in",
+"te": "మా పనులు:",
+"g": "Everything else"
+},
+{
+"k": "ar_none",
+"en": "No finished projects from this area are on the website yet.",
+"te": "ఈ ప్రాంతంలో పూర్తయిన ప్రాజెక్టులు ఇంకా వెబ్‌సైట్‌లో లేవు.",
+"g": "Everything else"
+},
+{
+"k": "ar_all",
+"en": "See all our projects",
+"te": "మా అన్ని ప్రాజెక్టులు చూడండి",
+"g": "Everything else"
+},
+{
+"k": "ar_svc",
+"en": "What we do",
+"te": "మేము చేసే పనులు",
+"g": "Everything else"
+},
+{
+"k": "ar_plan",
+"en": "Plan your budget",
+"te": "మీ బడ్జెట్ ప్లాన్ చేసుకోండి",
+"g": "Everything else"
+},
+{
+"k": "ar_enq",
+"en": "Ask for a free home visit",
+"te": "ఉచితంగా ఇంటికి రమ్మని అడగండి",
+"g": "Everything else"
+},
+{
+"k": "ar_other",
+"en": "Other areas we serve",
+"te": "మేము వచ్చే ఇతర ప్రాంతాలు",
+"g": "Everything else"
+},
+{
+"k": "ar_miyapur",
+"en": "Miyapur",
+"te": "మియాపూర్",
+"g": "Everything else"
+},
+{
+"k": "ar_kondapur",
+"en": "Kondapur",
+"te": "కొండాపూర్",
+"g": "Everything else"
+},
+{
+"k": "ar_gachibowli",
+"en": "Gachibowli",
+"te": "గచ్చిబౌలి",
+"g": "Everything else"
+},
+{
+"k": "ar_manikonda",
+"en": "Manikonda",
+"te": "మణికొండ",
+"g": "Everything else"
+},
+{
+"k": "ar_banjara-hills",
+"en": "Banjara Hills",
+"te": "బంజారా హిల్స్",
+"g": "Everything else"
+},
+{
+"k": "ar_lb-nagar",
+"en": "LB Nagar",
+"te": "ఎల్‌బీ నగర్",
+"g": "Everything else"
+},
+{
+"k": "ar_secunderabad",
+"en": "Secunderabad",
+"te": "సికింద్రాబాద్",
+"g": "Everything else"
+},
+{
+"k": "ar_list",
+"en": "All areas",
+"te": "అన్ని ప్రాంతాలు",
+"g": "Everything else"
+},
+{
+"k": "ar_list_h",
+"en": "Areas we serve",
+"te": "మేము వచ్చే ప్రాంతాలు",
+"g": "Everything else"
+},
+{
+"k": "ar_list_h_p",
+"en": "Home interiors across Hyderabad. Pick your area to see our work there.",
+"te": "హైదరాబాద్ అంతటా ఇంటీరియర్స్. మీ ప్రాంతం ఎంచుకుని అక్కడ మా పనులు చూడండి.",
+"g": "Everything else"
+},
+{
+"k": "ar_missing",
+"en": "Your area is not on the list? Ask us: we may still come.",
+"te": "మీ ప్రాంతం జాబితాలో లేదా? అడగండి: అయినా రావచ్చు.",
 "g": "Everything else"
 },
 {
@@ -3035,6 +3203,24 @@ window.MANA_ADMIN = {
 "k": "x_next",
 "en": "Next",
 "te": "తర్వాతది",
+"g": "Everything else"
+},
+{
+"k": "e_slot_taken",
+"en": "Sorry, that time was just booked by someone else. Please pick another time.",
+"te": "క్షమించండి, ఆ సమయం ఇప్పుడే వేరొకరు బుక్ చేశారు. దయచేసి వేరే సమయం ఎంచుకోండి.",
+"g": "Everything else"
+},
+{
+"k": "x_slot_at",
+"en": "Site visit: {x}",
+"te": "ఇంటికి రావలసిన సమయం: {x}",
+"g": "Everything else"
+},
+{
+"k": "x_slot_pick",
+"en": "Times free on this day:",
+"te": "ఈ రోజు ఖాళీగా ఉన్న సమయాలు:",
 "g": "Everything else"
 },
 {

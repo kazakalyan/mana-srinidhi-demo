@@ -5,7 +5,7 @@ A.add('todo', 'To do', async function (root) {
   var h = A.h, today = A.today();
   var OPEN = ['New', 'Contacted', 'Qualified', 'Appointment requested', 'Appointment confirmed', 'Measured', 'Quote sent', 'Negotiating'];
   var r = await Promise.all([
-    A.db(A.sb.from('enquiries').select('id,ref,name,phone_e164,phone,email,service,status,follow_up,visit_on,created_at,source_page,junk')
+    A.db(A.sb.from('enquiries').select('id,ref,name,phone_e164,phone,email,service,status,follow_up,visit_on,visit_time,created_at,source_page,junk')
       .in('status', OPEN).order('created_at', { ascending: false }).limit(3000)),
     A.db(A.sb.from('quotations').select('id,grp,revision,status,customer,phone,email,total,quote_date,valid_until,sent_at,enquiry_id')
       .in('status', ['Draft', 'Sent', 'Revision requested'])),
@@ -26,7 +26,7 @@ A.add('todo', 'To do', async function (root) {
     var service = /^Service request/.test(e.source_page || '');
     if (e.status === 'New') add(plus(e.created_at, service ? 2 : 1), service ? 'Service' : 'Enquiry', service ? 'Service request: call and fix a visit' : 'Reply to a new enquiry', who, href, c, [e.service, 'came ' + A.day(e.created_at)].filter(Boolean).join(' · '));
     if (e.follow_up && e.status !== 'New') add(e.follow_up, 'Follow-up', 'Follow up (' + e.status + ')', who, href, c, e.service);
-    if (e.visit_on && ['New', 'Contacted', 'Qualified', 'Appointment requested'].indexOf(e.status) >= 0) add(plus(e.visit_on, -1), 'Visit', 'Confirm the site visit asked for ' + A.day(e.visit_on), who, href, c, e.service);
+    if (e.visit_on && ['New', 'Contacted', 'Qualified', 'Appointment requested'].indexOf(e.status) >= 0) add(plus(e.visit_on, -1), 'Visit', 'Confirm the site visit ' + (e.visit_time ? 'booked for ' + A.day(e.visit_on) + ' at ' + e.visit_time : 'asked for ' + A.day(e.visit_on)), who, href, c, e.service);
   });
   // Quotations: finish drafts, make revisions, ask about sent ones after 3 days, and watch the last date
   quotes.forEach(function (q) {

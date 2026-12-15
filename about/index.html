@@ -70,7 +70,7 @@
           <a href="mailto:umahendra1993@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>umahendra1993@gmail.com</a>
         </div>
       </div>
-      <form id="form" novalidate data-notice="2026-12-15">
+      <form id="form" novalidate data-notice="2026-12-16">
         <p class="proj-chip" id="f-project" hidden><span></span><button type="button" class="chip-x" data-t="f_proj_x">Remove</button></p>
         <div><label for="f-name" data-t="f_name">Your name</label>
           <input id="f-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
@@ -84,6 +84,12 @@
           <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="24" required aria-describedby="e-phone"></div><p class="err" id="e-phone" role="alert"></p></div>
         <div id="g-email" hidden><label for="f-email" data-t="f_email">Email</label>
           <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="e-email"><p class="err" id="e-email" role="alert"></p></div>
+        <fieldset id="g-slot" class="slot-pick" hidden><legend data-t="f_slot">Book a time for a free site visit (you can skip this)</legend>
+          <div class="slot-row" id="slot-days"></div>
+          <div class="choices three" id="slot-times" hidden></div>
+          <p class="err" id="e-slot" role="alert"></p>
+          <p class="small"><span data-t="f_slot_h">We will call you to confirm before we come.</span> <button class="linkish" type="button" id="slot-clear" hidden data-t="f_slot_clear">Clear my choice</button></p>
+        </fieldset>
         <details class="more"><summary data-t="f_more">More details (you can skip this)</summary>
           <div><label for="f-res" data-t="f_res">Which country do you live in?</label>
             <select id="f-res" name="residence"><option value="" data-t="co_0">Choose (you can skip this)</option><option value="IN" data-t="co_IN">India</option><option value="AE" data-t="co_AE">UAE</option><option value="SA" data-t="co_SA">Saudi Arabia</option><option value="QA" data-t="co_QA">Qatar</option><option value="KW" data-t="co_KW">Kuwait</option><option value="OM" data-t="co_OM">Oman</option><option value="BH" data-t="co_BH">Bahrain</option><option value="SG" data-t="co_SG">Singapore</option><option value="MY" data-t="co_MY">Malaysia</option><option value="GB" data-t="co_GB">UK</option><option value="IE" data-t="co_IE">Ireland</option><option value="DE" data-t="co_DE">Germany</option><option value="NL" data-t="co_NL">Netherlands</option><option value="US" data-t="co_US">USA</option><option value="CA" data-t="co_CA">Canada</option><option value="AU" data-t="co_AU">Australia</option><option value="NZ" data-t="co_NZ">New Zealand</option><option value="ZZ" data-t="co_ZZ">Another country</option></select></div>
@@ -106,7 +112,7 @@
 <footer class="footer on-plum">
   <div class="wrap">
     <div><a class="badge" href="../"><img src="../assets/img/logo-full.webp" alt="MANA SRINIDHI INFRA INTERIORS, home" width="638" height="359" loading="lazy"></a>
-      <nav class="foot-nav" aria-label="Footer"><a href="../projects/" data-t="n_projects">Projects</a><a href="../services/" data-t="n_services">Services</a><a href="../estimate/" data-t="n_estimate">Free estimate</a><a href="../ideas/" data-t="n_ideas">Ideas and tips</a><a href="../about/" data-t="n_about">About and contact</a><a href="../reviews/" data-t="n_reviews">Reviews</a><a href="../style-quiz/" data-t="n_style-quiz">Style quiz</a><a href="../home-loans/" data-t="n_home-loans">Home Loans</a><a href="../track/" data-t="n_track">Track my home</a><a href="../privacy/" data-t="n_privacy">Privacy and terms</a></nav></div>
+      <nav class="foot-nav" aria-label="Footer"><a href="../projects/" data-t="n_projects">Projects</a><a href="../services/" data-t="n_services">Services</a><a href="../estimate/" data-t="n_estimate">Free estimate</a><a href="../ideas/" data-t="n_ideas">Ideas and tips</a><a href="../about/" data-t="n_about">About and contact</a><a href="../reviews/" data-t="n_reviews">Reviews</a><a href="../style-quiz/" data-t="n_style-quiz">Style quiz</a><a href="../home-loans/" data-t="n_home-loans">Home Loans</a><a href="../track/" data-t="n_track">Track my home</a><a href="../areas/" data-t="n_areas">Areas we serve</a><a href="../privacy/" data-t="n_privacy">Privacy and terms</a></nav></div>
     <div><h2 data-t="contact">Contact</h2>
           <a href="tel:+918374436496"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-call"/></svg>+91 83744 36496</a>
           <a data-wa href="https://wa.me/918374436496?text=Hello%20MANA%20SRINIDHI%20INFRA%20INTERIORS%2C%20I%20would%20like%20to%20know%20about%20home%20interiors." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>

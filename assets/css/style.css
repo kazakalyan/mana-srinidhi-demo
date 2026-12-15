@@ -584,3 +584,18 @@ fieldset:has(> .choices){container-type:inline-size}
 /* Enquiry form: the box only robots fill in stays off screen; the quick question */
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 #g-check input{max-width:8rem}
+/* Area pages: lists of links shown as chips */
+.chip-list{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:.8rem 0 1.6rem}
+.chip-link{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border:1.5px solid var(--field-line);border-radius:999px;background:var(--white);color:var(--deep-berry);font-weight:600;text-decoration:none}
+.chip-link:hover{border-color:var(--berry);background:var(--blush)}
+.area-body h2{margin-top:2.2rem}
+.area-body .slot{margin-bottom:1.4rem}
+.area-body > h2:first-child,.area-body > .slot + h2{margin-top:0}
+/* Booking a site-visit time on the enquiry form */
+.slot-pick{border:0;padding:0;margin:0;min-width:0}
+.slot-pick legend{font-weight:700;margin-bottom:.4rem}
+.slot-row{display:flex;gap:.5rem;overflow-x:auto;padding:.2rem .1rem .6rem;scroll-snap-type:x proximity}
+.slot-row .choice{flex:none;min-height:48px;padding:.5rem .8rem;white-space:nowrap;scroll-snap-align:start}
+#slot-times{margin-top:.4rem}
+#slot-times.choices{grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr))}
+#slot-times .choice{white-space:nowrap}

@@ -265,6 +265,45 @@
     if (ready) $('#g-check').hidden = false;
     later.push(drawCheck);
     form.addEventListener('focusin', function () { phoneLib(); if (ready && !chkWait) askCheck(); }, { once: true });
+    // Booking a site-visit time: the free times come from the database (the owner sets them in admin > Get more work)
+    var slotBox = $('#g-slot'), slots = null, slotWait = null, visitDiv = $('#f-visit') && $('#f-visit').parentNode;
+    function slotDay() { var r = form.querySelector('input[name=slot_d]:checked'); return r ? r.value : ''; }
+    function slotTime() { var r = form.querySelector('input[name=slot_t]:checked'); return r && slotDay() ? r.value : ''; }
+    function niceDay(d) { return new Date(d + 'T00:00').toLocaleDateString(lang === 'te' ? 'te-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); }
+    function niceTime(t) { var p = t.split(':'), hh = +p[0]; return (hh % 12 || 12) + ':' + p[1] + (hh < 12 ? ' am' : ' pm'); }
+    function drawTimes() {
+      var d = slotDay(), day = slots && (slots.days || []).find(function (x) { return x.d === d; }), tb = $('#slot-times');
+      $('#slot-clear').hidden = !d;
+      if (!day) { tb.hidden = true; tb.replaceChildren(); return; }
+      var keep = (form.querySelector('input[name=slot_t]:checked') || {}).value;
+      tb.replaceChildren.apply(tb, day.t.map(function (t) { return h('label', { class: 'choice' }, h('input', { type: 'radio', name: 'slot_t', value: t, checked: t === keep }), niceTime(t)); }));
+      tb.hidden = false;
+    }
+    function drawSlots() {
+      var on = !!(slots && slots.on && slots.days && slots.days.length);
+      slotBox.hidden = !on;
+      if (visitDiv) visitDiv.hidden = on;   // the free-times picker takes the place of the plain day box
+      if (!on) return;
+      $('#f-visit').value = '';
+      var keep = slotDay(), row = $('#slot-days');
+      row.replaceChildren.apply(row, slots.days.map(function (x) { return h('label', { class: 'choice' }, h('input', { type: 'radio', name: 'slot_d', value: x.d, checked: x.d === keep }), niceDay(x.d)); }));
+      drawTimes();
+    }
+    function loadSlots() {
+      if (!ready || !slotBox) return Promise.resolve();
+      slotWait = call('POST', 'rpc/visit_slots', {}).then(function (r) { slots = r; drawSlots(); }, function () { slots = null; drawSlots(); });
+      return slotWait;
+    }
+    if (slotBox && ready) {
+      $('#slot-days').addEventListener('change', function () { $('#e-slot').textContent = ''; drawTimes(); });
+      $('#slot-clear').addEventListener('click', function () { form.querySelectorAll('input[name=slot_d],input[name=slot_t]').forEach(function (r) { r.checked = false; }); drawTimes(); });
+      if ('IntersectionObserver' in window) {
+        var seen = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { seen.disconnect(); if (!slotWait) loadSlots(); } }, { rootMargin: '400px' });
+        seen.observe(form);
+      }
+      form.addEventListener('focusin', function () { if (!slotWait) loadSlots(); }, { once: true });
+      later.push(function () { if (slots) drawSlots(); });
+    }
     var checkBox = function () { return fail(box, 'e-check', !ready || /^\s*\d{1,3}\s*$/.test(box.value) ? '' : msg('e_check')); };
     box.addEventListener('input', function () { if ($('#e-check').textContent) checkBox(); });
     var got = null;
@@ -314,10 +353,10 @@
     $('#f-project button').addEventListener('click', function () { project = null; $('#f-project').hidden = true; name.focus(); });
 
     function whatsappText() {
-      var service = $('#f-service').value, note = $('#f-msg').value.trim(), visit = $('#f-visit').value;
+      var service = $('#f-service').value, note = $('#f-msg').value.trim(), visit = slotDay() || $('#f-visit').value;
       var lines = [service ? msg('m_service', service) : msg('m_general'), '', 'Name: ' + name.value.trim(), 'Home in: ' + city.value.trim()];
       if (replyBy() === 'email') lines.push('Email: ' + email.value.trim()); else lines.push('Phone: ' + (got ? got.e164 : phone.value.trim()));
-      if (visit) lines.push(msg('x_visit') + ': ' + new Date(visit + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }));
+      if (visit) lines.push(msg('x_visit') + ': ' + new Date(visit + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + (slotTime() ? ', ' + niceTime(slotTime()) : ''));
       if (note) lines.push('Message: ' + note);
       return lines.join('\n');
     }
@@ -329,7 +368,7 @@
       var row = {
         key: key, name: name.value.trim(), reply_by: by, phone: by === 'email' || !got ? null : got.e164, phone_country: by === 'email' || !got ? null : got.country,
         email: by === 'email' ? email.value.trim() : null, city: city.value.trim(), service: $('#f-service').value || null, residence: $('#f-res').value || null,
-        timezone: zone || null, project_ref: project, message: $('#f-msg').value.trim() || null, visit_on: $('#f-visit').value || null,
+        timezone: zone || null, project_ref: project, message: $('#f-msg').value.trim() || null, visit_on: slotDay() || $('#f-visit').value || null, visit_time: slotTime() || null,
         lang: lang, source_page: location.pathname.slice(0, 80), notice_version: form.dataset.notice, referred_by: referredBy(),
         website: $('#f-web').value, check_id: chk ? chk.id : null, check_answer: box.value.trim()
       };
@@ -342,7 +381,7 @@
         if (r && r.error === 'slow') { note.remove(); setTimeout(function () { form.requestSubmit(); }, 1500); return; }
         if (!r || !r.ref) throw new Error('no reference');
         try { sessionStorage.removeItem('enq_key'); } catch (e) {}
-        form.reset(); showReply(); project = null; $('#f-project').hidden = true;
+        form.reset(); showReply(); project = null; $('#f-project').hidden = true; if (slots) loadSlots();
         var parts = (TEXT[lang].x_ref || TEXT.en.x_ref).split('{x}');
         note.replaceChildren(h('p', {}, parts[0], h('strong', { class: 'ref' }, r.ref), parts[1] || ''), h('p', {}, msg('x_by_' + by)));
         askCheck();   // a new question for the next enquiry
@@ -353,6 +392,9 @@
         if (junk && junk[1] === 'phone') { note.remove(); fail(phone, 'e-phone', msg('e_junk_phone')); askCheck(); return phone.focus(); }
         if (junk && junk[1] === 'email') { note.remove(); fail(email, 'e-email', msg('e_junk_email')); askCheck(); return email.focus(); }
         if (junk) { askCheck(); return note.replaceChildren(h('p', {}, msg('e_junk_msg'))); }
+        if (/slot: \w+|bad: visit_time/.test(e.detail || e.message || '')) {   // the time was taken a moment ago: show the free times again
+          note.remove(); return loadSlots().then(function () { $('#e-slot').textContent = msg('e_slot_taken'); var r = form.querySelector('#slot-days input'); if (r) r.focus(); });
+        }
         var bad = /bad: (\w+)/.exec(e.detail || '');
         if (bad && /^(phone|phone_country|contact)$/.test(bad[1]) && by !== 'email') { note.remove(); fail(phone, 'e-phone', msg('e_phone')); return phone.focus(); }
         if (bad && /^(email|contact)$/.test(bad[1])) { note.remove(); fail(email, 'e-email', msg('e_email')); return email.focus(); }

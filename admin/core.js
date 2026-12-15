@@ -230,7 +230,7 @@ window.A = (function () {
     var nav = document.getElementById('tabs'), app = document.getElementById('app');
     nav.hidden = false;
     // Tabs in three groups: daily work first, then the website, then settings
-    var GROUPS = [['Work', ['today', 'todo', 'customers', 'enquiries', 'quotes', 'orders', 'sales']], ['Website', ['projects', 'updates', 'reviews', 'website', 'content', 'rates']], ['Settings', ['account', 'help']]];
+    var GROUPS = [['Work', ['today', 'todo', 'customers', 'enquiries', 'quotes', 'orders', 'sales']], ['Website', ['projects', 'updates', 'reviews', 'website', 'content', 'rates']], ['Grow', ['grow']], ['Settings', ['account', 'help']]];
     var placed = [], items = [];
     GROUPS.forEach(function (g) {
       var ts = g[1].map(function (id) { return A.tabs.find(function (t) { return t.id === id; }); }).filter(Boolean);

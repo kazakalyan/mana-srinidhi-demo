@@ -114,3 +114,17 @@ details .d-tile b{font-size:1.25rem}
 .c-card strong{font-size:1.1rem}
 .c-rows li{padding:.55rem 0;border-bottom:1px solid rgb(138 58 76/.15);line-height:1.6}
 .c-rows a{font-weight:700}
+/* Get more work: tick lists */
+.grow-steps{padding-left:1.4rem}
+.grow-steps li{margin:.5rem 0}
+.grow-steps .small{margin:.1rem 0 0 2rem}
+.grow-set{border:0;padding:0;margin:1rem 0}
+.grow-set legend{font-weight:700;margin-bottom:.3rem}
+.off-days,.booked{padding-left:1.2rem}
+.off-days li,.booked li{margin:.3rem 0}
+.grow-steps .check{align-items:flex-start;font-weight:600}
+.grow-steps .check input{margin-top:.15rem;flex:none}
+.grow-steps{list-style:decimal;padding-left:1.6rem}
+.grow-steps li::marker{font-weight:700;color:var(--deep-berry)}
+details.box h3{margin-top:1.6rem}
+details.box .grow-set + div,details.box .btn-berry{margin-top:.8rem}
