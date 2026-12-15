@@ -1558,8 +1558,8 @@ window.MANA_ADMIN = {
 },
 {
 "k": "ideas_note",
-"en": "Examples from other homes to help you choose, not our own work. Tap a photo to see it large. Credits are on the Privacy page.",
-"te": "మీరు ఎంచుకోవడానికి ఇతర ఇళ్ల ఉదాహరణలు, మా పని కాదు. పెద్దగా చూడడానికి ఫోటో నొక్కండి. క్రెడిట్స్ ప్రైవసీ పేజీలో ఉన్నాయి.",
+"en": "Examples from other homes and buildings in India to help you choose, not our own work. Tap a photo to see it large. Credits are on the Privacy page.",
+"te": "మీరు ఎంచుకోవడానికి భారతదేశంలోని ఇతర ఇళ్లు, భవనాల ఉదాహరణలు, మా పని కాదు. పెద్దగా చూడడానికి ఫోటో నొక్కండి. క్రెడిట్స్ ప్రైవసీ పేజీలో ఉన్నాయి.",
 "g": "Everything else"
 },
 {
