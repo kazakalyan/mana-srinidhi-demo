@@ -91,6 +91,9 @@ button.tile.on{border:2px solid var(--berry);background:var(--white)}
 .d-tile.hot{background:var(--plum);color:var(--white);border-color:var(--plum)}
 .d-tile.hot small{color:var(--light-rose)}
 .d-tile:hover{border-color:var(--berry)}
+details .d-tiles{grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr))}
+details .d-tile{min-height:0}
+details .d-tile b{font-size:1.25rem}
 .d-calls,.d-homes{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
 .d-call{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem 0;border-top:1px solid rgb(138 58 76/.15)}
 .d-call>div:first-child{display:grid}
