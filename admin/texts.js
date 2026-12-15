@@ -1382,6 +1382,12 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "n_track",
+"en": "Track my home",
+"te": "నా ఇంటి పని స్థితి",
+"g": "Everything else"
+},
+{
 "k": "n_ideas",
 "en": "Ideas and tips",
 "te": "ఐడియాలు, సూచనలు",
@@ -1796,6 +1802,84 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "x_st_0",
+"en": "Design approved",
+"te": "డిజైన్ ఓకే అయింది",
+"g": "Everything else"
+},
+{
+"k": "x_st_1",
+"en": "Materials ordered",
+"te": "మెటీరియల్స్ ఆర్డర్ చేశాం",
+"g": "Everything else"
+},
+{
+"k": "x_st_2",
+"en": "Being made",
+"te": "తయారవుతోంది",
+"g": "Everything else"
+},
+{
+"k": "x_st_3",
+"en": "Fitting at your home",
+"te": "మీ ఇంట్లో ఫిట్టింగ్",
+"g": "Everything else"
+},
+{
+"k": "x_st_4",
+"en": "Finishing touches",
+"te": "చివరి పనులు",
+"g": "Everything else"
+},
+{
+"k": "x_st_5",
+"en": "Handed over",
+"te": "అప్పగించాం",
+"g": "Everything else"
+},
+{
+"k": "tr_h",
+"en": "Track my home",
+"te": "నా ఇంటి పని స్థితి",
+"g": "Everything else"
+},
+{
+"k": "tr_h_p",
+"en": "See how the work on your home is going: the stage, the latest photos and your payments.",
+"te": "మీ ఇంటి పని ఎలా జరుగుతోందో చూడండి: దశ, తాజా ఫోటోలు, మీ చెల్లింపులు.",
+"g": "Everything else"
+},
+{
+"k": "tr_ref",
+"en": "Your reference",
+"te": "మీ రిఫరెన్స్ నంబర్",
+"g": "Everything else"
+},
+{
+"k": "tr_ref_h",
+"en": "It starts with MS-. You got it when you sent your enquiry, and it is on your quotation.",
+"te": "ఇది MS- తో మొదలవుతుంది. మీరు ఎంక్వైరీ పంపినప్పుడు వచ్చింది, మీ కొటేషన్ మీద కూడా ఉంటుంది.",
+"g": "Everything else"
+},
+{
+"k": "tr_check",
+"en": "Last 4 digits of your phone number (or your email)",
+"te": "మీ ఫోన్ నంబర్ చివరి 4 అంకెలు (లేదా మీ ఈమెయిల్)",
+"g": "Everything else"
+},
+{
+"k": "tr_go",
+"en": "Show my home",
+"te": "నా ఇంటి పని చూపించు",
+"g": "Everything else"
+},
+{
+"k": "tr_note",
+"en": "Only you can see this: it needs your reference and your phone number or email. Photos here are of work in progress.",
+"te": "ఇది మీకు మాత్రమే కనిపిస్తుంది: మీ రిఫరెన్స్, ఫోన్ నంబర్ లేదా ఈమెయిల్ అవసరం. ఇక్కడి ఫోటోలు జరుగుతున్న పనివి.",
+"g": "Everything else"
+},
+{
 "k": "id_h",
 "en": "Ideas and tips",
 "te": "ఐడియాలు, సూచనలు",
@@ -2039,6 +2123,132 @@ window.MANA_ADMIN = {
 "k": "x_includes",
 "en": "This estimate covers:",
 "te": "ఈ అంచనాలో ఉన్నవి:",
+"g": "Everything else"
+},
+{
+"k": "x_tr_hello",
+"en": "Hello {x}",
+"te": "నమస్కారం {x}",
+"g": "Everything else"
+},
+{
+"k": "x_tr_none",
+"en": "We could not find this. Check the reference and the last 4 digits of the phone number you gave us.",
+"te": "ఇది దొరకలేదు. రిఫరెన్స్ నంబర్, మీరు ఇచ్చిన ఫోన్ నంబర్ చివరి 4 అంకెలు సరిచూడండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_many",
+"en": "Too many tries. Please try again in an hour, or call us.",
+"te": "చాలా సార్లు ప్రయత్నించారు. గంట తర్వాత మళ్లీ ప్రయత్నించండి, లేదా మాకు కాల్ చేయండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_fill",
+"en": "Type your reference (MS- and 6 letters or numbers) and the last 4 digits of your phone, or your email.",
+"te": "మీ రిఫరెన్స్ (MS- తో పాటు 6 అక్షరాలు లేదా అంకెలు), మీ ఫోన్ చివరి 4 అంకెలు లేదా ఈమెయిల్ రాయండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_off",
+"en": "Tracking works once the website is connected. Please ask us on WhatsApp.",
+"te": "వెబ్‌సైట్ కనెక్ట్ అయ్యాక ట్రాకింగ్ పని చేస్తుంది. దయచేసి వాట్సాప్‌లో అడగండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_since",
+"en": "Work started on {x}",
+"te": "పని మొదలైన తేదీ: {x}",
+"g": "Everything else"
+},
+{
+"k": "x_tr_now",
+"en": "Now",
+"te": "ఇప్పుడు",
+"g": "Everything else"
+},
+{
+"k": "x_tr_pay",
+"en": "Your payments",
+"te": "మీ చెల్లింపులు",
+"g": "Everything else"
+},
+{
+"k": "x_tr_paid",
+"en": "Paid on {x}",
+"te": "{x} న చెల్లించారు",
+"g": "Everything else"
+},
+{
+"k": "x_tr_due",
+"en": "Due by {x}",
+"te": "{x} లోపు చెల్లించాలి",
+"g": "Everything else"
+},
+{
+"k": "x_tr_due0",
+"en": "To pay",
+"te": "చెల్లించాలి",
+"g": "Everything else"
+},
+{
+"k": "x_tr_total",
+"en": "Order value",
+"te": "ఆర్డర్ విలువ",
+"g": "Everything else"
+},
+{
+"k": "x_tr_left",
+"en": "Still to pay",
+"te": "ఇంకా చెల్లించాల్సింది",
+"g": "Everything else"
+},
+{
+"k": "x_tr_news",
+"en": "Latest from your home",
+"te": "మీ ఇంటి నుంచి తాజా వార్తలు",
+"g": "Everything else"
+},
+{
+"k": "x_tr_nonews",
+"en": "No news yet. We post photos and news here as the work goes on.",
+"te": "ఇంకా వార్తలు లేవు. పని జరిగే కొద్దీ ఫోటోలు, వార్తలు ఇక్కడ పెడతాం.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_ask",
+"en": "Ask about my home on WhatsApp",
+"te": "నా ఇంటి గురించి వాట్సాప్‌లో అడగండి",
+"g": "Everything else"
+},
+{
+"k": "x_tr_e_new",
+"en": "We have your enquiry. We will call you soon to talk about your home.",
+"te": "మీ ఎంక్వైరీ అందింది. మీ ఇంటి గురించి మాట్లాడటానికి త్వరలో కాల్ చేస్తాం.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_e_visit",
+"en": "We are arranging a visit to measure your home.",
+"te": "మీ ఇంటి కొలతలు తీసుకోవడానికి విజిట్ ప్లాన్ చేస్తున్నాం.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_e_quote",
+"en": "Your quotation is being prepared or has been sent to you. Ask us if you have questions.",
+"te": "మీ కొటేషన్ తయారవుతోంది లేదా మీకు పంపాం. సందేహాలుంటే అడగండి.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_e_won",
+"en": "Your order is confirmed. We will post the work plan here soon.",
+"te": "మీ ఆర్డర్ ఖరారైంది. పని ప్లాన్ త్వరలో ఇక్కడ పెడతాం.",
+"g": "Everything else"
+},
+{
+"k": "x_tr_e_lost",
+"en": "This enquiry is closed. Call or WhatsApp us to start again.",
+"te": "ఈ ఎంక్వైరీ ముగిసింది. మళ్లీ మొదలుపెట్టడానికి కాల్ లేదా వాట్సాప్ చేయండి.",
 "g": "Everything else"
 },
 {

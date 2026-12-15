@@ -18,12 +18,12 @@ A.zip = function (files) {
 };
 A.add('account', 'Backup and login', async function (root) {
   var h = A.h, me = (await A.db(A.sb.auth.getUser())).user;
-  var TABLES = [['enquiries'], ['projects'], ['project_photos'], ['rates'], ['reviews'], ['updates'], ['jobs'], ['quotations'], ['site_text', 'key'], ['site_settings', 'key'], ['enquiry_events'], ['orders'], ['content_revisions'], ['clicks']];
+  var TABLES = [['enquiries'], ['projects'], ['project_photos'], ['rates'], ['reviews'], ['updates'], ['jobs'], ['quotations'], ['site_text', 'key'], ['site_settings', 'key'], ['enquiry_events'], ['orders'], ['order_updates'], ['order_payments'], ['content_revisions'], ['clicks']];
   async function backup(photos) {
     var files = [], lists = {};
     for (var t of TABLES) { lists[t[0]] = await A.all(t[0], t[1] || 'id', true); files.push({ name: t[0] + '.csv', text: A.csv(lists[t[0]]) }); }
     if (photos) {
-      var paths = lists.project_photos.map(function (p) { return p.path; }).concat(lists.updates.map(function (u) { return u.photo; }), lists.content_revisions.map(function (r) { return r.data && r.data.photo; })).filter(Boolean);
+      var paths = lists.project_photos.map(function (p) { return p.path; }).concat(lists.updates.map(function (u) { return u.photo; }), lists.content_revisions.map(function (r) { return r.data && r.data.photo; }), lists.order_updates.map(function (u) { return u.photo; })).filter(Boolean);
       var missing = 0;
       for (var p of Array.from(new Set(paths))) for (var small of [false, true]) {
         var name = small ? p.replace(/\.(\w+)$/, '-s.$1') : p, r = await fetch(A.photo(p, small)).catch(function () { return null; });

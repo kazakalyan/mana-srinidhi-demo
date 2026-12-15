@@ -467,3 +467,28 @@ html.typing .bar{transform:translateY(110%)}
 .h-row .unit{font-size:.85rem;color:var(--deep-berry);min-width:2.4rem}
 #es-home .h-row:not(:has(:checked)) .h-size{opacity:.55}
 .result dt{color:var(--light-rose)}
+/* Track my home */
+#t-out{display:grid;gap:1.25rem;margin-top:1.25rem}
+#t-out:empty{display:none}
+#t-out h2{font-size:clamp(1.7rem,5vw,2.3rem)}
+.track-head .wait{margin-top:.6rem;font-weight:600;color:var(--deep-berry)}
+.track-head .btn{margin-top:1.1rem}
+.track-steps{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.45rem}
+.track-steps li{display:flex;align-items:center;gap:.75rem;padding:.5rem .7rem;border-radius:10px;background:var(--white);border:1.5px solid var(--field-line);color:var(--plum)}
+.track-steps .dot{width:1.9rem;height:1.9rem;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;border:2px solid var(--light-rose);color:var(--deep-berry);background:var(--soft-white)}
+.track-steps li.done{background:var(--blush);border-color:var(--light-rose)}
+.track-steps li.done .dot{background:var(--plum);border-color:var(--plum);color:var(--white)}
+.track-steps li.now{border-color:var(--berry);box-shadow:inset 0 0 0 1px var(--berry);font-weight:700}
+.track-steps li.now .dot{background:var(--berry);border-color:var(--berry);color:var(--white)}
+.track-steps li.next{color:var(--plum);font-weight:400}
+.track-steps .now-tag{margin-left:auto;font-size:.8rem;background:var(--berry);color:var(--white);border-radius:999px;padding:.1rem .6rem}
+.track-news ol{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:1.1rem}
+.track-news li{border-left:3px solid var(--light-rose);padding-left:.9rem}
+.track-news img{margin-top:.5rem;border-radius:10px;width:100%;height:auto;max-width:520px}
+.track-pay dl{margin:1rem 0 0;display:grid;gap:.1rem}
+.track-pay dl div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem 0;border-top:1px solid var(--light-rose)}
+.track-pay dt small{display:block;font-size:.85rem;color:var(--deep-berry);font-weight:500}
+.track-pay dd{margin:0;font-weight:700;color:var(--plum);white-space:nowrap}
+.track-pay .paid dt small::before{content:'✓ '}
+.track-pay .sum dt{font-weight:700}
+.track-pay .sum + .sum dd{color:var(--berry)}
