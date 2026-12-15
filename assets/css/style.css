@@ -219,7 +219,6 @@ dialog::backdrop{background:var(--plum);opacity:.85}
 .ba:has(:focus-visible){outline:3px solid var(--berry);outline-offset:3px}
 
 /* Estimate and EMI */
-.choices{display:grid;gap:.6rem}
 .choice{display:flex;gap:.8rem;align-items:center;min-height:60px;padding:.6rem 1rem;margin:0;border:1.5px solid var(--field-line);border-radius:10px;background:var(--white);font-weight:500;cursor:pointer}
 .choice:has(:checked){border-color:var(--berry);box-shadow:inset 0 0 0 1px var(--berry)}
 .choice b{display:block}
@@ -280,7 +279,6 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--berry);curs
   .grid3{grid-template-columns:repeat(3,1fr)}
   .two{grid-template-columns:1fr 1.05fr;gap:4rem}
   .svc{grid-template-columns:1.1fr 1fr;gap:3.5rem;align-items:center}
-  .choices{grid-template-columns:repeat(3,1fr)}
   dialog{padding:1.75rem}
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.75rem}
   .steps li{padding:3.6rem 0 0}
@@ -471,8 +469,11 @@ html.typing .bar{transform:translateY(110%)}
 .result-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
 /* Estimate: one room or the whole home */
 .choices.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choices.two{align-items:stretch;gap:.6rem}   /* not the page-layout .two rule */
 .choices.three .choice{padding:.55rem .6rem;gap:.45rem;font-weight:600}
-@media(min-width:600px){.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Side by side only when the form itself is wide enough (not the screen): no sideways scroll on tablets or when zoomed */
+fieldset:has(> .choices){container-type:inline-size}
+@container (min-width:30rem){.choices:not(.quiz):not(.three):not(.two){grid-template-columns:repeat(3,minmax(0,1fr))}.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .h-rooms{display:grid;gap:.5rem}
 .h-row{display:flex;align-items:center;gap:.6rem;min-height:52px;padding:.35rem .5rem .35rem .8rem;border:1.5px solid var(--field-line);border-radius:10px;background:var(--white)}
 .h-row:has(:checked){border-color:var(--berry)}
