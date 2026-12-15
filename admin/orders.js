@@ -51,7 +51,8 @@ A.add('orders', 'Orders', async function (root) {
           A.field('Amount ₹', am), A.field('Paid to (optional)', to), A.field('Photo of the bill (optional)', file, { wide: true, hint: 'Take a photo with the camera or pick one. Bills are shown only in this app, never on the website.' })),
         h('div', { class: 'row', style: 'margin-top:.6rem' }, A.submit('Add expense', 'btn-berry'))), async function () {
         if (!wh.value.trim()) { wh.focus(); throw new Error('Please write what it was for.'); }
-        var v = money(am.value); if (v === null) { am.focus(); throw new Error('Please type the amount.'); }
+        var v = A.checkNum(am, { label: 'amount', min: 1, max: 99999999, dp: 2, need: true, eg: '30,000' });
+        if (dt.value && dt.value > A.today()) { dt.focus(); throw new Error('The date cannot be in the future.'); }
         var ph = file.files[0] ? await A.upload(file.files[0], 'bills/' + o.id + '/' + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2))) : null;
         await A.db(A.sb.from('order_expenses').insert({ order_id: o.id, spent_on: dt.value || A.today(), kind: kd.value, what: wh.value.trim(), amount: v, paid_to: to.value.trim() || null,
           photo: ph && ph.path, width: ph && ph.width, height: ph && ph.height }));
@@ -106,7 +107,6 @@ A.add('orders', 'Orders', async function (root) {
         set && d ? A.out('Send warranty on WhatsApp', A.wa(o.phone_e164 || o.phone, warrantyText(o)), 'btn-plain') : null,
         set && !d && o.email ? A.out('Send warranty by email', 'mailto:' + o.email + '?subject=' + encodeURIComponent('Your warranty card') + '&body=' + encodeURIComponent(warrantyText(o)), 'btn-plain') : null));
   }
-  function money(v) { var x = A.num(v); if (x === null || !(x >= 0 && x < 1e9)) throw new Error('Amounts must be numbers.'); return x; }
 
   function news(o) {
     var en = A.area('', { maxlength: 400, rows: 2 }), te = A.area('', { maxlength: 600, rows: 2, lang: 'te' }), file = h('input', { type: 'file', accept: 'image/*' });
@@ -139,7 +139,12 @@ A.add('orders', 'Orders', async function (root) {
       return h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Stage', lb), A.field('Amount ₹', am), A.field('Due by', du), A.field('Paid on (leave empty if not paid)', pd),
           A.field('Paid by', by), A.field('Transaction ID or cheque number (optional)', tx, { hint: 'For UPI, the 12-digit UTR from the payment message.' })),
         h('div', { class: 'row', style: 'margin-top:.6rem' }, A.btn(p.id ? 'Save' : 'Add', async function () {
-          var v = { label: lb.value.trim(), amount: money(am.value), due_on: du.value || null, paid_on: pd.value || null, paid_by: pd.value ? by.value || null : null, paid_ref: pd.value ? tx.value.trim() || null : null };
+          var amt = A.checkNum(am, { label: 'amount', min: 1, max: 999999999, dp: 2, need: true, eg: '24,560' });
+          var others = o.payments.reduce(function (s, x) { return s + (x.id === p.id ? 0 : Number(x.amount)); }, 0);
+          if (Number(o.value) && others + amt > Number(o.value)) { am.focus(); throw new Error('The stages would add up to ' + A.rupees(others + amt) + ', more than the order value ' + A.rupees(o.value) + '. Please check the amount.'); }
+          if (pd.value && pd.value > A.today()) { pd.focus(); throw new Error('The paid date cannot be in the future.'); }
+          if (pd.value && tx.value.trim() && !/^[A-Za-z0-9 \/-]{4,60}$/.test(tx.value.trim())) { tx.focus(); throw new Error('The transaction ID can have only letters, numbers and - or /.'); }
+          var v = { label: lb.value.trim(), amount: amt, due_on: du.value || null, paid_on: pd.value || null, paid_by: pd.value ? by.value || null : null, paid_ref: pd.value ? tx.value.trim() || null : null };
           if (!v.label) { lb.focus(); throw new Error('Please name this stage, for example Booking advance.'); }
           if (p.id) await A.db(A.sb.from('order_payments').update(v).eq('id', p.id));
           else await A.db(A.sb.from('order_payments').insert(Object.assign({ order_id: o.id, sort: o.payments.length }, v)));
@@ -164,9 +169,10 @@ A.add('orders', 'Orders', async function (root) {
     var hello = 'Hello ' + (o.name || '') + ', you can follow the work on your home here: ' + trackLink(o) + ' Type your reference ' + o.ref + ' and the last 4 digits of your phone number.';
     var d = A.phone(o.phone_e164 || o.phone);
     var late = o.stage === 'Finishing' || o.stage === 'Handed over';
-    return h('article', { class: 'box' + (o.done ? '' : ' hot') },
+    return h('article', { class: 'box' + (o.done || o.junk ? '' : ' hot') },
       h('div', { class: 'row spread' }, h('h3', {}, o.name || 'Order ' + A.oref(o.id), ' ', h('span', { class: 'quiet ref-no' }, o.ref || '')), h('span', { class: 'pill' + (o.done ? '' : ' on') }, o.stage)),
       h('p', { class: 'quiet' }, ['Order ' + A.oref(o.id), A.rupees(o.value), o.service, o.property_city, 'since ' + A.day(o.accepted_at)].filter(Boolean).join(' · ')),
+      o.junk ? h('p', { class: 'visit' }, 'Marked as ' + o.junk + ' in Enquiries: left out of Today, Sales and Customers totals.') : null,
       h('div', { class: 'fields' }, A.field('Stage of the work', stage)),
       h('div', { class: 'row', style: 'margin-top:.6rem' },
         A.btn('Save stage', async function () { await A.db(A.sb.rpc('set_order_stage', { p_order: o.id, p_stage: stage.value })); A.say('Saved: the customer sees ' + CUSTOMER[stage.value]); await load(); }, 'btn-berry'),

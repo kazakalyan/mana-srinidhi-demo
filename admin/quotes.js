@@ -124,17 +124,20 @@ A.add('quotes', 'Quotations', async function (root) {
   function edit(q, from) {
     var d = q || { quote_date: A.today(), items: [], customer: from && from.name, phone: from && (from.phone_e164 || from.phone), email: from && from.email, area: from && from.property_city, enquiry_id: from && from.id };
     var items = d.items.map(function (i) { return Object.assign({}, i); });
-    var cu = A.input(d.customer, { maxlength: 80 }), ph = A.input(d.phone, { type: 'tel', maxlength: 20 }), em = A.input(d.email, { type: 'email', inputmode: 'email', maxlength: 120 }), ar = A.input(d.area, { maxlength: 120 }), da = A.input(d.quote_date, { type: 'date' });
+    var cu = A.input(d.customer, { maxlength: 80 }), ph = A.input(d.phone ? A.showPhone(d.phone) : '', { type: 'tel', maxlength: 24 }), em = A.input(d.email, { type: 'email', inputmode: 'email', maxlength: 120 }), ar = A.input(d.area, { maxlength: 120 }), da = A.input(d.quote_date, { type: 'date' });
     var va = A.input(d.valid_until, { type: 'date' }), no_ = A.area(d.notes, { maxlength: 2000, placeholder: 'For example: what is not included, payment stages, how long the work takes' });
     var grade = A.pick(GRADES, 'Medium'), pickRate = A.pick([['', 'Pick from my rates']].concat(rates.map(function (r, i) { return [String(i), (r.room ? r.room + ': ' : '') + r.service]; })), ''), table = h('div'), total = h('strong');
     function sum() { return items.reduce(function (s, i) { return s + Math.round(i.qty * i.rate * 100); }, 0) / 100; }
     function retotal() { total.textContent = 'Total: ' + A.rupees(sum()); }
+    var boxes = [];   // the Quantity and Rate boxes of each item, checked when saving
     function draw() {
+      boxes = [];
       table.replaceChildren.apply(table, items.map(function (it, n) {
         var amount = h('strong', {}, A.rupees(it.qty * it.rate));
-        function upd(k) { return function () { var v = A.num(this.value); it[k] = Number.isFinite(v) ? v : 0; amount.textContent = A.rupees(it.qty * it.rate); retotal(); }; }
+        function upd(k) { return function () { var v = A.num(this.value); it[k] = Number.isFinite(v) ? v : 0; this.toggleAttribute('aria-invalid', Number.isNaN(v)); amount.textContent = A.rupees(it.qty * it.rate); retotal(); }; }
+        var qb = A.input(it.qty, { inputmode: 'decimal', oninput: upd('qty') }), rb = A.input(it.rate, { inputmode: 'decimal', oninput: upd('rate') }); boxes.push({ qty: qb, rate: rb });
         return h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Item', A.input(it.name, { maxlength: 200, oninput: function () { it.name = this.value; } }), { wide: true }),
-          A.field('Quantity', A.input(it.qty, { inputmode: 'decimal', oninput: upd('qty') })), A.field('Unit', A.input(it.unit, { maxlength: 20, oninput: function () { it.unit = this.value; } })), A.field('Rate ₹', A.input(it.rate, { inputmode: 'decimal', oninput: upd('rate') }))),
+          A.field('Quantity', qb), A.field('Unit', A.input(it.unit, { maxlength: 20, oninput: function () { it.unit = this.value; } })), A.field('Rate ₹', rb, { hint: 'A minus amount is a discount.' })),
           h('div', { class: 'row spread', style: 'margin-top:.6rem' }, amount, A.btn('Remove', function () { items.splice(n, 1); draw(); }, 'btn-plain')));
       }));
       retotal();
@@ -143,9 +146,17 @@ A.add('quotes', 'Quotations', async function (root) {
       if (!cu.value.trim()) throw new Error('Please type the customer name.');
       if (!items.length) throw new Error('Please add at least one item.');
       if (items.some(function (i) { return !String(i.name).trim(); })) throw new Error('One item has no name.');
+      items.forEach(function (it, n) {   // every quantity and rate must be a real number in range
+        var b = boxes[n], label = 'item ' + (n + 1) + ' (' + String(it.name).trim().slice(0, 30) + ')';
+        it.qty = A.checkNum(b.qty, { label: 'quantity of ' + label, min: 0.001, max: 100000, dp: 3, need: true, eg: '12.5' });
+        it.rate = A.checkNum(b.rate, { label: 'rate of ' + label, min: -100000000, max: 100000000, dp: 2, need: true, eg: '1,249.60' });
+      });
       if (sum() < 0) throw new Error('The total cannot be below zero.');
+      if (sum() > 999999999) throw new Error('The total is too large. Please check the quantities and rates.');
+      var pv = null;
+      if (ph.value.trim()) { pv = A.e164(ph.value); if (!pv) { ph.focus(); throw new Error('This phone number does not look right. Type it with the country code, for example +91 98765 43210 or +65 9123 4567.'); } }
       if (em.value.trim() && !/^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$/i.test(em.value.trim())) { em.focus(); throw new Error('Please check the email.'); }
-      var v = { customer: cu.value.trim(), phone: ph.value.trim() || null, email: em.value.trim().toLowerCase() || null, area: ar.value.trim() || null, quote_date: da.value || A.today(), valid_until: va.value || null,
+      var v = { customer: cu.value.trim(), phone: pv ? pv.number : null, email: em.value.trim().toLowerCase() || null, area: ar.value.trim() || null, quote_date: da.value || A.today(), valid_until: va.value || null,
         notes: no_.value.trim() || null, enquiry_id: d.enquiry_id || null, items: items.map(function (i) { return { name: String(i.name).trim(), qty: Number(i.qty) || 0, unit: String(i.unit || 'each').trim(), rate: Number(i.rate) || 0 }; }) };
       if (q) q = await A.db(A.sb.from('quotations').update(v).eq('id', q.id).select().single());
       else q = await A.db(A.sb.from('quotations').insert(v).select().single());
@@ -153,7 +164,7 @@ A.add('quotes', 'Quotations', async function (root) {
     }
     root.replaceChildren(h('div', {}, h('h1', {}, q ? A.qref(q) + ' (draft)' : 'New quotation'), A.btn('Back to all quotations', function () { list(q && q.grp); }, 'btn-plain'),
       from && h('p', { class: 'note-box' }, 'For enquiry ' + from.ref + (from.service ? ' · ' + from.service : '') + (from.project_ref ? ' · liked project ' + from.project_ref : '') + ' · reply by ' + (from.reply_by === 'email' ? 'email' : from.reply_by === 'phone' ? 'phone call' : 'WhatsApp') + (from.message ? ' · "' + from.message + '"' : '')),
-      h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Customer name', cu), A.field('Phone', ph), A.field('Email', em), A.field('Area', ar), A.field('Date', da),
+      h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Customer name', cu), A.field('Phone with country code', ph, { hint: 'For example +91 98765 43210 or +971 50 123 4567.' }), A.field('Email', em), A.field('Area', ar), A.field('Date', da),
         A.field('Valid until', va, { hint: 'Left empty: 30 days after the date, set when you mark it as sent.' }))),
       h('h2', {}, 'Items'), h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Grade', grade), A.field('Add from my rates', pickRate)),
         h('div', { class: 'row', style: 'margin-top:.8rem' }, A.btn('Add this item', function () {

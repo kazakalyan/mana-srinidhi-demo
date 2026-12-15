@@ -2,7 +2,7 @@
 A.add('enquiries', 'Enquiries', async function (root) {
   var h = A.h, PAGE = 25;
   var STAGES = ['New', 'Contacted', 'Qualified', 'Appointment requested', 'Appointment confirmed', 'Measured', 'Quote sent', 'Negotiating', 'Won', 'Lost'];
-  var VIEWS = [['today', 'Today: new and due'], ['overdue', 'Overdue follow-ups'], ['due', 'Follow-ups due today'], ['open', 'All open'], ['all', 'Everything']].concat(STAGES.map(function (s) { return [s, 'Stage: ' + s]; }));
+  var VIEWS = [['today', 'Today: new and due'], ['overdue', 'Overdue follow-ups'], ['due', 'Follow-ups due today'], ['open', 'All open'], ['all', 'Everything'], ['junk', 'Junk and not relevant']].concat(STAGES.map(function (s) { return [s, 'Stage: ' + s]; }));
   var REPLY = { whatsapp: 'WhatsApp', phone: 'a phone call', email: 'email' };
   var view = A.param('view') || 'today', q = A.param('q') || '', offset = 0, got = null;
   var taps = await A.db(A.sb.rpc('click_totals'));
@@ -50,10 +50,9 @@ A.add('enquiries', 'Enquiries', async function (root) {
           if (!v.name) { nm.focus(); throw new Error('Please type the customer name.'); }
           var raw = ph.value.trim();
           if (raw) {
-            var lib = window.libphonenumber, p = null;
-            try { p = lib && lib.parsePhoneNumberFromString(raw, 'IN'); } catch (e) {}
-            if (!p || !p.isValid()) { ph.focus(); throw new Error('This phone number does not look right. Type it with the country code, for example +44 7400 123456.'); }
-            v.phone_e164 = p.number; v.phone_country = p.country || null; v.phone = p.number; v.phone_review = false;
+            var p = A.e164(raw);
+            if (!p) { ph.focus(); throw new Error('This phone number does not look right. Type it with the country code, for example +44 7400 123456.'); }
+            v.phone_e164 = p.number; v.phone_country = p.country; v.phone = p.number; v.phone_review = false;
           } else { v.phone_e164 = null; v.phone_country = null; v.phone = null; }
           if (v.email && !/^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$/i.test(v.email)) { em.focus(); throw new Error('This email does not look right.'); }
           if (!v.phone_e164 && !v.email) throw new Error('Keep a phone number or an email, so you can reach the customer.');
@@ -78,10 +77,21 @@ A.add('enquiries', 'Enquiries', async function (root) {
     stage.addEventListener('change', function () { lostBox.hidden = stage.value !== 'Lost'; });
     var today = A.today(), late = r.follow_up && r.follow_up < today && r.status !== 'Won' && r.status !== 'Lost';
     var hello = 'Hello ' + r.name + ', this is MANA SRINIDHI INFRA INTERIORS. Thank you for your enquiry ' + r.ref + (r.service && r.service !== 'Help me decide' ? ' about ' + r.service : '') + '.';
-    var d = A.phone(r.phone_e164 || r.phone), history = h('div'), details = h('div');
+    var d = A.phone(r.phone_e164 || r.phone), history = h('div'), details = h('div'), junkBox = h('div');
+    // Junk or not relevant: out of every list, count and total (the Junk view keeps it, and it can be put back)
+    function junkForm() {
+      var why = A.pick([['', 'Choose why'], 'Spam', 'Not relevant', 'Duplicate', 'Outside our area', 'Wrong number', 'Test record'], ''), nt = A.input('', { maxlength: 300, placeholder: 'Optional, for example: asked for office work in Pune' });
+      junkBox.replaceChildren(h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Why', why), A.field('Note', nt, { wide: true })),
+        h('p', { class: 'small' }, 'It leaves every list, count and total, but is kept under Junk and not relevant, where you can put it back. A test record also takes its order and sales out of the totals.'),
+        h('div', { class: 'row', style: 'margin-top:.6rem' }, A.btn('Move to junk', async function () {
+          if (!why.value) { why.focus(); throw new Error('Choose why it is junk or not relevant.'); }
+          await A.db(A.sb.rpc('set_junk', { p_id: r.id, p_reason: why.value, p_note: nt.value.trim() || null })); A.say('Moved to Junk and not relevant'); await load();
+        }, 'btn-berry'))));
+    }
     var where = [r.property_city && 'Home in ' + r.property_city, r.residence && r.residence !== 'IN' && 'lives in ' + countryName(r.residence)].filter(Boolean).join(', ');
     return h('article', { class: 'box' + (late || (r.follow_up === today && r.status !== 'Won' && r.status !== 'Lost') ? ' hot' : '') },
       h('div', { class: 'row spread' }, h('h3', {}, r.name, ' ', h('span', { class: 'quiet ref-no' }, r.ref)), h('span', { class: 'pill' + (r.status === 'New' ? ' on' : '') }, r.status)),
+      r.junk ? h('p', { class: 'visit' }, 'Junk: ' + r.junk + (r.junk_note ? '. ' + r.junk_note : '') + (r.junk_at ? ' (' + A.day(r.junk_at) + ')' : '')) : null,
       r.referrer ? h('p', { class: 'won' }, 'Referred by ', h('a', { href: '#/customers?' + new URLSearchParams({ q: r.referrer.ref }) }, r.referrer.name + ' (' + r.referrer.ref + ')')) : null,
       h('p', { class: 'quiet' }, [A.day(r.created_at), r.service, r.source_page && (/^(Added by owner|Service request)/.test(r.source_page) ? r.source_page : 'page ' + r.source_page), r.lang === 'te' && 'Telugu'].filter(Boolean).join(' · ')),
       h('p', {}, contactLine(r)),
@@ -108,6 +118,8 @@ A.add('enquiries', 'Enquiries', async function (root) {
           : A.btn('Make a quotation', function () { A.go('quotes', { from: r.id }); }),
         A.out('All work for this customer', '#/customers?' + new URLSearchParams({ q: r.ref }), 'btn-plain'),
         A.btn('Change details', function () { if (details.childNodes.length) details.replaceChildren(); else editDetails(r, details); }, 'btn-plain'),
+        r.junk ? A.btn('Not junk: put it back', async function () { await A.db(A.sb.rpc('set_junk', { p_id: r.id, p_reason: null, p_note: null })); A.say('Put back in the lists'); await load(); }, 'btn-plain')
+          : A.btn('Junk or not relevant', function () { if (junkBox.childNodes.length) junkBox.replaceChildren(); else junkForm(); }, 'btn-plain'),
         A.btn('History', async function () {
           if (history.childNodes.length) return history.replaceChildren();
           var ev = await A.db(A.sb.from('enquiry_events').select('*').eq('enquiry_id', r.id).order('at'));
@@ -116,6 +128,7 @@ A.add('enquiries', 'Enquiries', async function (root) {
               : e.kind === 'stage' ? 'Stage: ' + x.from + ' → ' + x.to + (x.reason ? ' (' + x.reason + ')' : '')
               : e.kind === 'follow_up' ? (x.on ? 'Follow-up set for ' + A.day(x.on) : 'Follow-up removed')
               : e.kind === 'quote' ? 'Quotation ' + A.qref({ grp: x.grp, revision: x.revision }) + ' marked as sent, ' + A.rupees(x.total)
+              : e.kind === 'junk' ? (x.reason === 'Not junk' ? 'Put back: not junk' : 'Moved to junk: ' + x.reason + (x.note ? ' (' + x.note + ')' : ''))
               : e.kind === 'order' ? 'Order ' + A.oref(x.order) + ' from ' + A.qref({ grp: x.grp, revision: x.revision }) + ' (' + x.method + '), ' + A.rupees(x.value) : e.kind;
             return h('li', {}, h('span', { class: 'quiet' }, new Date(e.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ' '), what);
           })));
@@ -126,7 +139,7 @@ A.add('enquiries', 'Enquiries', async function (root) {
           await A.db(A.sb.from('enquiries').delete().eq('id', r.id));
           A.say('Deleted'); await load();
         }, 'btn-plain')),
-      details, history);
+      junkBox, details, history);
   }
 
   function count(kind, from) { return taps.filter(function (t) { return t.kind === kind && t.day >= from; }).reduce(function (s, t) { return s + Number(t.taps); }, 0); }

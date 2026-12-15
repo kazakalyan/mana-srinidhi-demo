@@ -92,6 +92,9 @@
           <div><label for="f-msg" data-t="f_msg">Message (you can leave this empty)</label>
             <textarea id="f-msg" name="message" maxlength="800"></textarea></div>
         </details>
+        <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <div id="g-check" hidden><label for="f-check" id="f-check-q" data-t="x_check_wait">Quick check: loading the question…</label>
+          <input id="f-check" name="check" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="e-check"><p class="err" id="e-check" role="alert"></p></div>
         <button class="btn" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="send">Continue on WhatsApp</span></button>
         <p class="small"><span data-t="privacy">We use your details only to reply about your home.</span> <a href="/privacy/" data-priv data-t="f_priv">Privacy notice</a></p>
         <noscript><p class="err">Please call or WhatsApp +91 83744 36496.</p></noscript>

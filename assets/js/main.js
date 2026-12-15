@@ -254,10 +254,32 @@
     all('[name=reply]').forEach(function (r) { r.addEventListener('change', showReply); });
     showReply();
     cc.addEventListener('change', function () { phone.placeholder = cc.value === 'ZZ' ? '+65 9123 4567' : ''; if ($('#e-phone').textContent) checkPhone(); });
-    form.addEventListener('focusin', function () { phoneLib(); }, { once: true });
+    // The quick question against junk (checked by the server, one try each). Asked only when the form saves to the database.
+    var chk = null, chkWait = null, box = $('#f-check');
+    function askCheck() {
+      chk = null; box.value = ''; $('#f-check-q').removeAttribute('data-ready');
+      chkWait = call('POST', 'rpc/enquiry_check', {}).then(function (r) { chk = r && r.id ? { id: r.id, q: r.a + ' + ' + r.b, at: Date.now() } : null; drawCheck(); return chk; }, function () { return null; });
+      return chkWait;
+    }
+    function drawCheck() { if (chk) { $('#f-check-q').textContent = msg('x_check_q', chk.q); $('#f-check-q').removeAttribute('data-t'); $('#f-check-q').dataset.ready = '1'; } }
+    if (ready) $('#g-check').hidden = false;
+    later.push(drawCheck);
+    form.addEventListener('focusin', function () { phoneLib(); if (ready && !chkWait) askCheck(); }, { once: true });
+    var checkBox = function () { return fail(box, 'e-check', !ready || /^\s*\d{1,3}\s*$/.test(box.value) ? '' : msg('e_check')); };
+    box.addEventListener('input', function () { if ($('#e-check').textContent) checkBox(); });
     var got = null;
-    var checkName = function () { return fail(name, 'e-name', name.value.trim() ? '' : msg('e_name')); };
-    var checkCity = function () { return fail(city, 'e-city', city.value.trim() ? '' : msg('e_city')); };
+    // The same junk rules as the server, so a person sees the problem at once
+    var LINK = /(https?:\/\/|www\.|\.(com|net|org|in|xyz|ru|info|biz|io)(\/|\s|$))/i;
+    var checkName = function () {
+      var v = name.value.trim();
+      if (!v) return fail(name, 'e-name', msg('e_name'));
+      return fail(name, 'e-name', v.length < 2 || !/\p{L}/u.test(v) || LINK.test(v) || /[@<>{}\[\]]/.test(v) || /\d.*\d.*\d/.test(v) || /(.)\1{4,}/.test(v) ? msg('e_junk_name') : '');
+    };
+    var checkCity = function () {
+      var v = city.value.trim();
+      if (!v) return fail(city, 'e-city', msg('e_city'));
+      return fail(city, 'e-city', v.length < 2 || !/\p{L}/u.test(v) || LINK.test(v) || /[<>{}]/.test(v) ? msg('e_junk_city') : '');
+    };
     var checkEmail = function () {
       if (replyBy() !== 'email') return fail(email, 'e-email', '');   // the email box is hidden: never block on it
       return fail(email, 'e-email', /^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$/i.test(email.value.trim()) ? '' : msg('e_email'));
@@ -265,6 +287,7 @@
     var checkPhone = function () {
       if (replyBy() === 'email') { got = null; return fail(phone, 'e-phone', ''); }
       got = readPhone(phone.value, cc.value, window.libphonenumber);
+      if (got && /(\d)\1{7}|(0123456789|1234567890|9876543210|123456789|987654321)$/.test(got.e164.slice(1))) { got = null; return fail(phone, 'e-phone', msg('e_junk_phone')); }
       return fail(phone, 'e-phone', got ? '' : msg(cc.value === 'ZZ' ? 'e_phone_zz' : 'e_phone'));
     };
     [[name, 'e-name', checkName], [phone, 'e-phone', checkPhone], [email, 'e-email', checkEmail], [city, 'e-city', checkCity]].forEach(function (x) {
@@ -279,7 +302,7 @@
       var open1 = $('#f-msg').closest('details'); if (open1) open1.open = true;
     }
     if (q.get('est') && $('#f-msg') && !$('#f-msg').value) {   // from the Estimate page: the estimate goes into the message
-      $('#f-msg').value = msg('x_est_msg', q.get('est').slice(0, 160));
+      $('#f-msg').value = msg('x_est_msg', q.get('est').slice(0, 600));
       var more = $('#f-msg').closest('details'); if (more) more.open = true;
     }
     showProject = function (d) {
@@ -307,18 +330,29 @@
         key: key, name: name.value.trim(), reply_by: by, phone: by === 'email' || !got ? null : got.e164, phone_country: by === 'email' || !got ? null : got.country,
         email: by === 'email' ? email.value.trim() : null, city: city.value.trim(), service: $('#f-service').value || null, residence: $('#f-res').value || null,
         timezone: zone || null, project_ref: project, message: $('#f-msg').value.trim() || null, visit_on: $('#f-visit').value || null,
-        lang: lang, source_page: location.pathname.slice(0, 80), notice_version: form.dataset.notice, referred_by: referredBy()
+        lang: lang, source_page: location.pathname.slice(0, 80), notice_version: form.dataset.notice, referred_by: referredBy(),
+        website: $('#f-web').value, check_id: chk ? chk.id : null, check_answer: box.value.trim()
       };
       btn.disabled = true; btn.setAttribute('aria-busy', 'true');
       var note = h('div', { class: 'sent', role: 'status', tabindex: '-1' }, msg('x_busy'));
       btn.before(note);
-      call('POST', 'rpc/submit_enquiry', { p: row }).then(function (r) {
+      var wait = chk ? Math.max(0, 3200 - (Date.now() - chk.at)) : 0;   // a person needs a few seconds; the server refuses faster forms
+      new Promise(function (ok) { setTimeout(ok, wait); }).then(function () { return call('POST', 'rpc/submit_enquiry', { p: row }); }).then(function (r) {
+        if (r && r.error === 'check') { note.remove(); askCheck().then(function () { fail(box, 'e-check', msg('e_check_wrong')); box.focus(); }); return; }
+        if (r && r.error === 'slow') { note.remove(); setTimeout(function () { form.requestSubmit(); }, 1500); return; }
         if (!r || !r.ref) throw new Error('no reference');
         try { sessionStorage.removeItem('enq_key'); } catch (e) {}
         form.reset(); showReply(); project = null; $('#f-project').hidden = true;
         var parts = (TEXT[lang].x_ref || TEXT.en.x_ref).split('{x}');
         note.replaceChildren(h('p', {}, parts[0], h('strong', { class: 'ref' }, r.ref), parts[1] || ''), h('p', {}, msg('x_by_' + by)));
+        askCheck();   // a new question for the next enquiry
       }, function (e) {
+        var junk = /junk: (\w+)/.exec(e.detail || e.message || '');
+        if (junk && junk[1] === 'name') { note.remove(); fail(name, 'e-name', msg('e_junk_name')); askCheck(); return name.focus(); }
+        if (junk && junk[1] === 'city') { note.remove(); fail(city, 'e-city', msg('e_junk_city')); askCheck(); return city.focus(); }
+        if (junk && junk[1] === 'phone') { note.remove(); fail(phone, 'e-phone', msg('e_junk_phone')); askCheck(); return phone.focus(); }
+        if (junk && junk[1] === 'email') { note.remove(); fail(email, 'e-email', msg('e_junk_email')); askCheck(); return email.focus(); }
+        if (junk) { askCheck(); return note.replaceChildren(h('p', {}, msg('e_junk_msg'))); }
         var bad = /bad: (\w+)/.exec(e.detail || '');
         if (bad && /^(phone|phone_country|contact)$/.test(bad[1]) && by !== 'email') { note.remove(); fail(phone, 'e-phone', msg('e_phone')); return phone.focus(); }
         if (bad && /^(email|contact)$/.test(bad[1])) { note.remove(); fail(email, 'e-email', msg('e_email')); return email.focus(); }
@@ -340,7 +374,8 @@
         if (!okPhone) return phone.focus();
         if (!okEmail) return email.focus();
         if (!ready) return window.open(link(whatsappText()), '_blank', 'noopener');
-        submit();
+        // Wait for the question; if it could not load (no signal, database down), send anyway: the answer then offers WhatsApp or a new question
+        (chkWait || askCheck()).then(function () { if (chk && !checkBox()) return box.focus(); submit(); });
       }
       // Without the database, WhatsApp must open straight from the tap (phones block it later), so use the simple check
       if (window.libphonenumber || !ready) go(); else phoneLib().then(go);
@@ -482,8 +517,16 @@
     });
   }
 
+  // Numbers typed by visitors, read one strict way (the owner app uses the same rule): 1,200 or 1200 or 120.5.
+  // Empty gives null; 1,2,0 or 1e3 or 12abc gives NaN.
+  function num(v) {
+    v = String(v == null ? '' : v).trim().replace(/\s+/g, '');
+    if (v === '') return null;
+    if (!/^(\d+|\d{1,2}(,\d{2})*,\d{3}|\d{1,3}(,\d{3})+)(\.\d+)?$/.test(v)) return NaN;
+    return Number(v.replace(/,/g, ''));
+  }
   window.MANA = {
-    h: h, svg: svg, msg: msg, link: link, nameOf: nameOf, pick: pick, fail: fail, send: send, call: call, photo: photo, drawReviews: drawReviews,
+    num: num, h: h, svg: svg, msg: msg, link: link, nameOf: nameOf, pick: pick, fail: fail, send: send, call: call, photo: photo, drawReviews: drawReviews,
     ready: ready, data: data, lang: function () { return lang; }, onLang: function (f) { later.push(f); }
   };
   if (ready) document.documentElement.classList.add('live');

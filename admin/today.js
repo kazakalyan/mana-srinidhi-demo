@@ -7,10 +7,10 @@ A.add('today', 'Today', async function (root) {
     A.db(A.sb.from('quotations').select('id,status,total,customer,sent_at')),
     A.db(A.sb.rpc('owner_orders')),
     A.db(A.sb.from('reviews').select('id').eq('status', 'waiting')),
-    A.db(A.sb.from('enquiries').select('created_at').order('created_at', { ascending: false }).limit(3000)),
+    A.db(A.sb.rpc('owner_months', { p_months: 6 })),   // counted in the database, without junk or test records
     A.db(A.sb.from('site_settings').select('key,value').in('key', ['owner_name', 'whatsapp']))
   ]);
-  var enq = r[0], quotes = r[1], orders = r[2], waitingReviews = r[3].length, recent = r[4], set = {};
+  var enq = r[0], quotes = r[1], orders = r[2].filter(function (o) { return !o.junk; }), waitingReviews = r[3].length, set = {};
   r[5].forEach(function (x) { set[x.key] = x.value; });
   var c = enq.counts || {};
   function ist(d) { return new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); }
@@ -34,15 +34,8 @@ A.add('today', 'Today', async function (root) {
   function sum(list) { return list.reduce(function (s, x) { return s + Number(x.p.amount); }, 0); }
 
   // This month and the six months before
-  var month = today.slice(0, 7), months = [];
-  for (var i = 5; i >= 0; i--) { var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); months.push(d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }).slice(0, 7)); }
-  function monthOf(t) { return ist(t).slice(0, 7); }
-  var stats = months.map(function (m) {
-    var won = orders.filter(function (o) { return monthOf(o.accepted_at) === m; });
-    return { m: m, enq: recent.filter(function (e) { return monthOf(e.created_at) === m; }).length,
-      sent: quotes.filter(function (q) { return q.sent_at && monthOf(q.sent_at) === m; }).length,
-      won: won.length, value: won.reduce(function (s, o) { return s + Number(o.value); }, 0) };
-  });
+  var month = today.slice(0, 7);
+  var stats = r[4].map(function (x) { return { m: x.m, enq: Number(x.enq), sent: Number(x.sent), revised: Number(x.revised), won: Number(x.won), value: Number(x.value) }; });
   var now = stats[stats.length - 1];
   function monthName(m) { return new Date(m + '-15').toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }); }
 
@@ -52,7 +45,7 @@ A.add('today', 'Today', async function (root) {
   function call(e) {
     var ph = e.phone_e164 || e.phone, wa = A.phone(ph) ? A.wa(ph, 'Hello ' + e.name + ', this is ' + name + ' from MANA SRINIDHI INFRA INTERIORS about your enquiry ' + e.ref + '.') : null;
     return h('li', { class: 'd-call' }, h('div', {}, h('strong', {}, e.name), h('span', { class: 'quiet' }, [e.service, e.property_city, e.status].filter(Boolean).join(' · '))),
-      h('div', { class: 'row' }, ph ? A.out('Call', 'tel:' + ph, 'btn-plain') : null, wa ? A.out('WhatsApp', wa, 'btn-plain') : null,
+      h('div', { class: 'row' }, A.phone(ph) ? A.out('Call ' + A.showPhone(ph), 'tel:+' + A.phone(ph), 'btn-plain') : null, wa ? A.out('WhatsApp', wa, 'btn-plain') : null,
         !ph && e.email ? A.out('Email', 'mailto:' + e.email, 'btn-plain') : null));
   }
   var STAGES = ['Design approved', 'Materials ordered', 'Making', 'Fitting at home', 'Finishing', 'Handed over'];
@@ -81,6 +74,7 @@ A.add('today', 'Today', async function (root) {
       h('input', { id: 'find-c', type: 'search', 'aria-label': 'Find a customer by name or mobile number', maxlength: 80, placeholder: 'Find a customer: name or mobile number', autocomplete: 'off' }), A.submit('Find', 'btn-plain')),
       async function () { var v = document.getElementById('find-c').value.trim(); A.go('customers', v ? { q: v } : null); }),
     h('h2', {}, 'To do today'),
+    h('p', {}, h('a', { href: '#/todo', id: 'today-todo' }, 'Everything waiting, by the day it is due')),
     h('div', { class: 'd-tiles' },
       tile(c.new || 0, 'New enquiries', '#/enquiries?view=New', c.new > 0),
       tile(c.due_today || 0, 'Follow-ups due today', '#/enquiries?view=due', c.due_today > 0),
@@ -97,10 +91,11 @@ A.add('today', 'Today', async function (root) {
     h('h2', {}, 'Homes in progress (' + open.length + ')'),
     open.length ? h('ul', { class: 'd-homes' }, open.map(home)) : h('p', { class: 'box' }, 'No homes in progress. When a customer accepts a quotation, the order appears here.'),
     h('h2', {}, 'This month'),
-    h('div', { class: 'd-tiles' }, tile(now.enq, 'Enquiries', '#/enquiries?view=all'), tile(now.sent, 'Quotations sent', '#/quotes'), tile(now.won, 'Orders won', '#/orders', false, now.value ? A.rupees(now.value) : null)),
+    h('div', { class: 'd-tiles' }, tile(now.enq, 'Enquiries', '#/enquiries?view=all'), tile(now.sent, 'New quotations sent', '#/quotes', false, now.revised ? now.revised + ' revised' : null), tile(now.won, 'Orders won', '#/orders', false, now.value ? A.rupees(now.value) : null)),
     h('details', { class: 'box' }, h('summary', {}, 'The last six months'),
-      h('table', { class: 'd-table' }, h('thead', {}, h('tr', {}, h('th', {}, 'Month'), h('th', { class: 'n' }, 'Enquiries'), h('th', { class: 'n' }, 'Quotations sent'), h('th', { class: 'n' }, 'Orders'), h('th', { class: 'n' }, 'Order value'))),
-        h('tbody', {}, stats.slice().reverse().map(function (s) { return h('tr', {}, h('td', {}, monthName(s.m)), h('td', { class: 'n' }, String(s.enq)), h('td', { class: 'n' }, String(s.sent)), h('td', { class: 'n' }, String(s.won)), h('td', { class: 'n' }, A.rupees(s.value))); })))),
+      h('table', { class: 'd-table' }, h('thead', {}, h('tr', {}, h('th', {}, 'Month'), h('th', { class: 'n' }, 'Enquiries'), h('th', { class: 'n' }, 'New quotations'), h('th', { class: 'n' }, 'Revised'), h('th', { class: 'n' }, 'Orders'), h('th', { class: 'n' }, 'Order value'))),
+        h('tbody', {}, stats.slice().reverse().map(function (s) { return h('tr', {}, h('td', {}, monthName(s.m)), h('td', { class: 'n' }, String(s.enq)), h('td', { class: 'n' }, String(s.sent)), h('td', { class: 'n' }, String(s.revised)), h('td', { class: 'n' }, String(s.won)), h('td', { class: 'n' }, A.rupees(s.value))); })))),
+    h('p', { class: 'small' }, 'Counts leave out junk, not relevant and test records. A quotation counts once when first sent; its revisions are counted apart.'),
     h('div', { class: 'row', style: 'margin-top:1rem' }, A.out('Send me this list on WhatsApp', A.wa(set.whatsapp || '918374436496', summary()), 'btn-berry')),
     h('p', { class: 'small' }, 'Opens WhatsApp with today\'s list addressed to your own number. Nothing is sent until you press send.'));
 });

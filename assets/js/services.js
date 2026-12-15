@@ -14,3 +14,34 @@
     });
   });
 })();
+
+/* "More design ideas": tap a photo to see it large, with its credit, Previous and Next. Without this script the link opens the photo. */
+(function () {
+  'use strict';
+  var M = window.MANA, box = null, list = [], at = 0;
+  function show(i) {
+    at = (i + list.length) % list.length; var a = list[at], img = a.querySelector('img');
+    box.querySelector('img').replaceWith(M.h('img', { src: a.getAttribute('href'), alt: img.alt, width: a.dataset.w, height: a.dataset.h }));
+    box.querySelector('.cap').textContent = img.alt;
+    box.querySelector('.cred').textContent = M.msg('x_idea') + ' · ' + (at + 1) + ' / ' + list.length + ' · ' + a.dataset.credit;
+  }
+  function open(a) {
+    if (!box) {
+      box = M.h('dialog', { class: 'idea-box', 'aria-label': M.msg('more_ideas') },
+        M.h('button', { type: 'button', class: 'x', 'aria-label': 'Close', onclick: function () { box.close(); } }, '×'),
+        M.h('img', { alt: '' }), M.h('p', { class: 'cap' }), M.h('p', { class: 'cred small' }),
+        M.h('div', { class: 'nav' }, M.h('button', { type: 'button', class: 'btn btn-ghost', onclick: function () { show(at - 1); } }, '‹ ' + M.msg('x_prev')),
+          M.h('button', { type: 'button', class: 'btn btn-ghost', onclick: function () { show(at + 1); } }, M.msg('x_next') + ' ›')));
+      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+      box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+      document.body.appendChild(box);
+    }
+    list = Array.prototype.slice.call(a.closest('.strip').querySelectorAll('a'));
+    show(list.indexOf(a)); box.showModal();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.strip a');
+    if (!a || !window.HTMLDialogElement || e.ctrlKey || e.metaKey) return;
+    e.preventDefault(); open(a);
+  });
+})();

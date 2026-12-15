@@ -25,12 +25,12 @@ A.add('content', 'Content', async function (root) {
   } });
   root.append(h('h1', {}, 'Content'), h('h2', {}, 'Phone, WhatsApp and email'), h('div', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Phone shown on the website', ph), A.field('WhatsApp number', wa), A.field('Email shown on the website', em), A.field('Estimate range, plus or minus %', ra, { hint: '15 means ₹1,00,000 shows as ₹85,000 to ₹1,15,000.' })),
     h('div', { class: 'row', style: 'margin-top:.8rem' }, A.btn('Save', async function () {
-      var r = A.num(ra.value);
-      if (!A.phone(ph.value) || !A.phone(wa.value)) throw new Error('Please type full 10-digit phone numbers.');
-      if (!/^\S+@\S+\.\S+$/.test(em.value.trim())) throw new Error('Please type a correct email.');
-      if (!(r >= 0 && r <= 50)) throw new Error('The range must be a number from 0 to 50.');
-      function nice(p) { var d = A.phone(p).slice(2); return '+91 ' + d.slice(0, 5) + ' ' + d.slice(5); }
-      await A.db(A.sb.from('site_settings').upsert([{ key: 'phone', value: nice(ph.value) }, { key: 'whatsapp', value: A.phone(wa.value) }, { key: 'email', value: em.value.trim() }, { key: 'estimate_range', value: String(r) }]));
+      var p1 = A.e164(ph.value), p2 = A.e164(wa.value);   // any country: stored with its country code
+      if (!p1) { ph.focus(); throw new Error('The phone number does not look right. Type it with the country code, for example +91 83744 36496.'); }
+      if (!p2) { wa.focus(); throw new Error('The WhatsApp number does not look right. Type it with the country code, for example +91 83744 36496.'); }
+      if (!/^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$/i.test(em.value.trim())) { em.focus(); throw new Error('Please type a correct email.'); }
+      var r = A.checkNum(ra, { label: 'estimate range', min: 0, max: 50, dp: 1, need: true, eg: '15' });
+      await A.db(A.sb.from('site_settings').upsert([{ key: 'phone', value: A.showPhone(p1.number) }, { key: 'whatsapp', value: p2.number.slice(1) }, { key: 'email', value: em.value.trim() }, { key: 'estimate_range', value: String(r) }]));
       A.say('Saved. The website changes within a minute.');
     }, 'btn-berry'))), h('h2', {}, 'Your pages online'), (function () {
       // Buttons on the website ("Review us on Google", Facebook, Justdial, Sulekha, Instagram, YouTube) work once a link is saved here

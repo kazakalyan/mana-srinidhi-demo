@@ -563,3 +563,22 @@ html.typing .bar{transform:translateY(110%)}
 .track-refer{display:grid;gap:.6rem;justify-items:start}
 .track-refer .upi-id{font-weight:600;color:var(--plum);overflow-wrap:anywhere}
 .track-refer .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+/* Services: "More design ideas" strip and viewer */
+.idea-strip{grid-column:1/-1;min-width:0}
+.idea-strip h3{margin:.2rem 0 .5rem;font-size:1.15rem}
+.idea-strip .count{font-family:var(--font-body);font-size:.9rem;color:var(--deep-berry)}
+.strip{list-style:none;margin:0;padding:0 0 .5rem;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(10.5rem,13rem);gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.strip li{scroll-snap-align:start}
+.strip a{display:block;border-radius:10px;overflow:hidden;min-height:44px}
+.strip img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--blush)}
+.strip a:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.idea-box{max-width:min(96vw,60rem);width:100%;padding:1rem;border:0;border-radius:14px;background:var(--soft-white);color:var(--plum)}
+.idea-box::backdrop{background:rgb(30 12 30/.75)}
+.idea-box img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:8px;background:var(--blush)}
+.idea-box .cap{margin:.6rem 0 0;font-weight:600}
+.idea-box .cred{margin:.2rem 0 .6rem;color:var(--deep-berry)}
+.idea-box .nav{display:flex;justify-content:space-between;gap:.6rem}
+.idea-box .x{position:absolute;top:.4rem;right:.5rem;min-width:44px;min-height:44px;border:0;border-radius:50%;background:var(--plum);color:var(--white);font-size:1.6rem;line-height:1;cursor:pointer}
+/* Enquiry form: the box only robots fill in stays off screen; the quick question */
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#g-check input{max-width:8rem}

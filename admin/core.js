@@ -106,7 +106,38 @@ window.A = (function () {
     return 'Rupees ' + (out.join(' ') || 'zero') + (p ? ' and ' + two(p) + ' paise' : '') + ' only';
   };
   A.rno = function (id) { return 'R-' + String(id).padStart(5, '0'); };
-  A.num = function (v) { v = String(v).replace(/[,\s₹]/g, ''); return v === '' ? null : Number(v); };
+  // Numbers typed by the owner, read one strict way everywhere: 1,20,000 or 120000 or 120000.50.
+  // Empty gives null. Anything else (1,2,0 or 1e5 or 12abc) gives NaN, so the screen can say what is wrong.
+  A.num = function (v) {
+    v = String(v == null ? '' : v).trim().replace(/^₹\s*/, '').replace(/\s+/g, '');
+    if (v === '') return null;
+    if (!/^-?(\d+|\d{1,2}(,\d{2})*,\d{3}|\d{1,3}(,\d{3})+)(\.\d+)?$/.test(v)) return NaN;
+    return Number(v.replace(/,/g, ''));
+  };
+  // A number from a box, checked: o = { label, min, max, dp (decimals allowed), need (true when it cannot be empty) }.
+  // Puts the cursor in the box and says what is wrong, in words the owner can act on.
+  A.checkNum = function (box, o) {
+    var v = A.num(box.value), dp = o.dp == null ? 2 : o.dp, frac = (String(box.value).split('.')[1] || '').replace(/\D/g, '');
+    function bad(t) { box.focus(); box.setAttribute('aria-invalid', 'true'); throw new Error(t); }
+    box.removeAttribute('aria-invalid');
+    if (v === null) { if (o.need) bad('Please type the ' + o.label + '.'); return null; }
+    if (Number.isNaN(v)) bad('The ' + o.label + ' "' + box.value.trim() + '" is not a number. Type digits only, for example ' + (o.eg || '1,20,000') + '.');
+    if (frac.length > dp) bad('The ' + o.label + ' can have at most ' + dp + (dp === 1 ? ' digit' : ' digits') + ' after the point.');
+    if (v < o.min || v > o.max) bad('The ' + o.label + ' must be from ' + A.fmt(o.min) + ' to ' + A.fmt(o.max) + '.');
+    return v;
+  };
+  A.fmt = function (n) { return Number(n).toLocaleString('en-IN', { maximumFractionDigits: 3 }); };
+  // A phone number with its country code (+91 98765 43210, +65 9123 4567). Without a + it is read as Indian.
+  // Gives { number: '+919876543210', country: 'IN' }, or null when it is not a real number (too short, 0000000000, 1234567890 ...).
+  A.e164 = function (raw) {
+    raw = String(raw || '').trim(); if (!raw) return null;
+    var lib = window.libphonenumber, p = null;
+    try { p = lib && lib.parsePhoneNumberFromString(raw, 'IN'); } catch (e) {}
+    if (!p || !p.isValid()) return null;
+    var nat = String(p.nationalNumber);
+    if (/^(\d)\1+$/.test(nat) || '01234567890123456789'.indexOf(nat) >= 0 || '98765432109876543210'.indexOf(nat) >= 0) return null;
+    return { number: p.number, country: p.country || null };
+  };
   // Phone numbers, in one place for every screen. New enquiries keep the country code (+65…).
   // Older ones were Indian mobiles typed as 10 digits; only those get 91 in front. Nothing else is guessed.
   A.phone = function (p) {
@@ -199,7 +230,7 @@ window.A = (function () {
     var nav = document.getElementById('tabs'), app = document.getElementById('app');
     nav.hidden = false;
     // Tabs in three groups: daily work first, then the website, then settings
-    var GROUPS = [['Work', ['today', 'customers', 'enquiries', 'quotes', 'orders', 'sales']], ['Website', ['projects', 'updates', 'reviews', 'website', 'content', 'rates']], ['Settings', ['account', 'help']]];
+    var GROUPS = [['Work', ['today', 'todo', 'customers', 'enquiries', 'quotes', 'orders', 'sales']], ['Website', ['projects', 'updates', 'reviews', 'website', 'content', 'rates']], ['Settings', ['account', 'help']]];
     var placed = [], items = [];
     GROUPS.forEach(function (g) {
       var ts = g[1].map(function (id) { return A.tabs.find(function (t) { return t.id === id; }); }).filter(Boolean);

@@ -3,7 +3,7 @@ A.add('rates', 'Rates', async function (root) {
   var h = A.h, COLS = ['room', 'service', 'unit', 'base', 'medium', 'premium'], rows = await A.all('rates', 'id', true);
   var roomList = [['', 'Not used for estimates']].concat(MANA_ADMIN.rooms), UNITS = ['sq ft', 'running ft', 'each', 'fixed'];
   var MONEY = ['base', 'medium', 'premium'], LABEL = { base: 'Base ₹', medium: 'Medium ₹', premium: 'Premium ₹' };
-  function price(v) { var x = A.num(v); if (x === null) return null; if (!(x >= 0 && x < 1e9)) throw new Error('Prices must be numbers.'); return x; }
+  function price(v) { var x = A.num(v); if (x === null) return null; if (!(x >= 0 && x < 1e8)) throw new Error('Prices must be plain numbers, like 1,250 or 1250.'); return x; }
 
   function editor(r) {
     var room = A.pick(roomList, r.room), service = A.input(r.service, { maxlength: 80 }), unit = A.pick(UNITS.indexOf(r.unit) < 0 && r.unit ? UNITS.concat(r.unit) : UNITS, r.unit || 'sq ft');
@@ -11,7 +11,7 @@ A.add('rates', 'Rates', async function (root) {
     return h('article', { class: 'box' }, h('div', { class: 'fields', style: 'margin:0' }, A.field('Item', service), A.field('Estimate room', room), A.field('Unit', unit), MONEY.map(function (k, i) { return A.field(LABEL[k], m[i]); })),
       h('div', { class: 'row', style: 'margin-top:.8rem' }, A.btn(r.id ? 'Save' : 'Add', async function () {
         var v = { room: room.value || null, service: service.value.trim(), unit: unit.value };
-        MONEY.forEach(function (k, i) { v[k] = price(m[i].value); });
+        MONEY.forEach(function (k, i) { v[k] = A.checkNum(m[i], { label: LABEL[k].replace(' ₹', '') + ' price', min: 0, max: 99999999, dp: 2, eg: '1,250' }); });
         if (!v.service) throw new Error('Please type the item name.');
         if (r.id) { await A.db(A.sb.from('rates').update(v).eq('id', r.id)); Object.assign(r, v); A.say('Saved'); }
         else { rows.push(await A.db(A.sb.from('rates').insert(v).select().single())); A.say('Added'); draw(); }

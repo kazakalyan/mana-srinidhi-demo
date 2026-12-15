@@ -60,6 +60,7 @@
       <div><label for="l-amt" data-t="emi_amt">Loan amount in rupees</label><input id="l-amt" type="number" inputmode="decimal" value="3000000" min="100000" max="20000000" step="any"><input type="range" id="l-amt-r" value="3000000" min="100000" max="20000000" step="50000" aria-label="Loan amount in rupees"></div>
       <div><label for="l-rate" data-t="emi_rate">Interest rate, % per year</label><input id="l-rate" type="number" inputmode="decimal" value="8.5" min="1" max="20" step="any"><input type="range" id="l-rate-r" value="8.5" min="1" max="20" step="0.05" aria-label="Interest rate, % per year"></div>
       <div><label for="l-years" data-t="emi_years">Years to repay</label><input id="l-years" type="number" inputmode="decimal" value="20" min="1" max="30" step="any"><input type="range" id="l-years-r" value="20" min="1" max="30" step="1" aria-label="Years to repay"></div>
+      <p class="err" id="e-emi" role="alert"></p>
       <div class="result on-plum" role="status">
         <p data-t="emi_month">You pay each month</p><p class="big" id="l-emi">–</p>
         <dl><div><dt data-t="emi_int">Total interest</dt><dd id="l-int">–</dd></div><div><dt data-t="emi_total">Total you pay</dt><dd id="l-total">–</dd></div></dl>
@@ -101,6 +102,9 @@
           <div><label for="f-msg" data-t="f_msg">Message (you can leave this empty)</label>
             <textarea id="f-msg" name="message" maxlength="800"></textarea></div>
         </details>
+        <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <div id="g-check" hidden><label for="f-check" id="f-check-q" data-t="x_check_wait">Quick check: loading the question…</label>
+          <input id="f-check" name="check" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="e-check"><p class="err" id="e-check" role="alert"></p></div>
         <button class="btn" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="send">Continue on WhatsApp</span></button>
         <p class="small"><span data-t="privacy">We use your details only to reply about your home.</span> <a href="/privacy/" data-priv data-t="f_priv">Privacy notice</a></p>
         <noscript><p class="err">Please call or WhatsApp +91 83744 36496.</p></noscript>

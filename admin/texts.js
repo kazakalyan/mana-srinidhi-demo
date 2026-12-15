@@ -1364,6 +1364,12 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "x_check_wait",
+"en": "Quick check: loading the question…",
+"te": "చిన్న ప్రశ్న: వస్తోంది…",
+"g": "Everything else"
+},
+{
 "k": "send",
 "en": "Send",
 "te": "పంపండి",
@@ -1725,8 +1731,8 @@ window.MANA_ADMIN = {
 },
 {
 "k": "es_hint",
-"en": "Not sure? Multiply length by width. A room 10 feet by 12 feet is 120.",
-"te": "తెలియకపోతే పొడవును వెడల్పుతో గుణించండి. 10 అడుగులు × 12 అడుగుల గది అంటే 120.",
+"en": "From 10 to 20,000 sq ft. Not sure? Multiply length by width. A room 10 feet by 12 feet is 120.",
+"te": "10 నుంచి 20,000 చదరపు అడుగులు. తెలియకపోతే పొడవును వెడల్పుతో గుణించండి. 10 అడుగులు × 12 అడుగుల గది అంటే 120.",
 "g": "Everything else"
 },
 {
@@ -3008,9 +3014,105 @@ window.MANA_ADMIN = {
 "g": "Everything else"
 },
 {
+"k": "x_prev",
+"en": "Previous",
+"te": "వెనుకటిది",
+"g": "Everything else"
+},
+{
+"k": "x_next",
+"en": "Next",
+"te": "తర్వాతది",
+"g": "Everything else"
+},
+{
+"k": "e_emi_amt",
+"en": "Loan amount: type from 1,00,000 to 2,00,00,000 rupees, digits only.",
+"te": "లోన్ మొత్తం: 1,00,000 నుంచి 2,00,00,000 రూపాయల మధ్య, అంకెల్లో మాత్రమే.",
+"g": "Everything else"
+},
+{
+"k": "e_emi_rate",
+"en": "Interest: type from 1 to 20 % a year. Interest-free loans are not worked out here.",
+"te": "వడ్డీ: సంవత్సరానికి 1 నుంచి 20 % మధ్య. వడ్డీ లేని లోన్ ఇక్కడ లెక్కించం.",
+"g": "Everything else"
+},
+{
+"k": "e_emi_years",
+"en": "Years: type a whole number from 1 to 30.",
+"te": "సంవత్సరాలు: 1 నుంచి 30 మధ్య పూర్ణ సంఖ్య.",
+"g": "Everything else"
+},
+{
+"k": "x_check_q",
+"en": "Quick check against junk messages: what is {x}?",
+"te": "జంక్ మెసేజ్‌లు ఆపడానికి చిన్న ప్రశ్న: {x} ఎంత?",
+"g": "Everything else"
+},
+{
+"k": "e_check",
+"en": "Please type the answer in digits, for example 12.",
+"te": "జవాబును అంకెల్లో రాయండి, ఉదాహరణకు 12.",
+"g": "Everything else"
+},
+{
+"k": "e_check_wrong",
+"en": "That answer was not right. Please answer the new question.",
+"te": "ఆ జవాబు సరికాదు. కొత్త ప్రశ్నకు జవాబు ఇవ్వండి.",
+"g": "Everything else"
+},
+{
+"k": "e_junk_name",
+"en": "Please type your real name, without numbers or web links.",
+"te": "అంకెలు, వెబ్ లింకులు లేకుండా మీ అసలు పేరు రాయండి.",
+"g": "Everything else"
+},
+{
+"k": "e_junk_city",
+"en": "Please type the area or city of your home in words.",
+"te": "మీ ఇంటి ఏరియా లేదా సిటీని అక్షరాల్లో రాయండి.",
+"g": "Everything else"
+},
+{
+"k": "e_junk_phone",
+"en": "This number does not look real. Please check it.",
+"te": "ఈ నంబర్ నిజమైనదిగా లేదు. దయచేసి సరిచూడండి.",
+"g": "Everything else"
+},
+{
+"k": "e_junk_email",
+"en": "Please use your own email address, not a temporary one.",
+"te": "తాత్కాలిక ఈమెయిల్ కాకుండా మీ సొంత ఈమెయిల్ వాడండి.",
+"g": "Everything else"
+},
+{
+"k": "e_junk_msg",
+"en": "This message looks like advertising, so it was not sent. If you need work on your home, please call or WhatsApp us.",
+"te": "ఈ మెసేజ్ ప్రకటనలా ఉంది, అందుకే పంపలేదు. మీ ఇంటికి పని కావాలంటే ఫోన్ లేదా వాట్సాప్ చేయండి.",
+"g": "Everything else"
+},
+{
 "k": "e_size",
-"en": "Please type the size as a number, such as 120.",
-"te": "దయచేసి సైజును అంకెల్లో రాయండి, ఉదాహరణకు 120.",
+"en": "Please type a size from 10 to 20,000 sq ft, in digits only, such as 120.",
+"te": "దయచేసి 10 నుంచి 20,000 చదరపు అడుగుల మధ్య సైజును అంకెల్లో మాత్రమే రాయండి, ఉదాహరణకు 120.",
+"g": "Everything else"
+},
+{
+"k": "x_part_total",
+"en": "Priced rooms only ({x} rooms)",
+"te": "ధర ఉన్న గదులు మాత్రమే ({x} గదులు)",
+"g": "Everything else"
+},
+{
+"k": "x_part_wait",
+"en": "Price after a visit: {x}. The figure above does not include these rooms.",
+"te": "విజిట్ తర్వాత ధర: {x}. పై మొత్తంలో ఈ గదులు లేవు.",
+"g": "Everything else"
+},
+{
+"k": "x_working",
+"en": "Working out your estimate…",
+"te": "మీ అంచనా లెక్కిస్తున్నాం…",
 "g": "Everything else"
 },
 {
