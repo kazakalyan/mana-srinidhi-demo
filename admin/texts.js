@@ -1558,8 +1558,8 @@ window.MANA_ADMIN = {
 },
 {
 "k": "ideas_note",
-"en": "Examples from other homes and buildings in India to help you choose, not our own work. Tap a photo to see it large. Credits are on the Privacy page.",
-"te": "మీరు ఎంచుకోవడానికి భారతదేశంలోని ఇతర ఇళ్లు, భవనాల ఉదాహరణలు, మా పని కాదు. పెద్దగా చూడడానికి ఫోటో నొక్కండి. క్రెడిట్స్ ప్రైవసీ పేజీలో ఉన్నాయి.",
+"en": "Examples from other homes, in India and abroad, to help you choose, not our own work. Tap a photo to see it large. Credits are on the Privacy page.",
+"te": "మీరు ఎంచుకోవడానికి భారతదేశం, విదేశాల్లోని ఇతర ఇళ్ల ఉదాహరణలు, మా పని కాదు. పెద్దగా చూడడానికి ఫోటో నొక్కండి. క్రెడిట్స్ ప్రైవసీ పేజీలో ఉన్నాయి.",
 "g": "Everything else"
 },
 {
@@ -3940,5 +3940,577 @@ window.MANA_ADMIN = {
 "Pooja room",
 "Dining room",
 "Full home"
+],
+"ideas": [
+{
+"id": "wc-ceiling-001",
+"s": "ceiling",
+"n": "False Ceiling",
+"f": "ceiling-1",
+"t": "POP FAlce Deiling Design in Chennai LivLux Interiors Chennai",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "wc-ceiling-004",
+"s": "ceiling",
+"n": "False Ceiling",
+"f": "ceiling-2",
+"t": "छत की पीओपी डिजाइन",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "wc-ceiling-005",
+"s": "ceiling",
+"n": "False Ceiling",
+"f": "ceiling-3",
+"t": "पीओपी डिजाइन फोटो",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in-ceiling-ceiling-000",
+"s": "ceiling",
+"n": "False Ceiling",
+"f": "ceiling-4",
+"t": "P.o.p false celling designe ahmedabad",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in-ceiling-ceiling-001",
+"s": "ceiling",
+"n": "False Ceiling",
+"f": "ceiling-5",
+"t": "--File-P.o.p false celling designe ahmedabad.jpg-thumb---",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "ai-ceiling-1",
+"s": "ceiling",
+"n": "False Ceiling",
+"f": "ceiling-6",
+"t": "False ceiling with cove lights and a fan in an Indian living room",
+"ai": 1,
+"in": 1,
+"d": 1
+},
+{
+"id": "in-kitchen-kitchen-025",
+"s": "kitchen",
+"n": "Modular Kitchen",
+"f": "kitchen-1",
+"t": "Modular Kitchen chennai",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in-kitchen-kitchen-030",
+"s": "kitchen",
+"n": "Modular Kitchen",
+"f": "kitchen-2",
+"t": "India, Day 10 (3391790743)",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in-kitchen-kitchen-031",
+"s": "kitchen",
+"n": "Modular Kitchen",
+"f": "kitchen-3",
+"t": "INDIAN KITCHEN",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in-kitchen-kitchen-032",
+"s": "kitchen",
+"n": "Modular Kitchen",
+"f": "kitchen-4",
+"t": "Interior of the kitchen in a house in Corgao, North Goa district",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in-kitchen-kitchen-034",
+"s": "kitchen",
+"n": "Modular Kitchen",
+"f": "kitchen-5",
+"t": "Kitchen 1",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "w-kitchen-wckitche-005",
+"s": "kitchen",
+"n": "Modular Kitchen",
+"f": "kitchen-6",
+"t": "Modular kitchen",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "ai-wardrobe-1",
+"s": "wardrobe",
+"n": "Wardrobes",
+"f": "wardrobe-1",
+"t": "Sliding wardrobe in an Indian bedroom",
+"ai": 1,
+"in": 1,
+"d": 1
+},
+{
+"id": "w-wardrobe-wowardro-001",
+"s": "wardrobe",
+"n": "Wardrobes",
+"f": "wardrobe-2",
+"t": "Elegant bright walk-in closet",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "w-wardrobe-wcwardro-008",
+"s": "wardrobe",
+"n": "Wardrobes",
+"f": "wardrobe-3",
+"t": "Elfa storage system behind mirrored doors in bedroom",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "wc-tv-003",
+"s": "tv",
+"n": "TV Unit",
+"f": "tv-1",
+"t": "TV Lounge Interior Design in Kolkata by Estate Lookup Interiors",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in3-tv-r3-000",
+"s": "tv",
+"n": "TV Unit",
+"f": "tv-2",
+"t": "PAJASA Service Apartment Mumbai",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in3-tv-users2-393",
+"s": "tv",
+"n": "TV Unit",
+"f": "tv-3",
+"t": "PAJASA APARTMENTS MUMBAI",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "ai-tv-1",
+"s": "tv",
+"n": "TV Unit",
+"f": "tv-4",
+"t": "TV unit with a pooja cabinet in an Indian living room",
+"ai": 1,
+"in": 1,
+"d": 1
+},
+{
+"id": "w-tv-wctv-010",
+"s": "tv",
+"n": "TV Unit",
+"f": "tv-5",
+"t": "Living Room in Henderson House",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "w-tv-wctv-021",
+"s": "tv",
+"n": "TV Unit",
+"f": "tv-6",
+"t": "KseDan SmartStayRide Apartments - Living room interior and dining table at Silver Lake Ser",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "m2-crockery-crockery-021",
+"s": "crockery",
+"n": "Crockery Unit",
+"f": "crockery-1",
+"t": "VishramOnTheSeaBENNEY10",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "ai-crockery-1",
+"s": "crockery",
+"n": "Crockery Unit",
+"f": "crockery-2",
+"t": "Crockery unit with glass shutters in an Indian dining room",
+"ai": 1,
+"in": 1,
+"d": 1
+},
+{
+"id": "w-crockery-wocrocke-002",
+"s": "crockery",
+"n": "Crockery Unit",
+"f": "crockery-3",
+"t": "House Home",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "ai-paper-1",
+"s": "paper",
+"n": "Wall Papers",
+"f": "paper-1",
+"t": "Paisley pattern wallpaper in an Indian living room",
+"ai": 1,
+"in": 1,
+"d": 1
+},
+{
+"id": "w-paper-wopaper-020",
+"s": "paper",
+"n": "Wall Papers",
+"f": "paper-2",
+"t": "room palm print wallpaper, bean",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "w-paper-wopaper-002",
+"s": "paper",
+"n": "Wall Papers",
+"f": "paper-3",
+"t": "Bedroom",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "w-paper-wopaper-003",
+"s": "paper",
+"n": "Wall Papers",
+"f": "paper-4",
+"t": "Bedroom",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "in3-glass-r3-085",
+"s": "glass",
+"n": "Glass Works",
+"f": "glass-1",
+"t": "Modern Duplex Home Design in Gurgaon – Evening View",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in3-glass-r3-019",
+"s": "glass",
+"n": "Glass Works",
+"f": "glass-2",
+"t": "Villas in Hyderabad",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "w-glass-wctv-015",
+"s": "glass",
+"n": "Glass Works",
+"f": "glass-3",
+"t": "Graceland, Peacock White Living Room",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "wc-fabrication-021",
+"s": "fab",
+"n": "Fabrication Work",
+"f": "fab-1",
+"t": "Wrought-iron Balcony Railings - Law Mansion - 25 Baburam Sil Lane - Kolkata 2017-09-02 261",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "wc-fabrication-112",
+"s": "fab",
+"n": "Fabrication Work",
+"f": "fab-2",
+"t": "Gate of duplex house in Hydershakote",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in-fab-fabrication-000",
+"s": "fab",
+"n": "Fabrication Work",
+"f": "fab-3",
+"t": "Bungalow thro' the grill at Anandvan - panoramio",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in-fab-fabrication-011",
+"s": "fab",
+"n": "Fabrication Work",
+"f": "fab-4",
+"t": "Furqan.ft - panoramio",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in3-fab-r3-336",
+"s": "fab",
+"n": "Fabrication Work",
+"f": "fab-5",
+"t": "Dining (Wadood) - panoramio",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in3-fab-r3-345",
+"s": "fab",
+"n": "Fabrication Work",
+"f": "fab-6",
+"t": "Villaa",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "ai-elec-1",
+"s": "elec",
+"n": "Electrical",
+"f": "elec-1",
+"t": "Cove lights, fan and switches in an Indian living room",
+"ai": 1,
+"in": 1,
+"d": 1
+},
+{
+"id": "w-elec-woelec-000",
+"s": "elec",
+"n": "Electrical",
+"f": "elec-2",
+"t": "Untitled",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "w-elec-woelec-001",
+"s": "elec",
+"n": "Electrical",
+"f": "elec-3",
+"t": "DSC09697",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "w-elec-woelec-002",
+"s": "elec",
+"n": "Electrical",
+"f": "elec-4",
+"t": "Merchant Lofts, 201 Magazine St",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "ai-paint-1",
+"s": "paint",
+"n": "Lighting and Painting",
+"f": "paint-1",
+"t": "Terracotta feature wall and lights in an Indian living room",
+"ai": 1,
+"in": 1,
+"d": 1
+},
+{
+"id": "w-paint-wopaint-000",
+"s": "paint",
+"n": "Lighting and Painting",
+"f": "paint-2",
+"t": "Old Room Interior",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "ai-blinds-1",
+"s": "blinds",
+"n": "Blinds Work",
+"f": "blinds-1",
+"t": "Roller and wooden blinds in an Indian living room",
+"ai": 1,
+"in": 1,
+"d": 1
+},
+{
+"id": "wc-tiles-087",
+"s": "tiles",
+"n": "Tiles Work",
+"f": "tiles-1",
+"t": "Calcutta Marble",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in-tiles-tiles-001",
+"s": "tiles",
+"n": "Tiles Work",
+"f": "tiles-2",
+"t": "Interlocked Cement Floor Tiles",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in-tiles-tiles-043",
+"s": "tiles",
+"n": "Tiles Work",
+"f": "tiles-3",
+"t": "Inside of a typical chettinadu house - chettinadu architecture",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "in-tiles-tiles-048",
+"s": "tiles",
+"n": "Tiles Work",
+"f": "tiles-4",
+"t": "A terrazzo floor in an old Indian Home",
+"ai": 0,
+"in": 1,
+"d": 1
+},
+{
+"id": "w-tiles-wotiles-007",
+"s": "tiles",
+"n": "Tiles Work",
+"f": "tiles-5",
+"t": "Bathroom, Clark Chateau, Broadway Street and Washington Street, Butte, MT",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "w-tiles-wotiles-003",
+"s": "tiles",
+"n": "Tiles Work",
+"f": "tiles-6",
+"t": "210906173729",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "w-tiles-wotiles-004",
+"s": "tiles",
+"n": "Tiles Work",
+"f": "tiles-7",
+"t": "Bathroom for Two",
+"ai": 0,
+"in": 0,
+"d": 0
+},
+{
+"id": "ai-granite-1",
+"s": "granite",
+"n": "Granite Work",
+"f": "granite-1",
+"t": "Black granite kitchen counter in an Indian home",
+"ai": 1,
+"in": 1,
+"d": 1
+},
+{
+"id": "w-granite-wogranit-002",
+"s": "granite",
+"n": "Granite Work",
+"f": "granite-2",
+"t": "Beautiful Kitchen",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "w-granite-wogranit-017",
+"s": "granite",
+"n": "Granite Work",
+"f": "granite-3",
+"t": "Beautiful Kitchen",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "w-granite-wogranit-008",
+"s": "granite",
+"n": "Granite Work",
+"f": "granite-4",
+"t": "Beautiful Kitchen",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "w-granite-wogranit-010",
+"s": "granite",
+"n": "Granite Work",
+"f": "granite-5",
+"t": "Beautiful Kitchen",
+"ai": 0,
+"in": 0,
+"d": 1
+},
+{
+"id": "ai-partition-1",
+"s": "partition",
+"n": "Any Partitions",
+"f": "partition-1",
+"t": "Carved jali partition between living and dining in an Indian home",
+"ai": 1,
+"in": 1,
+"d": 1
+}
 ]
 };

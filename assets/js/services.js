@@ -15,6 +15,30 @@
   });
 })();
 
+/* The owner's choice of design idea photos (owner app > Design ideas), kept as "hide:id,id;show:id,id" */
+(function () {
+  'use strict';
+  var M = window.MANA;
+  M.data.then(function (d) {
+    var v = d && d.settings && d.settings.idea_photos;
+    if (!v) return;
+    var hide = {}, show = {};
+    String(v).split(';').forEach(function (part) {
+      var m = part.match(/^(hide|show):(.*)$/); if (!m) return;
+      m[2].split(',').forEach(function (id) { if (id) (m[1] === 'hide' ? hide : show)[id] = 1; });
+    });
+    document.querySelectorAll('.idea-strip').forEach(function (box) {
+      var n = 0;
+      box.querySelectorAll('li[data-id]').forEach(function (li) {
+        var id = li.dataset.id, on = show[id] ? true : hide[id] ? false : li.dataset.def === '1';
+        li.hidden = !on; if (on) n++;
+      });
+      var c = box.querySelector('.count'); if (c) c.textContent = '(' + n + ')';
+      box.hidden = !n;
+    });
+  });
+})();
+
 /* "More design ideas": tap a photo to see it large, with its credit, Previous and Next. Without this script the link opens the photo. */
 (function () {
   'use strict';
@@ -36,7 +60,7 @@
       box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
       document.body.appendChild(box);
     }
-    list = Array.prototype.slice.call(a.closest('.strip').querySelectorAll('a'));
+    list = Array.prototype.slice.call(a.closest('.strip').querySelectorAll('li:not([hidden]) a'));
     show(list.indexOf(a)); box.showModal();
   }
   document.addEventListener('click', function (e) {

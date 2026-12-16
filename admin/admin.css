@@ -137,3 +137,9 @@ details.box .grow-set + div,details.box .btn-berry{margin-top:.8rem}
 .part-pay{margin-top:.8rem;padding:.8rem;border:1px dashed var(--rose-gold, #D9A09A);border-radius:.6rem;background:var(--blush, #F8EFF1)}
 .part-pay h4{margin:0 0 .3rem}
 .part-sum{margin:0 0 .6rem;font-weight:600}
+
+/* Design ideas: pick the photos */
+.idea-pick{list-style:none;margin:.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.8rem}
+.idea-pick img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
+.idea-pick p{margin:.35rem 0}
+.ideas-set summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.3rem}
