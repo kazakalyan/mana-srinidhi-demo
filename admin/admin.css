@@ -92,6 +92,8 @@ button.tile.on{border:2px solid var(--berry);background:var(--white)}
 .d-tile.hot small{color:var(--light-rose)}
 .d-tile:hover{border-color:var(--berry)}
 details .d-tiles{grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr))}
+button.d-tile{font:inherit;text-align:left;cursor:pointer;width:100%}
+.q-where{margin:.35rem 0}
 details .d-tile{min-height:0}
 details .d-tile b{font-size:1.25rem}
 .d-calls,.d-homes{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}

@@ -22,13 +22,36 @@ A.add('quotes', 'Quotations', async function (root) {
   function pill(q) { return h('span', { class: 'pill' + (q.status === 'Accepted' ? ' done' : q.status === 'Sent' ? ' sent' : q.status === 'Draft' ? ' on' : '') }, q.status); }
   function lineText(i) { return '• ' + i.name + ': ' + i.qty + ' ' + i.unit + ' × ' + A.rupees(i.rate) + ' = ' + A.rupees(i.qty * i.rate); }
   function text(q) {
-    return ['Hello ' + q.customer + ',', 'Quotation ' + A.qref(q) + ' from ' + company(q).name + ', ' + A.day(q.quote_date) + ':', ''].concat(q.items.map(lineText),
-      ['', 'Total: ' + A.rupees(q.total)], q.valid_until ? ['Valid until ' + A.day(q.valid_until) + '.'] : [], q.notes ? ['', q.notes] : [], online(q)).join('\n');
+    var order = q.status === 'Accepted' && orderOf(q), ended = q.status === 'Expired' || (isOpen(q) && q.valid_until && q.valid_until < A.today());
+    var head = q.status === 'Accepted' ? 'Your accepted quotation ' + A.qref(q) + ' from ' + company(q).name + (order ? ' (order ' + A.oref(order.id) + ')' : '') + ':'
+      : 'Quotation ' + A.qref(q) + ' from ' + company(q).name + ', ' + A.day(q.quote_date) + ':';
+    var valid = !q.valid_until ? [] : ended ? ['This quotation was valid until ' + A.day(q.valid_until) + '. Reply here and we will send an updated one.'] : q.status === 'Accepted' ? [] : ['Valid until ' + A.day(q.valid_until) + '.'];
+    return ['Hello ' + q.customer + ',', head, ''].concat(q.items.map(lineText), ['', 'Total: ' + A.rupees(q.total)], valid, q.notes ? ['', q.notes] : [], ended ? [] : online(q)).join('\n');
   }
-  // A quotation from an enquiry can be seen and accepted on the website (Track my home), with the reference and the phone's last 4 digits
+  function isOpen(q) { return q.status === 'Draft' || q.status === 'Sent' || q.status === 'Revision requested'; }
+  function orderOf(q) { return orders.find(function (o) { return o.quote_id === q.id; }); }
+  // A quotation from an enquiry can be seen and accepted on the website (Track my home), with the reference and the phone's last 4 digits.
+  // Once accepted, the same page follows the work. Declined: no link.
   function online(q) {
     var e = q.enquiry_id && enq[q.enquiry_id];
-    return e && e.ref ? ['', 'See it and accept it online: ' + new URL('../track/?ref=' + encodeURIComponent(e.ref), location.href).href + ' (type the last 4 digits of your phone' + (e.email ? ' or your email' : '') + ')'] : [];
+    if (!e || !e.ref || !(isOpen(q) || q.status === 'Accepted')) return [];
+    return ['', (q.status === 'Accepted' ? 'Follow the work on your home: ' : 'See it and accept it online: ') + new URL('../track/?ref=' + encodeURIComponent(e.ref), location.href).href + ' (type the last 4 digits of your phone' + (e.email ? ' or your email' : '') + ')'];
+  }
+  // Where the quotation stands, in plain words, shown on every card
+  function where(q) {
+    var days = q.sent_at ? Math.max(0, Math.round((new Date(A.today()) - new Date(String(q.sent_at).slice(0, 10))) / 864e5)) : 0, o = orderOf(q);
+    var waited = days === 0 ? 'today' : days === 1 ? '1 day ago' : days + ' days ago';
+    var sent = q.sent_at ? 'Sent ' + waited + ' (' + A.day(q.sent_at) + (q.sent_via ? ', by ' + q.sent_via : '') + ')' : 'Sent';
+    switch (q.status) {
+      case 'Draft': return 'Not sent yet. Send it to the customer, then tap Mark as sent.';
+      case 'Sent': return sent + '. Waiting for the customer\'s answer.';
+      case 'Revision requested': return 'The customer asked for changes. Make a revision.';
+      case 'Accepted': return 'Accepted' + (o ? ' on ' + A.day(o.accepted_at) + '. Order ' + A.oref(o.id) + ' is in Orders.' : '.');
+      case 'Declined': return 'The customer said no.';
+      case 'Expired': return 'Expired' + (q.valid_until ? ': it was valid until ' + A.day(q.valid_until) : '') + '.';
+      case 'Superseded': return 'Replaced by a newer version.';
+    }
+    return q.status;
   }
   // WhatsApp only to the customer's own number; never a share without a recipient
   function share(q) { return A.phone(q.phone) ? A.wa(q.phone, text(q)) : null; }
@@ -42,6 +65,7 @@ A.add('quotes', 'Quotations', async function (root) {
   function sendActs(q) {   // where it can go: WhatsApp to their number, an email draft, or copy the words
     return [share(q) && A.out('WhatsApp ' + A.showPhone(q.phone), share(q), 'btn-plain'), mail(q) && A.out('Email ' + q.email, mail(q), 'btn-plain'), copyBtn(q)];
   }
+  function noWa(q) { return !A.phone(q.phone) && h('p', { class: 'quiet' }, 'No mobile number on this quotation, so there is no WhatsApp button.' + (q.status === 'Draft' ? ' Add the number with Edit.' : ' Use Copy text and paste it in the customer\'s chat.')); }
   function sendTo(q, e) {
     var ways = [A.phone(q.phone) && 'WhatsApp or call ' + A.showPhone(q.phone), q.email && 'email ' + q.email].filter(Boolean);
     var pref = e && e.reply_by ? ' The customer asked for a reply by ' + (e.reply_by === 'email' ? 'email' : e.reply_by === 'phone' ? 'phone call' : 'WhatsApp') + '.' : '';
@@ -85,13 +109,14 @@ A.add('quotes', 'Quotations', async function (root) {
   }
 
   function version(q, latest) {
-    var order = orders.find(function (o) { return o.quote_id === q.id; }), place = h('div'), e = q.enquiry_id && enq[q.enquiry_id];
+    var order = orderOf(q), place = h('div'), e = q.enquiry_id && enq[q.enquiry_id];
     var acts = [A.btn(q.status === 'Draft' ? 'Print draft' : 'Print or save PDF', function () { print(q); }, 'btn-plain')];
     if (q.status === 'Draft') acts = [A.btn('Edit', function () { edit(q); })].concat(sendActs(q), [A.btn('Mark as sent', function () { sentForm(q, place); }, 'btn-berry')], acts);
     if (q.status === 'Sent' || q.status === 'Revision requested') acts = acts.concat(sendActs(q), [
       A.btn('Customer accepted', function () { acceptForm(q, place); }, 'btn-berry'),
       A.btn('Make a revision', async function () { var n = await A.db(A.sb.rpc('revise_quote', { p_id: q.id })); await refresh(); edit(n); }),
       A.btn('Declined', async function () { if (!confirm('Mark ' + A.qref(q) + ' as declined?')) return; await A.db(A.sb.rpc('set_quote_status', { p_id: q.id, p_status: 'Declined' })); await refresh(); list(q.grp); }, 'btn-plain')]);
+    if ((q.status === 'Accepted' || q.status === 'Declined' || q.status === 'Expired') && latest) acts = sendActs(q).concat(acts);
     if ((q.status === 'Declined' || q.status === 'Expired') && latest) acts.push(A.btn('Make a revision', async function () { var n = await A.db(A.sb.rpc('revise_quote', { p_id: q.id })); await refresh(); edit(n); }));
     if (q.status === 'Draft') acts.push(A.btn('Delete draft', async function () {
       if (!confirm('Delete the draft ' + A.qref(q) + '?')) return;
@@ -101,23 +126,38 @@ A.add('quotes', 'Quotations', async function (root) {
     return h('div', { class: latest ? '' : 'older' },
       h('div', { class: 'row spread' }, h('h3', {}, A.qref(q) + ' · ' + q.customer), h('div', { class: 'row' }, pill(q), h('strong', {}, A.rupees(q.total)))),
       h('p', { class: 'quiet' }, [A.day(q.quote_date), q.area, q.items.length + (q.items.length === 1 ? ' item' : ' items'), q.valid_until && 'valid until ' + A.day(q.valid_until), q.sent_at && 'sent ' + A.day(q.sent_at) + (q.sent_via ? ' by ' + q.sent_via : '')].filter(Boolean).join(' · ')),
+      h('p', { class: 'q-where' }, h('strong', {}, 'Status: '), where(q)),
       q.status === 'Draft' && sendTo(q, e),
+      q.status !== 'Superseded' && latest && noWa(q),
       e && h('p', {}, 'From enquiry ', h('a', { href: '#/enquiries?view=all&q=' + encodeURIComponent(e.ref) }, e.ref), ' (' + e.name + ')'),
       late && h('p', { class: 'visit' }, 'The validity date has passed. Make a revision with a new date before the customer accepts.'),
       order && h('p', { class: 'won' }, 'Order ' + A.oref(order.id) + ' · ' + order.method + ' · ' + A.day(order.accepted_at) + ' · "' + order.evidence + '"'),
       h('div', { class: 'row', style: 'margin-top:.6rem' }, acts), place);
   }
+  // Status boxes at the top: how many quotations stand where (the latest version of each), and a tap shows only those
+  var SHOW = [['all', 'All quotations', function () { return true; }], ['draft', 'Not sent yet', function (q) { return q.status === 'Draft'; }],
+    ['waiting', 'Waiting for an answer', function (q) { return q.status === 'Sent' || q.status === 'Revision requested'; }],
+    ['accepted', 'Accepted', function (q) { return q.status === 'Accepted'; }], ['closed', 'Declined or expired', function (q) { return q.status === 'Declined' || q.status === 'Expired'; }]];
+  var show = 'all';
   function list(openGrp) {
-    var gs = groups();
+    var all = groups(), pick = SHOW.find(function (x) { return x[0] === show; }) || SHOW[0];
+    var gs = openGrp ? all : all.filter(function (vs) { return pick[2](vs[0]); });
+    if (openGrp) show = 'all';
     root.replaceChildren(h('h1', {}, 'Quotations'),
       h('p', {}, 'To start one for a customer, open the enquiry and press "Make a quotation". It fills in the name, number and area.'),
       A.btn('New quotation without an enquiry', function () { edit(null); }, 'btn-plain'),
+      all.length ? h('div', { class: 'd-tiles', role: 'group', 'aria-label': 'Show quotations by status' }, SHOW.map(function (x) {
+        var n = all.filter(function (vs) { return x[2](vs[0]); }).length;
+        return h('button', { type: 'button', class: 'd-tile' + (x[0] === show ? ' hot' : ''), 'aria-pressed': String(x[0] === show), onclick: function () { show = x[0]; list(); } },
+          h('b', {}, String(n)), h('span', {}, x[1]));
+      })) : null,
+      show !== 'all' ? h('p', { class: 'quiet' }, 'Showing: ' + pick[1] + ' (' + gs.length + '). Tap All quotations to see every one.') : null,
       h('div', {}, gs.length ? gs.map(function (vs) {
         var open = String(vs[0].grp) === String(openGrp);
         return h('article', { class: 'box' + (open ? ' hot' : ''), id: 'q' + vs[0].grp }, version(vs[0], true),
           vs.length > 1 && h('details', { open: open && vs.length > 1 }, h('summary', {}, 'Earlier versions (' + (vs.length - 1) + ')'),
             vs.slice(1).map(function (q) { return h('div', { class: 'box' }, version(q, false)); })));
-      }) : h('p', { class: 'box' }, 'No quotations yet.')));
+      }) : h('p', { class: 'box' }, all.length ? 'None with this status.' : 'No quotations yet.')));
     if (openGrp && document.getElementById('q' + openGrp)) setTimeout(function () { document.getElementById('q' + openGrp).scrollIntoView({ block: 'start' }); });
   }
 
