@@ -548,15 +548,19 @@
   }
 
   // Approved reviews, newest first
+  // The Reviews page keeps the boxes under the list out of sight until the list is drawn, so nothing jumps on the screen
+  function shown() { all('.rv-wait').forEach(function (x) { x.classList.remove('rv-wait'); }); }
   function drawReviews(max) {
+    setTimeout(shown, 4000);
     data.then(function (d) {
+      setTimeout(shown);
       if (!d || !d.reviews.length) return;
       $('#review-list').replaceChildren.apply($('#review-list'), d.reviews.slice(0, max).map(function (r) {
         return h('article', { class: 'review' },
           h('p', { class: 'given' }, h('span', { 'aria-hidden': 'true' }, '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars)), h('span', { class: 'vh' }, r.stars + ' / 5')),
           h('p', {}, r.comment), h('p', { class: 'meta' }, r.name));
       }));
-    });
+    }, shown);
   }
 
   // Numbers typed by visitors, read one strict way (the owner app uses the same rule): 1,200 or 1200 or 120.5.

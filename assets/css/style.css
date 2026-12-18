@@ -307,6 +307,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--berry);curs
 }
 /* Keeps space ready while projects and reviews load, so the page does not jump */
 .page-head+.section:has(#p-list),.page-head+.section:has(#review-list){min-height:100vh;min-height:100svh}
+html:not(.no-js) .rv-wait :is(.also,.also-ig,#review-form){visibility:hidden}
 .count{min-height:1.6em}
 
 /* Header: the full-colour logo on a white rounded badge */
